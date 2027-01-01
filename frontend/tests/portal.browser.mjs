@@ -805,7 +805,8 @@ test('Course registration from student submission to rejection, resubmission, ap
   await login(s, '2026-01-03-00002@hnu.test')
   await login(a, 'admin.eng@hnu.test')
   const course = s.locator('details').filter({ hasText: 'ENG101' })
-  const record = s.locator('.reg-record').filter({ hasText: 'ENG101' })
+  // Unread notices can repeat the course and rejection reason above the enrollment history.
+  const record = s.locator('article.reg-record').filter({ hasText: 'ENG101' })
   const request = a.locator('.reg-row').filter({ hasText: '2026-01-03-00002' })
   const dialog = a.getByRole('dialog')
   async function send() {
@@ -817,7 +818,7 @@ test('Course registration from student submission to rejection, resubmission, ap
     await request.waitFor()
   }
   await send()
-  assert.ok(await course.getByText('Pending approval').isVisible())
+  await course.getByText('Pending approval').waitFor()
   await btn(request, 'Reject').click()
   await dialog.getByLabel('Reason for rejection').fill('Please check the course group.')
   await btn(dialog, 'Confirm rejection').click()
