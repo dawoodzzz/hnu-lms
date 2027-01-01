@@ -2,9 +2,26 @@
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
+import { prepareVaultAccess } from "./vault.mjs";
 
 const version = process.argv[2];
 assert.match(version || "", /^[a-z0-9][a-z0-9_.-]{0,63}$/);
+execFileSync("docker", ["run", "--rm", "--network", "none", "--read-only",
+  "--tmpfs", "/vault:rw,noexec,nosuid,nodev", "--entrypoint", "sh", "hnu-db:" + version, "-ec", `
+  mkdir /vault/postgres
+  chown postgres:postgres /vault/postgres
+  chown 1001:1001 /vault
+  chmod 0700 /vault
+  gosu postgres test ! -x /vault
+  ${prepareVaultAccess}
+  ${prepareVaultAccess}
+  gosu postgres test ! -r /vault
+  gosu postgres test ! -w /vault
+  gosu postgres touch /vault/postgres/probe
+  gosu nobody test ! -x /vault
+  test "$(stat -c %u /vault)" = 1001
+`], {stdio:"inherit"});
+console.log("PostgreSQL can access its backup repository without listing or writing the vault root.");
 const sources = ["profiles.mjs","init.mjs","live-check.mjs","renew-tls.mjs","vault.mjs"];
 const mounts = sources.flatMap(file => ["--mount",
   "type=bind,readonly,source=" + fileURLToPath(new URL(file,import.meta.url)) + ",target=/src/" + file]);

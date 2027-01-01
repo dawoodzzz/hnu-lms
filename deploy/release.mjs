@@ -7,7 +7,7 @@ import { parseEnv } from "node:util";
 import { resolve } from "node:path";
 import { request } from "node:https";
 import { profiles, localPort, checkReviewSettings, checkLaunchSettings } from "./profiles.mjs";
-import { checkLocalVault } from "./vault.mjs";
+import { checkLocalVault, prepareVaultAccess } from "./vault.mjs";
 import { checkLiveDirectory, checkPromotion } from "./live-check.mjs";
 import { renewWebCertificate } from "./renew-tls.mjs";
 
@@ -45,7 +45,8 @@ if (
 )
   throw Error("Environment boundary mismatch.");
 if (live && (!settings.ALERT_TO || settings.ALERT_TO.endsWith(".test"))) throw Error("Set a live alert mailbox.");
-if (!live || settings.VAULT_MODE === "local") {
+const localVault = !live || settings.VAULT_MODE === "local";
+if (localVault) {
   checkLocalVault(root, dir, settings.VAULT, live);
   if (live && process.platform !== "linux") throw Error("Live deployment requires Linux.");
 } else {
@@ -105,6 +106,13 @@ const docker = (args, capture = false) =>
   });
 const dc = (...args) => docker([...common, ...args]);
 const job = (...args) => dc("run", "--rm", "--no-deps", ...args);
+function prepareLocalBackup() {
+  if (!localVault || process.platform !== "linux") return;
+  // Only the validated local vault is mounted. Never change a recovery or external mount.
+  docker(["run", "--rm", "--pull", "never", "--network", "none", "--read-only",
+    "--mount", "type=bind,source=" + resolve(root, settings.VAULT) + ",target=/vault",
+    "--entrypoint", "sh", "hnu-db:" + version, "-ec", prepareVaultAccess]);
+}
 const legacy = action === "rollback" && !JSON.parse(readFileSync(resolve(dir,version+".json"),"utf8")).images.grader;
 const services = ["db", "api", "web", "migrations", ...(legacy ? [] : ["grader"]), ...(clean ? [] : ["pilot"])];
 const up = (...names) =>
@@ -292,13 +300,12 @@ switch (action) {
   case "up": {
     inspect();
     const last = resolve(dir, "current");
+    if (existsSync(history) &&
+        JSON.stringify(JSON.parse(readFileSync(history, "utf8")).images) !== JSON.stringify(inspect()))
+      throw Error("Release tag changed. Use a new version.");
+    prepareLocalBackup();
     if (existsSync(last)) {
       const existing = readFileSync(last, "utf8").trim();
-      if (
-        existsSync(history) &&
-        JSON.stringify(JSON.parse(readFileSync(history, "utf8")).images) !== JSON.stringify(inspect())
-      )
-        throw Error("Release tag changed. Use a new version.");
       if (existing !== version && docker([...common, "ps", "-q", "db"], true).trim()) {
         job("backup", "once");
       }
@@ -341,6 +348,7 @@ switch (action) {
     await check();
     break;
   case "backup":
+    prepareLocalBackup();
     job("backup", "once");
     break;
   case "rollback": {
