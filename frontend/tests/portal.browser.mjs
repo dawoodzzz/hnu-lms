@@ -31,6 +31,7 @@ async function pageAt(path = '/') {
   return page
 }
 async function login(page, email = student, pass = password()) {
+  await page.getByRole('heading', { name: 'Sign in', exact: true }).waitFor()
   await page.locator('input[name=email]').fill(email)
   await page.locator('input[name=password]').fill(pass)
   await page.locator('form button[type=submit]').click()
@@ -90,11 +91,16 @@ test('Protected links, real enrollment, calendar, search, filters, grades and re
   await p.setViewportSize({ width: 1280, height: 900 })
   await scheduleButton('Today').click()
   await nav(p, 'Overview')
+  // The sidebar credit total is already visible while the schedule route is still mounted.
+  await p.waitForURL('**/home')
+  const classes = p.locator('.classcard')
+  await classes.nth(2).waitFor()
   await p.getByText('6 of 18 credits enrolled').waitFor()
   assert.equal(await p.locator('#hnu-portal').getAttribute('data-appearance'), 'light')
-  assert.equal(await p.locator('.classcard').count(), 3)
+  assert.equal(await classes.count(), 3)
   await p.getByLabel('Filter classes').selectOption({ label: 'Labs' })
-  assert.equal(await p.locator('.classcard').count(), 1)
+  await classes.nth(1).waitFor({ state: 'detached' })
+  assert.equal(await classes.count(), 1)
   await p.getByLabel('Class hours by period').selectOption({ label: 'Weekly' })
   await p.getByText('6 hours', { exact: true }).waitFor()
   await p.getByRole('button', { name: 'Show month' }).click()
@@ -105,6 +111,7 @@ test('Protected links, real enrollment, calendar, search, filters, grades and re
   await p.locator('.app.folded').waitFor()
   await p.getByRole('button', { name: 'Expand sidebar' }).click()
   await p.keyboard.press('/')
+  await p.locator('input[aria-label="Search courses"]:focus').waitFor()
   await p.keyboard.type('nour')
   await p.keyboard.press('Enter')
   await p.locator('.reply').first().waitFor()
@@ -875,12 +882,23 @@ test('Activation and password recovery verify the code sent by the test mailer',
   let secret
   for (const kind of ['activation', 'reset']) {
     if (kind === 'reset') await p.getByText('Forgot password?').click()
+    // Both routes and the previous sign-in form have an email field.
+    const activating = kind === 'activation'
+    await p.getByRole('heading', { name: activating ? 'Activate account' : 'Reset password', exact: true }).waitFor()
     await p.locator('[name=email]').fill(fixture.invited)
-    if (kind === 'activation') await p.locator('[name=universityId]').fill('PORTAL-01')
-    await p.getByText('Send verification code').click()
+    if (activating) await p.locator('[name=universityId]').fill('PORTAL-01')
+    const sent = fixture.mail.length
+    const endpoint = activating ? 'activation/request' : 'password/forgot'
+    const [response] = await Promise.all([
+      p.waitForResponse(r => r.url() === fixture.origin + '/api/v1/auth/' + endpoint && r.request().method() === 'POST'),
+      p.getByRole('button', { name: 'Send verification code' }).click(),
+    ])
+    assert.equal(response.status(), 202, endpoint)
     await p.locator('[name=code]').waitFor()
+    assert.equal(fixture.mail.length, sent + 1)
     const mail = fixture.mail.at(-1)
     assert.equal(mail.to, fixture.invited)
+    assert.equal(mail.purpose, activating ? 'ACTIVATION' : 'PASSWORD_RESET')
     await p.locator('[name=code]').fill(mail.code)
     secret = crypto.randomUUID()
     await p.locator('[name=password]').fill(secret)
