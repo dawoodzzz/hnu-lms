@@ -27,6 +27,14 @@ type Status = {
     backupAt: string | null
     dbMs: number | null
     faults: string[]
+    deployment?: {
+      environment: string
+      version: string
+      smtp: boolean | null
+      webExpiry: string | null
+      dbExpiry: string | null
+      gradingOffline: boolean
+    }
   }
 }
 const when = (value: string) =>
@@ -187,6 +195,7 @@ export function Security({ user }: { user: UserProfile }) {
       ),
   })
   const service = status.data?.data.service
+  const runtime = service?.deployment
   const error = status.error || audit.error
   return (
     <>
@@ -216,6 +225,16 @@ export function Security({ user }: { user: UserProfile }) {
           <p className="form-error" role="alert">
             {message(error)}
           </p>
+        )}
+        {runtime && user.role === 'SUPER_ADMIN' && (
+          <div className="deployment-summary" aria-label="Deployment details" role="group">
+            <div><span>Environment</span><strong>{runtime.environment}</strong></div>
+            <div><span>Release</span><strong title={runtime.version}>{runtime.version.slice(0, 14)}</strong></div>
+            <div><span>Mail connection</span><strong>{runtime.smtp === null ? 'Not checked' : runtime.smtp ? 'Connected' : 'Unavailable'}</strong></div>
+            <div><span>AI grading</span><strong>{runtime.gradingOffline ? 'Offline' : 'Enabled'}</strong></div>
+            <div><span>Web server TLS expires</span><strong>{runtime.webExpiry ? when(runtime.webExpiry) : 'Not reported'}</strong></div>
+            <div><span>Database TLS expires</span><strong>{runtime.dbExpiry ? when(runtime.dbExpiry) : 'Not reported'}</strong></div>
+          </div>
         )}
         {service && service.faults.length > 0 && (
           <p className="notice" role="alert">

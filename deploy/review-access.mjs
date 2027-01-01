@@ -32,6 +32,7 @@ if (action === "stop") {
   process.exit(0);
 }
 assert.ok(testing || action === "start", "Choose test, start or stop.");
+if (!testing) compose("up","--no-build","-d","private");
 const status = JSON.parse(ts("status", "--json"));
 const access = resolve(dir, "access");
 mkdirSync(access, {recursive:true, mode:0o755});
@@ -107,8 +108,8 @@ try {
   }
 }
 if (!testing) {
-  execFileSync("docker",["exec",gateway,"tailscale","serve","--bg","http://127.0.0.1:8080"],
-    {...options,stdio:"inherit",timeout:30000});
+  execFileSync("docker",["exec",gateway,"timeout","-k","2","30","tailscale","serve","--bg","http://127.0.0.1:8080"],
+    {...options,stdio:"inherit",timeout:40000});
   const serving = JSON.parse(ts("serve","status","--json"));
   assert.ok(!serving.AllowFunnel);
   assert.equal(serving.Web?.[host + ":443"]?.Handlers?.["/"]?.Proxy, "http://127.0.0.1:8080");

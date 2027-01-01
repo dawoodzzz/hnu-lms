@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import nodemailer from "nodemailer";
 const env = process.env;
 const port = Number(env.SMTP_PORT);
@@ -22,7 +22,8 @@ async function check() {
   try {
     const result = await fetch("http://api:4000/internal/health", { signal: AbortSignal.timeout(8000) });
     if (!result.ok) throw Error();
-    for (const item of (await result.json()).faults) faults.add(item);
+    const state = await result.json();
+    for (const item of state.faults) faults.add(item);
   } catch {
     faults.add("api");
   }
@@ -61,5 +62,6 @@ async function check() {
 }
 for (;;) {
   await check();
+  writeFileSync("/tmp/watch-heartbeat", String(Date.now()));
   await new Promise((done) => setTimeout(done, 20000));
 }

@@ -64,6 +64,22 @@
 #hnu-portal .health-grid > div:first-child {
   background: var(--hover);
 }
+#hnu-portal .deployment-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 14px 22px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--edge);
+  font-size: 13px;
+  color: var(--slate);
+}
+#hnu-portal .deployment-summary strong {
+  display: block;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-size: 14px;
+}
 #hnu-portal .factor-card {
   display: grid;
   gap: 12px;

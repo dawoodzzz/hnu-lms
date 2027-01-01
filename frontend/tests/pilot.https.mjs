@@ -11,7 +11,7 @@ import { execFileSync } from 'node:child_process'
 import assert from 'node:assert/strict'
 const [name = 'demo', mode = 'smoke', version = 'hnu2'] = process.argv.slice(2)
 const readOnly = name === 'demo' || name === 'team'
-if (!['demo', 'ci', 'rehearsal', 'security', 'team', 'drill'].includes(name) || (readOnly && mode !== 'smoke'))
+if (!['demo', 'ci', 'rehearsal', 'security', 'team', 'drill', 'acceptance'].includes(name) || (readOnly && mode !== 'smoke'))
   throw Error('Disposable environments only')
 const dir = new URL('../../deploy/.state/' + name + '/', import.meta.url)
 const file = (p) => new URL(p, dir)
@@ -344,6 +344,15 @@ try {
     assert.match(update, /UPDATE 1/)
     assert.ok(!(await registered()))
     console.log('Rehearsal only: replaced video and dropped registration after ' + point)
+  } else if (mode === 'restart' && name === 'acceptance' && existsSync(dataFile)) {
+    const ref = JSON.parse(readFileSync(dataFile, 'utf8'))
+    const doctor = await client('d1')
+    const current = await doctor.file(ref.media)
+    assert.equal(current.status(), 200)
+    const content = await current.body()
+    assert.equal(content.subarray(-9).toString(), 'version 2')
+    assert.equal(hash(content.subarray(0,-9)), ref.sha)
+    console.log('The changed video and original content survived the service restart.')
   } else if (mode === 'verify' && existsSync(dataFile)) {
     const ref = JSON.parse(readFileSync(dataFile, 'utf8'))
     const who = await client('st01')
@@ -356,6 +365,14 @@ try {
     assert.equal(result.status(), 200)
     assert.equal(hash(await result.body()), ref.sha)
     assert.equal((await (await client('st21')).file(ref.media)).status(), 404)
+    if (name === 'acceptance') {
+      const active = readFileSync(file('current'),'utf8').trim()
+      assert.equal(version, active)
+      writeFileSync(file('recovery-check.json'),JSON.stringify({
+        version, point:ref.point, checkedAt:new Date().toISOString(),
+        images:JSON.parse(readFileSync(file(version+'.json'),'utf8')).images,
+      }),{mode:0o600})
+    }
     console.log(
       'RESTORE VERIFIED: enrollment, SHA-256 of original video, authorized playback and denial to other group.',
     )

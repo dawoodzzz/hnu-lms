@@ -1,5 +1,7 @@
 # Phase 9 | Free team pilot and deployment preparation
 
+This page records the original pilot. Use the [Phase 10 launch guide](HNU-Phase10-Launch.md) for current release and recovery instructions.
+
 **Helwan National University LMS · Engineering · 30 December 2026**  
 **Status** — Hosting deferred. The [local team copy](HNU-Local-Team.md) uses release `teamready2`. Its website and test mailbox listen on this computer only. No remote access, cloud billing or external mail is configured for this copy.
 

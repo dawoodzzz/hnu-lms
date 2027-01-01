@@ -39,7 +39,7 @@ for (const file of [
   ".dockerignore", ".gitignore", ".gitattributes",
   "frontend/index.html", "frontend/vite.config.ts", "backend/prisma.config.ts", "backend/prisma/schema.prisma",
   "docs/data/HNU-ISE-Pilot.demo.json", "docs/data/HNU-ISE-Prep-2026.pilot.json",
-  "deploy/pilot/seed.mjs", "deploy/init.mjs", "deploy/release.mjs",
+  "deploy/pilot/seed.mjs", "deploy/init.mjs", "deploy/release.mjs", "deploy/live-check.mjs", "deploy/renew-tls.mjs",
   "deploy/profiles.mjs", "deploy/vault.mjs", "deploy/qa-check.mjs", "deploy/prehost.test.mjs",
   ...(review ? ["docs/HNU-Private-Review.md"] :
      ["Team-Local.cmd", "docs/HNU-Local-Team.md", "deploy/team.mjs", "deploy/demo-access.mjs", "deploy/local-demo-login.mjs"]),

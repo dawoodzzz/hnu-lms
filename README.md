@@ -45,7 +45,9 @@ Open [the portal](http://localhost:5173) and choose a [development account](fron
 
 ## Testing and private reviews
 
-Run `node --test deploy/prehost.test.mjs` from the repository root to check environment isolation. The [release workflow](.github/workflows/release.yml) describes the full test suite and Docker rehearsal.
+Run `node --test deploy/prehost.test.mjs deploy/live-check.test.mjs` from the repository root to check environment isolation and release safeguards. The [release workflow](.github/workflows/release.yml) describes the full test suite and Docker rehearsal.
+
+The [Phase 10 launch guide](docs/HNU-Phase10-Launch.md) covers the isolated production rehearsal, the Linux release kit, first administrator activation, certificate renewal and recovery. A successful local rehearsal still requires a separate approved host, domain and email service before university use.
 
 For an isolated review, see [local team setup](docs/HNU-Local-Team.md) and [private access](docs/HNU-Private-Review.md). The private review uses fictional data, local mail and offline grading. It requires a running host. GitHub stores the source code and build instructions.
 

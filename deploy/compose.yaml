@@ -125,7 +125,7 @@ services:
     restart: unless-stopped
     networks: [edge, private, scans, grading]
     volumes: [materials:/srv/materials, status:/status:ro]
-    secrets: [runtime, auth, mfa, db-ca, smtp, grading]
+    secrets: [runtime, auth, mfa, db-ca, smtp, grading, web-crt, db-crt]
     depends_on:
       db: {condition: service_healthy}
     stop_grace_period: 40s
