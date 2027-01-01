@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 718" width="1240" height="718" role="img" aria-labelledby="title desc">
+<title id="title">HNU academic management, phase one</title><desc id="desc">A university calendar and faculty setup feed the course, teaching and student records used to verify an enrollment. Existing registration history is retained when archiving.</desc>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" orient="auto" refX="6" refY="3.5"><path d="M0 0L7 3.5L0 7" fill="#8465d2"/></marker>
+<style>text{font-family:"Segoe UI",Arial,sans-serif}.title{font-size:18px;font-weight:650;fill:#221947}.line{font-size:16px;fill:#49516b}.tag{font-size:13px;letter-spacing:1.6px;font-weight:700;fill:#6943bf}.arrow{fill:none;stroke:#8465d2;stroke-width:2.3;marker-end:url(#tip);stroke-linejoin:round}</style></defs>
+<rect width="1240" height="718" rx="24" fill="#f8f8fd"/>
+<text x="40" y="43" class="tag">HELWAN NATIONAL UNIVERSITY  /  LMS  •  PHASE 01</text>
+<text x="39" y="90" font-size="36" font-weight="700" fill="#24194b">Academic management</text>
+<text x="1200" y="89" text-anchor="end" font-size="17" fill="#554f71">From the university calendar to a student’s timetable</text>
+<path d="M40 115H1200" stroke="#e4def4"/>
+<text x="40" y="151" class="tag">SUPER ADMIN</text><text x="409" y="151" class="tag">FACULTY ADMIN OR SUPER ADMIN  /  SELECTED FACULTY</text>
+<path d="M337 245H408M337 429H372V245" class="arrow" style="marker-end:none"/>
+<path d="M373 245H407" class="arrow"/><path d="M337 429H407" class="arrow"/>
+<path d="M705 245H779" class="arrow"/><path d="M705 429H742V277H779" class="arrow"/>
+<path d="M557 503V539" class="arrow"/>
+<path d="M989 318V354" class="arrow"/><path d="M989 502V539" class="arrow"/>
+<path d="M705 612H779" class="arrow"/>
+<g transform="translate(40 172)">
+<rect width="297" height="146" rx="17" fill="#fff" stroke="#e3def5"/>
+<rect width="33" height="27" x="19" y="17" rx="8" fill="#efe9ff"/><text x="35" y="36" text-anchor="middle" font-weight="700" font-size="14" fill="#6037bd">01</text>
+<text x="62" y="37" class="title">University calendar</text>
+<text x="20" y="74" class="line">Academic start year and season</text>
+<text x="20" y="98" class="line">First and last teaching days</text>
+<text x="20" y="122" class="line">Archive or restore a term</text></g>
+<g transform="translate(40 356)">
+<rect width="297" height="146" rx="17" fill="#fff" stroke="#e3def5"/>
+<rect width="33" height="27" x="19" y="17" rx="8" fill="#efe9ff"/><text x="35" y="36" text-anchor="middle" font-weight="700" font-size="14" fill="#6037bd">02</text>
+<text x="62" y="37" class="title">Faculty &amp; accounts</text>
+<text x="20" y="74" class="line">Faculty code and name</text>
+<text x="20" y="98" class="line">Program or department label</text>
+<text x="20" y="122" class="line">Faculty administrator access</text></g>
+<g transform="translate(409 172)">
+<rect width="296" height="146" rx="17" fill="#fff" stroke="#e3def5"/>
+<rect width="33" height="27" x="19" y="17" rx="8" fill="#fff2b3"/><text x="35" y="36" text-anchor="middle" font-weight="700" font-size="14" fill="#725100">03</text>
+<text x="62" y="37" class="title">Faculty term</text>
+<text x="20" y="74" class="line">Registration and add/drop</text>
+<text x="20" y="98" class="line">Deadlines in Cairo time</text>
+<text x="20" y="122" class="line">GPA and credit limits</text></g>
+<g transform="translate(409 356)">
+<rect width="296" height="146" rx="17" fill="#fff" stroke="#e3def5"/>
+<rect width="33" height="27" x="19" y="17" rx="8" fill="#fff2b3"/><text x="35" y="36" text-anchor="middle" font-weight="700" font-size="14" fill="#725100">04</text>
+<text x="62" y="37" class="title">Curriculum</text>
+<text x="20" y="74" class="line">Programs and levels</text>
+<text x="20" y="98" class="line">Courses and prerequisites</text>
+<text x="20" y="122" class="line">Required or elective subjects</text></g>
+<g transform="translate(409 540)">
+<rect width="296" height="146" rx="17" fill="#fff" stroke="#e3def5"/>
+<rect width="33" height="27" x="19" y="17" rx="8" fill="#ffe1eb"/><text x="35" y="36" text-anchor="middle" font-weight="700" font-size="14" fill="#9f305d">07</text>
+<text x="62" y="37" class="title">Student term</text>
+<text x="20" y="74" class="line">Level and optional advisor</text>
+<text x="20" y="98" class="line">Default group and section</text>
+<text x="20" y="122" class="line">Reason for manual changes</text></g>
+<g transform="translate(780 172)">
+<rect width="420" height="146" rx="17" fill="#fff" stroke="#e3def5"/>
+<rect width="33" height="27" x="19" y="17" rx="8" fill="#fff2b3"/><text x="35" y="36" text-anchor="middle" font-weight="700" font-size="14" fill="#725100">05</text>
+<text x="62" y="37" class="title">Teaching groups</text>
+<text x="20" y="74" class="line">One doctor per course group</text>
+<text x="20" y="98" class="line">Capacity and section access</text>
+<text x="20" y="122" class="line">Teaching assistants assigned by section</text></g>
+<g transform="translate(780 356)">
+<rect width="420" height="146" rx="17" fill="#fff" stroke="#e3def5"/>
+<rect width="33" height="27" x="19" y="17" rx="8" fill="#fff2b3"/><text x="35" y="36" text-anchor="middle" font-weight="700" font-size="14" fill="#725100">06</text>
+<text x="62" y="37" class="title">Weekly timetable</text>
+<text x="20" y="74" class="line">Rooms, days and times</text>
+<text x="20" y="98" class="line">Whole-group lectures and section meetings</text>
+<text x="20" y="122" class="line">Check staff, room and student conflicts</text></g>
+<g transform="translate(780 540)"><rect width="420" height="146" rx="17" fill="#6740cc"/><text x="22" y="38" font-size="20" font-weight="650" fill="white">08  ·  Confirm enrollment</text>
+<text x="22" y="73" fill="white" font-size="16">Check eligibility, seats and timetable.</text>
+<text x="22" y="99" fill="white" font-size="16">Reserve the place and update the roster,</text>
+<text x="22" y="123" fill="white" font-size="16">student schedule and course access.</text></g>
+<g transform="translate(40 554)"><text class="tag" y="14">SCOPE AND HISTORY</text><text y="48" class="line">Local admins work in one faculty.</text><text y="73" class="line">Shared courses are managed centrally.</text><text y="98" class="line">Archiving keeps academic records.</text></g>
+</svg>

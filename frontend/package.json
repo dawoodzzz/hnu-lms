@@ -1,0 +1,33 @@
+{
+  "name": "hnu-portal",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node --test tests/portal.browser.mjs && node --test tests/teaching.browser.mjs && node --test tests/results.browser.mjs && node --test tests/attendance.browser.mjs && node --test tests/ai-grading.browser.mjs && node --test tests/batch-grading.browser.mjs"
+  },
+  "dependencies": {
+    "@fontsource/poppins": "^6.0.0",
+    "@tanstack/react-query": "^5.108.10",
+    "fflate": "0.8.4",
+    "jsqr": "1.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6"
+  }
+}

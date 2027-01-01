@@ -1,0 +1,914 @@
+/* The week and day views share a Cairo wall-time axis. */
+#hnu-portal .sc-schedule {
+  --sc-line: light-dark(#e7e6f1, #453d58);
+  --sc-muted: light-dark(#6c6a7f, #c2bcd2);
+  --sc-soft: light-dark(#f6f5fb, #302940);
+  --sc-today: light-dark(#faf8ff, #2a223f);
+  --sc-axis: 74px;
+  --sc-hour: clamp(55px, calc(10dvh - 37.5px), 82px);
+  --sc-brand: light-dark(#7040e8, #8050eb);
+  container: schedule / inline-size;
+}
+#hnu-portal .sc-hue-0 {
+  --sc-fill: light-dark(#e0efff, #203d5b);
+  --sc-tone: light-dark(#255990, #a0d2ff);
+  --sc-edge: light-dark(#5299eb, #7db8ff);
+}
+#hnu-portal .sc-hue-1 {
+  --sc-fill: light-dark(#ebe4ff, #3c3064);
+  --sc-tone: light-dark(#5836ab, #cebcff);
+  --sc-edge: light-dark(#8856ef, #b493ff);
+}
+#hnu-portal .sc-hue-2 {
+  --sc-fill: light-dark(#fff3cc, #49391e);
+  --sc-tone: light-dark(#87590c, #ffda89);
+  --sc-edge: light-dark(#ecaf31, #fada78);
+}
+#hnu-portal .sc-hue-3 {
+  --sc-fill: light-dark(#d8f5ec, #173e39);
+  --sc-tone: light-dark(#116958, #9aebd4);
+  --sc-edge: light-dark(#2db59a, #5fdabf);
+}
+#hnu-portal .sc-hue-4 {
+  --sc-fill: light-dark(#ffe0ed, #52293e);
+  --sc-tone: light-dark(#ab285f, #ffb2d0);
+  --sc-edge: light-dark(#f06296, #ff89b9);
+}
+#hnu-portal .sc-hue-5 {
+  --sc-fill: light-dark(#ffe7d8, #543428);
+  --sc-tone: light-dark(#9b471d, #ffbc97);
+  --sc-edge: light-dark(#f08c50, #ffac73);
+}
+#hnu-portal .sc-bar,
+#hnu-portal .sc-title,
+#hnu-portal .sc-tools,
+#hnu-portal .sc-nav,
+#hnu-portal .sc-filter,
+#hnu-portal .sc-views,
+#hnu-portal .sc-arrows,
+#hnu-portal .sc-range,
+#hnu-portal .sc-count,
+#hnu-portal .sc-kind,
+#hnu-portal .sc-room {
+  display: flex;
+  align-items: center;
+}
+#hnu-portal .sc-bar {
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+#hnu-portal .sc-title {
+  gap: 16px;
+}
+#hnu-portal .sc-title h1 {
+  font-size: 25px;
+  letter-spacing: -0.75px;
+}
+#hnu-portal .sc-title .term-pick {
+  margin: 0;
+}
+#hnu-portal .sc-title > strong {
+  padding-left: 16px;
+  border-left: 1px solid var(--sc-line);
+  color: var(--sc-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+#hnu-portal .sc-tools {
+  gap: 14px;
+}
+#hnu-portal .sc-filter,
+#hnu-portal .sc-nav .sc-reset {
+  justify-content: center;
+  gap: 9px;
+  min-height: 39px;
+  padding: 0 14px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--sc-line);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+#hnu-portal .sc-filter,
+#hnu-portal .sc-range {
+  position: relative;
+  min-width: 0;
+}
+#hnu-portal .sc-filter .ico:last-of-type,
+#hnu-portal .sc-range .ico {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2;
+}
+#hnu-portal .sc-filter select,
+#hnu-portal .sc-range input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  font:
+    14px Poppins,
+    sans-serif;
+  cursor: pointer;
+}
+#hnu-portal .sc-filter:focus-within,
+#hnu-portal .sc-range:focus-within {
+  outline: 3px solid var(--purple);
+  outline-offset: 2px;
+}
+#hnu-portal .sc-views {
+  padding: 3px;
+  gap: 2px;
+  border-radius: 11px;
+  background: light-dark(#efedf7, #332e44);
+}
+#hnu-portal .sc-views button {
+  font-size: 12.5px;
+  font-weight: 500;
+  border-radius: 8px;
+  padding: 0 14px;
+  height: 34px;
+  color: var(--slate);
+  justify-content: center;
+}
+#hnu-portal .sc-views button .ico {
+  width: 16px;
+  height: 16px;
+}
+#hnu-portal .sc-views button:hover,
+#hnu-portal .sc-range:hover {
+  color: var(--action);
+}
+#hnu-portal .sc-views button[aria-pressed='true'] {
+  color: white;
+  background: var(--sc-brand);
+  box-shadow: 0 2px 4px #4e28a82b;
+}
+#hnu-portal .sc-paper {
+  border-radius: 16px;
+  overflow: clip;
+  background: var(--paper);
+  border: 1px solid var(--sc-line);
+  box-shadow: 0 2px 5px #311b6404;
+}
+#hnu-portal .sc-nav {
+  gap: 14px;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--sc-line);
+}
+#hnu-portal .sc-nav .sc-reset {
+  min-height: 35px;
+  padding: 0 17px;
+  border-radius: 9px;
+  color: var(--action);
+}
+#hnu-portal .sc-arrows {
+  gap: 2px;
+}
+#hnu-portal .sc-arrows button,
+#hnu-portal .sc-dialog-head button {
+  width: 32px;
+  height: 32px;
+  justify-content: center;
+  border-radius: 50%;
+}
+#hnu-portal .sc-arrows button:not(:disabled):hover,
+#hnu-portal .sc-filter:hover,
+#hnu-portal .sc-filtered,
+#hnu-portal .sc-nav .sc-reset:hover {
+  background: var(--lav);
+  color: var(--action);
+}
+#hnu-portal .sc-arrows button:disabled,
+#hnu-portal .sc-strip button:disabled {
+  opacity: 0.4;
+}
+#hnu-portal .sc-range {
+  gap: 9px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.45px;
+  border-radius: 5px;
+}
+#hnu-portal .sc-range .ico {
+  color: var(--sc-muted);
+}
+#hnu-portal .sc-count {
+  gap: 9px;
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--sc-muted);
+}
+#hnu-portal .sc-count i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+#hnu-portal .sc-viewport {
+  position: relative;
+  isolation: isolate;
+}
+#hnu-portal .sc-canvas {
+  padding-bottom: 20px;
+}
+#hnu-portal .sc-viewport:has(.sc-strip:last-child) .sc-canvas {
+  padding-bottom: 0;
+}
+#hnu-portal .sc-strip,
+#hnu-portal .sc-track {
+  display: grid;
+  grid-template-columns: var(--sc-axis) repeat(7, minmax(0, 1fr));
+}
+#hnu-portal .sc-strip {
+  position: sticky;
+  top: var(--head);
+  z-index: 3;
+  border-bottom: 1px solid var(--sc-line);
+  background: var(--paper);
+}
+#hnu-portal .sc-strip button,
+#hnu-portal .sc-zone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 0;
+  color: var(--sc-muted);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+  border-radius: 0;
+}
+#hnu-portal .sc-strip button strong {
+  display: grid;
+  place-items: center;
+  height: 34px;
+  width: 34px;
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.45px;
+  border-radius: 50%;
+}
+#hnu-portal .sc-strip button:not(:disabled):hover strong {
+  background: var(--lav);
+  color: var(--action);
+}
+#hnu-portal .sc-strip button[aria-current],
+#hnu-portal .sc-strip button.sc-focus {
+  color: var(--action);
+  font-weight: 600;
+}
+#hnu-portal .sc-strip button[aria-current='date']:enabled strong,
+#hnu-portal .sc-single .sc-strip button.sc-focus:enabled strong {
+  color: white;
+  background: var(--sc-brand);
+}
+#hnu-portal .sc-single .sc-strip button[aria-current='date']:not(.sc-focus) strong {
+  background: var(--lav);
+  color: var(--action);
+}
+#hnu-portal .sc-zone {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 11px;
+  font-weight: 400;
+  background: var(--paper);
+}
+#hnu-portal .sc-track {
+  position: relative;
+  margin-top: 16px;
+  height: calc(var(--sc-hour) * var(--sc-hours));
+}
+#hnu-portal .sc-axis {
+  z-index: 2;
+  position: sticky;
+  left: 0;
+  background: var(--paper);
+  color: var(--sc-muted);
+  font-size: 11px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+#hnu-portal .sc-axis span {
+  position: absolute;
+  right: 15px;
+  transform: translateY(-50%);
+  line-height: 1;
+}
+#hnu-portal .sc-axis span::after {
+  content: '';
+  position: absolute;
+  left: calc(100% + 8px);
+  top: 50%;
+  height: 1px;
+  width: 7px;
+  background: var(--sc-line);
+}
+#hnu-portal .sc-column {
+  min-width: 0;
+  position: relative;
+  background-image: linear-gradient(to bottom, var(--sc-line) 1px, transparent 1px);
+  background-size: 100% var(--sc-hour);
+  border-left: 1px solid var(--sc-line);
+  box-shadow: inset 0 -1px 0 var(--sc-line);
+}
+#hnu-portal .sc-today {
+  background-color: var(--sc-today);
+}
+#hnu-portal .sc-off {
+  background-color: var(--sc-soft);
+}
+#hnu-portal .sc-block {
+  position: absolute;
+  min-width: 0;
+  container: meeting / size;
+}
+#hnu-portal .sc-entry.event {
+  position: absolute;
+  inset: 3px;
+  flex-direction: column;
+  gap: 3px;
+  background: var(--sc-fill);
+  color: var(--ink);
+  width: calc(100% - 6px);
+  padding: 9px 9px 8px 10px;
+  border-left: 3px solid var(--sc-edge);
+  border-radius: 8px;
+  align-items: stretch;
+  justify-content: flex-start;
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 1.35;
+  transition:
+    box-shadow 0.15s ease,
+    filter 0.15s ease;
+}
+#hnu-portal .sc-entry.event:hover,
+#hnu-portal .sc-entry.event:focus-visible {
+  box-shadow: 0 2px 7px #27204920;
+  filter: saturate(1.18);
+  z-index: 1;
+}
+#hnu-portal .sc-entry.event:hover strong {
+  color: var(--sc-tone);
+}
+#hnu-portal .sc-kind {
+  color: var(--sc-tone);
+  font-size: 10.5px;
+  font-weight: 600;
+  gap: 5px;
+}
+#hnu-portal .sc-kind .ico {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2;
+}
+#hnu-portal .sc-entry strong,
+#hnu-portal .sc-row strong {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.16px;
+  overflow-wrap: anywhere;
+}
+#hnu-portal .sc-entry strong {
+  margin-top: 1px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+#hnu-portal .sc-time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#hnu-portal .sc-room,
+#hnu-portal .sc-speaker {
+  color: var(--sc-tone);
+  gap: 4px;
+  font-size: 10.5px;
+}
+#hnu-portal .sc-room {
+  margin-top: auto;
+}
+#hnu-portal .sc-room .ico {
+  width: 12px;
+  height: 12px;
+}
+#hnu-portal .sc-room span,
+#hnu-portal .sc-speaker {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#hnu-portal .sc-speaker {
+  margin-left: 16px;
+}
+#hnu-portal .sc-now {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--berry);
+  pointer-events: none;
+  z-index: 1;
+}
+#hnu-portal .sc-now::before {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  top: -3.5px;
+  left: -4px;
+  background: inherit;
+}
+@container meeting (width < 145px) {
+  #hnu-portal .sc-entry.event {
+    padding: 8px 6px;
+    gap: 2px;
+  }
+  #hnu-portal .sc-entry strong {
+    font-size: 12px;
+  }
+  #hnu-portal .sc-entry .sc-room {
+    font-size: 10px;
+    gap: 2px;
+  }
+}
+@container meeting (width < 120px) {
+  #hnu-portal .sc-entry.event {
+    padding-inline: 5px;
+  }
+  #hnu-portal .sc-entry .sc-room .ico {
+    display: none;
+  }
+  #hnu-portal .sc-entry .sc-speaker {
+    margin-left: 0;
+  }
+  #hnu-portal .sc-entry .sc-time {
+    font-size: 10px;
+  }
+}
+@container meeting (height < 123px) {
+  #hnu-portal .sc-entry.event {
+    padding-block: 6px;
+    gap: 1px;
+  }
+  #hnu-portal .sc-entry:has(.sc-speaker) strong {
+    -webkit-line-clamp: 2;
+  }
+}
+@container meeting (height < 108px) {
+  #hnu-portal .sc-entry.event {
+    padding-block: 5px;
+    gap: 1px;
+  }
+  #hnu-portal .sc-entry strong {
+    -webkit-line-clamp: 2;
+    font-size: 12px;
+  }
+  #hnu-portal .sc-entry .sc-speaker {
+    display: none;
+  }
+}
+@container meeting (min-height: 108px) and (120px <= width < 135px) {
+  #hnu-portal .sc-entry strong {
+    font-size: 11.5px;
+    letter-spacing: -0.32px;
+  }
+}
+@container meeting (width < 120px) {
+  #hnu-portal .sc-entry strong {
+    font-size: 10.75px;
+    letter-spacing: -0.35px;
+  }
+}
+@container meeting (height < 88px) {
+  #hnu-portal .sc-entry .sc-room,
+  #hnu-portal .sc-entry .sc-kind {
+    display: none;
+  }
+}
+@container meeting (width < 90px) or (height < 56px) {
+  #hnu-portal .sc-entry.event {
+    padding: 3px 4px;
+  }
+  #hnu-portal .sc-entry .sc-time,
+  #hnu-portal .sc-entry .sc-room,
+  #hnu-portal .sc-entry .sc-speaker {
+    display: none;
+  }
+  #hnu-portal .sc-entry strong {
+    font-size: 10px;
+  }
+}
+@container meeting (height < 40px) {
+  #hnu-portal .sc-entry.event {
+    padding: 0 3px;
+    inset-block: 1px;
+  }
+  #hnu-portal .sc-entry strong {
+    -webkit-line-clamp: 1;
+  }
+}
+#hnu-portal .sc-single .sc-strip {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+#hnu-portal .sc-single .sc-track {
+  grid-template-columns: var(--sc-axis) 1fr;
+  --sc-hour: clamp(75px, 9vh, 94px);
+}
+#hnu-portal .sc-dots {
+  height: 4px;
+}
+#hnu-portal .sc-dots i {
+  width: 4px;
+  height: 4px;
+  display: block;
+  background: var(--purple);
+  border-radius: 50%;
+}
+#hnu-portal .sc-single .sc-entry {
+  padding: 14px 16px;
+  gap: 6px;
+}
+#hnu-portal .sc-single .sc-entry strong {
+  font-size: 16px;
+}
+#hnu-portal .sc-single .sc-entry .sc-time,
+#hnu-portal .sc-single .sc-entry .sc-room,
+#hnu-portal .sc-single .sc-entry .sc-kind {
+  font-size: 12.5px;
+}
+#hnu-portal .sc-single .sc-entry .sc-room .ico {
+  height: 15px;
+  width: 15px;
+}
+@container meeting (height < 120px) or (width < 220px) {
+  #hnu-portal .sc-single .sc-entry {
+    padding: 6px;
+    gap: 2px;
+  }
+  #hnu-portal .sc-single .sc-entry strong {
+    font-size: 12px;
+  }
+}
+#hnu-portal .sc-list section {
+  padding: 18px 22px 12px;
+}
+#hnu-portal .sc-list section + section {
+  border-top: 1px solid var(--sc-line);
+}
+#hnu-portal .sc-list h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+#hnu-portal .sc-row.event {
+  display: grid;
+  grid-template-columns: 108px 90px minmax(0, 1fr) 22px;
+  gap: 14px;
+  padding: 11px 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  border-top: none;
+}
+#hnu-portal .sc-row.event:hover {
+  background: var(--sc-soft);
+}
+#hnu-portal .sc-row > .ico {
+  color: var(--sc-muted);
+}
+#hnu-portal .sc-type {
+  background: var(--sc-fill);
+  color: var(--sc-tone);
+  border-radius: 7px;
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#hnu-portal .sc-row-copy {
+  display: grid;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+#hnu-portal .sc-row-copy span {
+  font-size: 12px;
+  color: var(--slate);
+}
+#hnu-portal .sc-dialog {
+  position: fixed;
+  inset: var(--sc-y, 20vh) auto auto var(--sc-x, 25vw);
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  border: none;
+  box-shadow:
+    0 12px 42px #1c154128,
+    0 1px 5px #140c3621;
+  padding: 0;
+  border-radius: 16px;
+  width: min(365px, calc(100vw - 30px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+#hnu-portal .sc-dialog::backdrop {
+  background: rgb(23 18 46 / 0.12);
+}
+#hnu-portal .sc-dialog-head {
+  padding: 13px 19px 19px;
+  background: var(--sc-fill);
+}
+#hnu-portal .sc-dialog-head .sc-kind {
+  font-size: 13px;
+}
+#hnu-portal .sc-dialog-head h2 {
+  margin-top: 6px;
+  font-size: 20px;
+}
+#hnu-portal .sc-dialog-head button {
+  color: var(--sc-tone);
+}
+#hnu-portal .sc-dialog-head button:hover {
+  background: var(--paper);
+}
+#hnu-portal .sc-info {
+  padding: 20px;
+  display: grid;
+  gap: 16px;
+}
+#hnu-portal .sc-info > div {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-weight: 500;
+}
+#hnu-portal .sc-info > div .ico {
+  color: var(--sc-muted);
+  margin-top: 2px;
+}
+#hnu-portal .sc-info small {
+  display: block;
+  margin-top: 3px;
+  font-weight: 400;
+  color: var(--slate);
+  font-size: 12px;
+}
+#hnu-portal .sc-info .sc-open {
+  padding: 11px 15px;
+  background: var(--sc-brand);
+  color: white;
+  border-radius: 9px;
+  font-weight: 500;
+  justify-content: center;
+}
+#hnu-portal .sc-open:hover {
+  filter: brightness(0.93);
+}
+@container schedule (max-width: 715px) {
+  #hnu-portal .sc-week {
+    overflow: auto;
+    max-height: max(460px, calc(100dvh - 240px));
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline-start: var(--sc-axis);
+  }
+  #hnu-portal .sc-week .sc-canvas {
+    --sc-visible: 4;
+    width: calc(var(--sc-axis) + (100cqi - 2px - var(--sc-axis)) * 7 / var(--sc-visible));
+  }
+  #hnu-portal .sc-week .sc-strip button {
+    scroll-snap-align: none start;
+  }
+  #hnu-portal .sc-week .sc-strip {
+    top: 0;
+  }
+  #hnu-portal .sc-week .sc-zone {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+  }
+}
+@container schedule (min-width: 716px) and (max-width: 930px) {
+  #hnu-portal .sc-week .sc-strip,
+  #hnu-portal .sc-week .sc-track {
+    grid-template-columns: var(--sc-axis) var(--sc-compact-days);
+  }
+  #hnu-portal .sc-week .sc-room .ico {
+    display: none;
+  }
+  #hnu-portal .sc-week .sc-speaker {
+    margin-left: 0;
+  }
+}
+@container schedule (max-width: 590px) {
+  #hnu-portal .sc-week .sc-canvas {
+    --sc-visible: 3;
+  }
+}
+@container schedule (max-width: 930px) {
+  #hnu-portal .sc-week {
+    --sc-axis: 54px;
+  }
+  #hnu-portal .sc-week .sc-axis span {
+    right: 11px;
+  }
+  #hnu-portal .sc-title h1 {
+    font-size: 23px;
+  }
+  #hnu-portal .sc-tools {
+    gap: 9px;
+  }
+  #hnu-portal .sc-views button {
+    padding-inline: 10px;
+  }
+  #hnu-portal .sc-nav {
+    padding-inline: 16px;
+    gap: 9px;
+  }
+  #hnu-portal .sc-range {
+    font-size: 16px;
+  }
+  #hnu-portal .sc-bar {
+    gap: 12px;
+  }
+}
+@container schedule (max-width: 680px) {
+  #hnu-portal .sc-title {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  #hnu-portal .sc-title > strong {
+    border: none;
+    padding: 0;
+  }
+  #hnu-portal .sc-title .term-pick select {
+    font-size: 12px;
+  }
+  #hnu-portal .sc-tools {
+    width: 100%;
+    justify-content: space-between;
+    gap: 7px;
+  }
+  #hnu-portal .sc-bar {
+    margin-bottom: 14px;
+  }
+  #hnu-portal .sc-nav {
+    gap: 9px;
+    padding: 12px 13px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  #hnu-portal .sc-count {
+    display: none;
+  }
+  #hnu-portal .sc-range {
+    font-size: 15px;
+    order: -1;
+    gap: 5px;
+    margin-right: auto;
+  }
+  #hnu-portal .sc-nav .sc-reset {
+    font-size: 12px;
+    padding: 0 12px;
+    min-height: 33px;
+  }
+  #hnu-portal .sc-arrows button {
+    width: 30px;
+  }
+  #hnu-portal .sc-single .sc-strip button {
+    font-size: 10px;
+  }
+  #hnu-portal .sc-single .sc-strip button strong {
+    font-size: 17px;
+    width: 30px;
+    height: 30px;
+  }
+  #hnu-portal .sc-single .sc-track {
+    --sc-axis: 54px;
+  }
+  #hnu-portal .sc-axis span {
+    right: 10px;
+    font-size: 10px;
+  }
+  #hnu-portal .sc-list section {
+    padding: 16px 14px 8px;
+  }
+  #hnu-portal .sc-row.event {
+    grid-template-columns: auto minmax(0, 1fr) 16px;
+    gap: 7px 10px;
+    padding-inline: 0;
+  }
+  #hnu-portal .sc-row .sc-time {
+    font-size: 12px;
+  }
+  #hnu-portal .sc-type {
+    justify-self: start;
+    font-size: 11px;
+    padding: 3px 7px;
+  }
+  #hnu-portal .sc-row-copy {
+    grid-column: 1/3;
+    grid-row: 2;
+  }
+  #hnu-portal .sc-row .ico {
+    grid-column: 3;
+    grid-row: 1/3;
+  }
+  #hnu-portal .sc-row.event + .sc-row.event {
+    border-radius: 0;
+    border-top: 1px solid var(--sc-line);
+  }
+}
+@container schedule (max-width: 480px) {
+  #hnu-portal .sc-filter {
+    font-size: 12px;
+    gap: 7px;
+    padding: 0 10px;
+    min-height: 38px;
+  }
+  #hnu-portal .sc-views button {
+    font-size: 12px;
+    padding: 0 11px;
+    height: 32px;
+  }
+  #hnu-portal .sc-views button .ico {
+    display: none;
+  }
+  #hnu-portal .sc-nav {
+    gap: 6px;
+  }
+  #hnu-portal .sc-week .sc-canvas {
+    --sc-visible: 2;
+  }
+  #hnu-portal .sc-nav:has(+ .sc-week) .sc-range,
+  #hnu-portal .sc-nav:has(+ .sc-list) .sc-range {
+    width: 100%;
+    margin-bottom: 4px;
+  }
+  #hnu-portal .sc-single .sc-entry {
+    padding-inline: 12px;
+  }
+  #hnu-portal .sc-single .sc-entry strong {
+    font-size: 14px;
+  }
+}
+@container schedule (max-width: 325px) {
+  #hnu-portal .sc-tools .sc-views {
+    flex: 1;
+  }
+  #hnu-portal .sc-tools .sc-views button {
+    padding: 0 4px;
+    flex: 1;
+  }
+  #hnu-portal .sc-tools .sc-filter {
+    padding: 0 7px;
+  }
+}
+@container schedule (max-width: 355px) {
+  #hnu-portal .sc-filter .ico:first-child {
+    display: none;
+  }
+  #hnu-portal .sc-views button {
+    padding: 0 8px;
+  }
+  #hnu-portal .sc-title h1 {
+    font-size: 20px;
+  }
+  #hnu-portal .sc-nav .sc-range {
+    width: 100%;
+    margin-bottom: 2px;
+  }
+}
+@media (max-width: 600px) {
+  #hnu-portal .sc-dialog {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 20px 20px 0 0;
+  }
+  #hnu-portal .sc-dialog::backdrop {
+    background: rgb(24 17 48 / 0.27);
+  }
+  #hnu-portal .sc-info {
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+}

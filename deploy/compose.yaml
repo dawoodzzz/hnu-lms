@@ -1,0 +1,224 @@
+x-logs: &logs
+  driver: json-file
+  options: {max-size: "10m", max-file: "5"}
+
+x-image: &database
+  logging: *logs
+  image: hnu-db:${RELEASE:?specify RELEASE}
+  build: {context: .., dockerfile: deploy/images/Database.Dockerfile}
+
+x-node: &node
+  logging: *logs
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  init: true
+  environment: &appvars
+    RELEASE_ID: ${RELEASE}
+    RECOVERY: ${RECOVERY:-false}
+    NODE_ENV: ${MODE:?}
+    POSTGRES_DB: ${DATABASE:?}
+    WEB_ORIGIN: ${ORIGIN:?}
+    ATTENDANCE_CAMPUS: "${ATTENDANCE_CAMPUS:-}"
+    TRUSTED_PROXY: ${EDGE_IP:?}
+    CLAMD_HOST: scanner
+    STORAGE_MB: ${STORAGE_MB:-5120}
+    DB_POOL_MAX: ${DB_POOL_MAX:-10}
+    GRADING_OFFLINE: ${GRADING_OFFLINE:-false}
+    UNIVERSITY_DOMAINS: ${DOMAINS:?}
+    SMTP_HOST: ${SMTP_HOST:?}
+    SMTP_PORT: ${SMTP_PORT:?}
+    SMTP_USER: ${SMTP_USER:-}
+    SMTP_FROM: ${SMTP_FROM:?}
+
+services:
+  db:
+    <<: *database
+    restart: unless-stopped
+    shm_size: 256mb
+    environment:
+      POSTGRES_DB: ${DATABASE}
+      POSTGRES_PASSWORD_FILE: /run/secrets/owner
+      POSTGRES_INITDB_ARGS: --data-checksums
+      ARCHIVE_MODE: ${ARCHIVE_MODE:-on}
+    secrets: [owner, runtime, migrator, db-key, db-crt, archive]
+    volumes:
+      - data:/var/lib/postgresql/data
+      - socket:/var/run/postgresql
+      - type: bind
+        source: ${VAULT:?}
+        target: /vault
+        read_only: ${RECOVERY:-false}
+        bind: {create_host_path: false}
+    networks: [private]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U hnu_app -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+    stop_grace_period: 60s
+  migrations:
+    <<: *node
+    profiles: [jobs]
+    image: hnu-migrations:${RELEASE}
+    build: {context: .., dockerfile: deploy/images/Dockerfile, target: migrations}
+    networks: [private]
+    secrets: [migrator, db-ca]
+  scanner:
+    logging: *logs
+    image: clamav/clamav:stable@sha256:46eb6eaa5c37f92e472b9347090a5bb09f6d2ed57a0fce36af0843ddea98eddd
+    restart: unless-stopped
+    networks: [scans, updates]
+    volumes: [signatures:/var/lib/clamav]
+    environment:
+      CLAMD_CONF_StreamMaxLength: 520M
+      CLAMD_CONF_MaxFileSize: 520M
+      CLAMD_CONF_MaxScanSize: 900M
+      CLAMD_CONF_AlertExceedsMax: "yes"
+      CLAMD_CONF_AlertEncrypted: "yes"
+      CLAMD_CONF_MaxThreads: "3"
+      CLAMD_CONF_MaxScanTime: "160000"
+    healthcheck:
+      test: ["CMD-SHELL", "clamdscan --ping=2"]
+      start_period: 120s
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  monitor:
+    <<: *node
+    image: hnu-api:${RELEASE}
+    command: ["node","watch.mjs"]
+    restart: unless-stopped
+    networks: [edge, private]
+    secrets: [smtp]
+    environment:
+      <<: *appvars
+      ALERT_TO: ${ALERT_TO:-alerts@hnu.test}
+  grader:
+    logging: *logs
+    environment:
+      GRADING_OFFLINE: ${GRADING_OFFLINE:-false}
+    image: hnu-grader:${RELEASE}
+    build: {context: .., dockerfile: deploy/images/Dockerfile, target: grader}
+    init: true
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: ["/tmp:size=160m,mode=1777,noexec,nosuid,nodev"]
+    mem_limit: 768m
+    pids_limit: 64
+    networks: [grading, grading_out]
+    secrets: [grading]
+    volumes: ["${DIR}/grading:/srv/grading"]
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4050/live').then(r=>process.exit(r.ok?0:1))"]
+      interval: 10s
+      timeout: 4s
+      retries: 5
+      start_period: 5s
+  api:
+    <<: *node
+    image: hnu-api:${RELEASE}
+    build: {context: .., dockerfile: deploy/images/Dockerfile, target: api}
+    restart: unless-stopped
+    networks: [edge, private, scans, grading]
+    volumes: [materials:/srv/materials, status:/status:ro]
+    secrets: [runtime, auth, mfa, db-ca, smtp, grading]
+    depends_on:
+      db: {condition: service_healthy}
+    stop_grace_period: 40s
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4000/ready').then(r=>process.exit(r.ok?0:1))"]
+      interval: 8s
+      timeout: 6s
+      retries: 6
+      start_period: 10s
+  web:
+    logging: *logs
+    image: hnu-web:${RELEASE}
+    build: {context: .., dockerfile: deploy/images/Dockerfile, target: web}
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks:
+      edge: {ipv4_address: "${EDGE_IP}"}
+    secrets: [web-key, web-crt]
+    ports: ["${BIND_HOST:?}:${TLS_PORT:?}:8443"]
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL","wget -q --no-check-certificate -O /dev/null https://127.0.0.1:8443/login"]
+      interval: 8s
+      timeout: 4s
+      retries: 5
+  backup:
+    <<: *database
+    profiles: [jobs]
+    network_mode: none
+    entrypoint: ["/ops/backup.sh"]
+    command: ["loop"]
+    restart: unless-stopped
+    secrets: [archive, files-pass]
+    volumes:
+      - data:/var/lib/postgresql/data:ro
+      - socket:/var/run/postgresql
+      - materials:/materials:ro
+      - status:/status
+      - ${DIR:?}/settings:/settings:ro
+      - type: bind
+        source: ${VAULT}
+        target: /vault
+        bind: {create_host_path: false}
+    healthcheck:
+      test: ["CMD-SHELL", "test -n \"$$(find /tmp -name last-success -mmin -15)\""]
+      start_interval: 4s
+      interval: 45s
+      timeout: 3s
+      retries: 2
+      start_period: 120s
+  restore:
+    <<: *database
+    profiles: [jobs]
+    network_mode: none
+    entrypoint: ["/ops/restore.sh"]
+    secrets: [archive, files-pass]
+    volumes:
+      - data:/var/lib/postgresql/data
+      - materials:/materials
+      - ${VAULT}:/vault:ro
+
+networks:
+  grading: {internal: true}
+  grading_out: {}
+  scans: {internal: true}
+  updates: {}
+  private: {internal: true}
+  edge:
+    ipam:
+      config:
+        - subnet: ${EDGE_NET:?}
+volumes:
+  signatures:
+  status:
+  data:
+  materials:
+  socket:
+secrets:
+  grading: {file: "${DIR}/settings/grading"}
+  owner: {file: "${DIR}/settings/owner"}
+  runtime: {file: "${DIR}/settings/runtime"}
+  migrator: {file: "${DIR}/settings/migrator"}
+  mfa: {file: "${DIR}/settings/mfa"}
+  auth: {file: "${DIR}/settings/auth"}
+  smtp: {file: "${DIR}/settings/smtp"}
+  db-key: {file: "${DIR}/settings/db.key"}
+  db-crt: {file: "${DIR}/settings/db.crt"}
+  db-ca: {file: "${DIR}/settings/ca.crt"}
+  web-key: {file: "${DIR}/settings/web.key"}
+  web-crt: {file: "${DIR}/settings/web.crt"}
+  archive: {file: "${DIR}/keys/archive"}
+  files-pass: {file: "${DIR}/keys/files-pass"}

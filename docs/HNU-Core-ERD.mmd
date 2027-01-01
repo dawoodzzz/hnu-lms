@@ -1,0 +1,371 @@
+erDiagram
+    users ||--o{ auth_sessions : "user_id"
+    auth_sessions {
+        uuid id PK
+        timestamptz created_at
+        uuid user_id FK
+        char(64) refresh_digest UK
+        timestamptz expires_at
+        timestamptz revoked_at "nullable"
+    }
+    faculties ||--o{ programs : "faculty_id"
+    faculties |o--o{ users : "faculty_id"
+    programs |o--o{ users : "program_id"
+    users ||--o| students : "user_id"
+    programs ||--o{ students : "admission_program_id"
+    programs ||--o{ students : "current_program_id"
+    faculties ||--o{ faculty_terms : "faculty_id"
+    terms ||--o{ faculty_terms : "term_id"
+    programs ||--o{ levels : "program_id"
+    students ||--o{ student_terms : "student_id"
+    faculty_terms ||--o{ student_terms : "faculty_term_id"
+    terms ||--o{ student_terms : "term_id"
+    levels ||--o{ student_terms : "level_id"
+    users |o--o{ student_terms : "advisor_id"
+    programs ||--o{ program_courses : "program_id"
+    courses ||--o{ program_courses : "course_id"
+    levels |o--o{ program_courses : "level_id"
+    courses ||--o{ prerequisites : "course_id"
+    courses ||--o{ prerequisites : "required_course_id"
+    courses ||--o{ offerings : "course_id"
+    faculty_terms ||--o{ offerings : "faculty_term_id"
+    users ||--o{ offerings : "doctor_id"
+    offerings ||--o{ sections : "offering_id"
+    programs |o--o{ sections : "program_id"
+    sections ||--o{ section_tas : "section_id"
+    users ||--o{ section_tas : "ta_id"
+    offerings ||--o{ meetings : "offering_id"
+    sections |o--o{ meetings : "section_id"
+    student_terms ||--o{ enrollments : "student_term_id"
+    offerings ||--o{ enrollments : "offering_id"
+    courses ||--o{ enrollments : "course_id"
+    sections |o--o{ enrollments : "section_id"
+    users |o--o{ enrollments : "reviewed_by"
+    grade_bands |o--o{ enrollments : "band_id"
+    users |o--o{ enrollments : "published_by"
+    faculties ||--o{ grade_bands : "faculty_id"
+    offerings ||--o{ assessments : "offering_id"
+    enrollments ||--o{ assessment_results : "enrollment_id"
+    assessments ||--o{ assessment_results : "assessment_id"
+    users |o--o{ assessment_results : "graded_by"
+    assessments ||--o{ quiz_questions : "assessment_id"
+    assessment_results ||--o{ quiz_answers : "result_id"
+    quiz_questions ||--o{ quiz_answers : "question_id"
+    meetings ||--o{ attendance : "meeting_id"
+    enrollments ||--o{ attendance : "enrollment_id"
+    users ||--o{ attendance : "marked_by"
+    offerings ||--o{ course_posts : "offering_id"
+    users ||--o{ course_posts : "author_id"
+    course_posts |o--o{ course_posts : "parent_id"
+    users |o--o{ audit_events : "actor_id"
+
+    faculties {
+        uuid id PK
+        timestamptz created_at
+        char(2) code UK
+        text name UK
+        text unit_label
+        boolean active
+    }
+
+    programs {
+        uuid id PK
+        timestamptz created_at
+        uuid faculty_id FK
+        char(2) code
+        text name
+        numeric graduation_credits
+        numeric elective_credits
+        boolean active
+    }
+
+    users {
+        uuid id PK
+        timestamptz created_at
+        text email UK
+        text password_hash "nullable"
+        timestamptz verified_at "nullable"
+        text role
+        text state
+        uuid faculty_id FK "nullable"
+        uuid program_id FK "nullable"
+        text employee_no UK "nullable"
+        text name_en
+        text name_ar
+        text personal_email "nullable"
+        text phone "nullable"
+        text photo_key "nullable"
+        text title "nullable"
+        text office "nullable"
+        text office_hours "nullable"
+        text employment_state "nullable"
+        text token_digest "nullable"
+        text token_purpose "nullable"
+        timestamptz token_expires_at "nullable"
+    }
+
+    students {
+        uuid id PK
+        timestamptz created_at
+        uuid user_id FK, UK
+        char(16) student_no UK
+        smallint admission_year
+        uuid admission_program_id FK
+        uuid current_program_id FK
+        int serial
+        date birth_date "nullable"
+        text gender "nullable"
+        text status
+    }
+
+    terms {
+        uuid id PK
+        timestamptz created_at
+        smallint start_year
+        text season
+        date starts_on
+        date ends_on
+    }
+
+    faculty_terms {
+        uuid id PK
+        timestamptz created_at
+        uuid faculty_id FK
+        uuid term_id FK
+        timestamptz register_from
+        timestamptz register_until
+        timestamptz add_drop_from
+        timestamptz add_drop_until
+        timestamptz late_until "nullable"
+        timestamptz withdraw_until
+        numeric low_cutoff
+        numeric high_cutoff
+        numeric low_limit
+        numeric standard_limit
+        numeric high_limit
+        numeric entrant_limit "nullable"
+        boolean allow_improvement
+        int scale_version
+    }
+
+    levels {
+        uuid id PK
+        timestamptz created_at
+        uuid program_id FK
+        smallint number
+        text label
+        numeric min_credits
+    }
+
+    student_terms {
+        uuid id PK
+        timestamptz created_at
+        uuid student_id FK
+        uuid faculty_term_id FK
+        uuid term_id FK
+        uuid level_id FK
+        uuid advisor_id FK "nullable"
+        text group_code "nullable"
+        text section_code "nullable"
+        text override_reason "nullable"
+        text standing
+    }
+
+    courses {
+        uuid id PK
+        timestamptz created_at
+        text code UK
+        text title_en
+        text title_ar "nullable"
+        numeric credits
+        numeric lecture_hours
+        numeric tutorial_hours
+        numeric lab_hours
+        numeric workshop_hours
+    }
+
+    program_courses {
+        uuid id PK
+        timestamptz created_at
+        uuid program_id FK
+        uuid course_id FK
+        text category
+        boolean mandatory
+        uuid level_id FK "nullable"
+        text season "nullable"
+    }
+
+    prerequisites {
+        uuid id PK
+        timestamptz created_at
+        uuid course_id FK
+        uuid required_course_id FK
+    }
+
+    offerings {
+        uuid id PK
+        timestamptz created_at
+        uuid course_id FK
+        uuid faculty_term_id FK
+        uuid doctor_id FK
+        text code
+        int capacity
+        text state
+    }
+
+    sections {
+        uuid id PK
+        timestamptz created_at
+        uuid offering_id FK
+        uuid program_id FK "nullable"
+        text group_code
+        text section_code
+        int capacity
+    }
+
+    section_tas {
+        uuid id PK
+        timestamptz created_at
+        uuid section_id FK
+        uuid ta_id FK
+    }
+
+    meetings {
+        uuid id PK
+        timestamptz created_at
+        uuid offering_id FK
+        uuid section_id FK "nullable"
+        text kind
+        text room
+        smallint weekday
+        time starts_at
+        time ends_at
+    }
+
+    enrollments {
+        uuid id PK
+        timestamptz created_at
+        uuid student_term_id FK
+        uuid offering_id FK
+        uuid course_id FK
+        uuid section_id FK "nullable"
+        text status
+        timestamptz requested_at
+        timestamptz queued_at "nullable"
+        timestamptz registered_at "nullable"
+        text exception_reason "nullable"
+        uuid reviewed_by FK "nullable"
+        timestamptz reviewed_at "nullable"
+        text decision_note "nullable"
+        numeric credits
+        numeric percentage "nullable"
+        uuid band_id FK "nullable"
+        timestamptz published_at "nullable"
+        uuid published_by FK "nullable"
+    }
+
+    grade_bands {
+        uuid id PK
+        timestamptz created_at
+        uuid faculty_id FK
+        int version
+        text code
+        numeric min_pct "nullable"
+        numeric points
+        text gpa_mode
+        boolean passes "nullable"
+    }
+
+    assessments {
+        uuid id PK
+        timestamptz created_at
+        uuid offering_id FK
+        text kind
+        text title
+        text instructions "nullable"
+        text attachment_key "nullable"
+        numeric weight
+        numeric max_score
+        timestamptz opens_at "nullable"
+        timestamptz due_at "nullable"
+        timestamptz closes_at "nullable"
+        int time_limit_min "nullable"
+        timestamptz published_at "nullable"
+    }
+
+    assessment_results {
+        uuid id PK
+        timestamptz created_at
+        uuid enrollment_id FK
+        uuid assessment_id FK
+        timestamptz started_at "nullable"
+        timestamptz submitted_at "nullable"
+        text response "nullable"
+        text file_key "nullable"
+        numeric score "nullable"
+        text feedback "nullable"
+        uuid graded_by FK "nullable"
+        timestamptz released_at "nullable"
+    }
+
+    quiz_questions {
+        uuid id PK
+        timestamptz created_at
+        uuid assessment_id FK
+        smallint position
+        text prompt
+        text kind
+        text answer_key "nullable"
+        numeric points
+    }
+
+    quiz_answers {
+        uuid id PK
+        timestamptz created_at
+        uuid result_id FK
+        uuid question_id FK
+        text response
+        numeric awarded "nullable"
+    }
+
+    attendance {
+        uuid id PK
+        timestamptz created_at
+        uuid meeting_id FK
+        uuid enrollment_id FK
+        date held_on
+        text mark
+        uuid marked_by FK
+    }
+
+    course_posts {
+        uuid id PK
+        int week_number "nullable"
+        text file_name "nullable"
+        text file_type "nullable"
+        int file_size "nullable"
+        int revision
+        timestamptz edited_at "nullable"
+        timestamptz created_at
+        uuid offering_id FK
+        uuid author_id FK
+        uuid parent_id FK "nullable"
+        text kind
+        text title "nullable"
+        text body "nullable"
+        text file_key "nullable"
+        text url "nullable"
+        timestamptz published_at "nullable"
+    }
+
+    audit_events {
+        uuid id PK
+        timestamptz created_at
+        uuid actor_id FK "nullable"
+        text action
+        text entity_type
+        uuid entity_id
+        text old_value "nullable"
+        text new_value "nullable"
+        text reason "nullable"
+    }

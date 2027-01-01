@@ -1,0 +1,1385 @@
+{
+  "formatVersion": 1,
+  "purpose": "LOCAL_SIMULATION_ONLY",
+  "productionReady": false,
+  "sourceCatalog": "HNU-ISE-Catalog.draft.json",
+  "notesAr": [
+    "بيانات حسابات وشعب وقاعات وتواريخ افتراضية فقط. الساعات وأسماء المقررات الستة من ص١٣. تصنيف GENERAL في هذه العينة افتراض للتجربة.",
+    "تستخدم هذه العينة مراجع نصية. يطابقها مستورد محلي مع المعرّفات التي ينشئها الخادم. لا تُرسل كطلب API واحد ولا تُشغّل على قاعدة حقيقية.",
+    "الساعة المقترحة ثابتة لمحاكاة فترة مفتوحة. عند التجربة بوقت مختلف يجب إزاحة تواريخ العينة معًا في قاعدة مؤقتة فقط. يبدأ الأسبوع البرمجي بالاثنين 1 وينتهي بالأحد 7.",
+    "المواعيد في كل شعبة محاضرات عامة وأنشطة خاصة بسكشن واحد. اختيار السكشن لكل طالب يكون بعد تأكيد التسجيل. لا توجد كلمات مرور أو دعوات أو نتائج حقيقية."
+  ],
+  "timeZone": "Africa/Cairo",
+  "simulationClock": "2026-09-15T10:00",
+  "term": {
+    "startYear": 2026,
+    "season": "FALL",
+    "startsOn": "2026-09-27",
+    "endsOn": "2027-01-28"
+  },
+  "policy": {
+    "registerFrom": "2026-09-06T09:00",
+    "registerUntil": "2026-09-24T17:00",
+    "addDropFrom": "2026-09-27T09:00",
+    "addDropUntil": "2026-10-08T17:00",
+    "lateUntil": "2026-09-27T09:00",
+    "withdrawUntil": "2026-11-26T17:00",
+    "lowCutoff": 2,
+    "highCutoff": 3,
+    "lowLimit": 12,
+    "standardLimit": 18,
+    "highLimit": 21,
+    "entrantLimit": 18,
+    "allowImprovement": true,
+    "scaleVersion": 1
+  },
+  "faculties": [
+    {
+      "code": "01",
+      "name": "Engineering",
+      "unitLabel": "PROGRAM"
+    },
+    {
+      "code": "02",
+      "name": "Computing",
+      "unitLabel": "DEPARTMENT"
+    }
+  ],
+  "program": {
+    "facultyCode": "01",
+    "code": "03",
+    "name": "Intelligent Systems Engineering",
+    "graduationCredits": 148,
+    "electiveCredits": 22
+  },
+  "level": {
+    "number": 0,
+    "label": "Preparatory",
+    "minCredits": 0
+  },
+  "courses": [
+    {
+      "code": "MEC0001",
+      "titleEn": "Production Engineering",
+      "titleAr": "هندسة الإنتاج",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 0,
+      "workshopHours": 3,
+      "prerequisites": [],
+      "plan": {
+        "category": "GENERAL",
+        "mandatory": true,
+        "level": 0,
+        "season": "FALL",
+        "active": true
+      }
+    },
+    {
+      "code": "GEN0002",
+      "titleEn": "Mathematics (1)",
+      "titleAr": "رياضيات (1)",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "prerequisites": [],
+      "plan": {
+        "category": "GENERAL",
+        "mandatory": true,
+        "level": 0,
+        "season": "FALL",
+        "active": true
+      }
+    },
+    {
+      "code": "GEN0003",
+      "titleEn": "Physics (1)",
+      "titleAr": "فيزياء (1)",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 3,
+      "workshopHours": 0,
+      "prerequisites": [],
+      "plan": {
+        "category": "GENERAL",
+        "mandatory": true,
+        "level": 0,
+        "season": "FALL",
+        "active": true
+      }
+    },
+    {
+      "code": "GEN0004",
+      "titleEn": "Mechanics",
+      "titleAr": "ميكانيكا",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "prerequisites": [],
+      "plan": {
+        "category": "GENERAL",
+        "mandatory": true,
+        "level": 0,
+        "season": "FALL",
+        "active": true
+      }
+    },
+    {
+      "code": "GEN0005",
+      "titleEn": "Academic Reading & Writing (1)",
+      "titleAr": "القراءة والكتابة الأكاديمية (1)",
+      "credits": 2,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 0,
+      "workshopHours": 0,
+      "prerequisites": [],
+      "plan": {
+        "category": "UNIVERSITY",
+        "mandatory": true,
+        "level": 0,
+        "season": "FALL",
+        "active": true
+      }
+    },
+    {
+      "code": "GEN0006",
+      "titleEn": "Computer Skills",
+      "titleAr": "مهارات الحاسب الآلي",
+      "credits": 2,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 0,
+      "workshopHours": 0,
+      "prerequisites": [],
+      "plan": {
+        "category": "UNIVERSITY",
+        "mandatory": true,
+        "level": 0,
+        "season": "FALL",
+        "active": true
+      }
+    }
+  ],
+  "staff": [
+    {
+      "ref": "SA",
+      "nameEn": "Pilot Super Admin",
+      "nameAr": "مسؤول الجامعة التجريبي",
+      "role": "SUPER_ADMIN",
+      "facultyCode": null,
+      "email": "ise.pilot.sa@hnu.test",
+      "employeeNo": null
+    },
+    {
+      "ref": "FA1",
+      "nameEn": "Pilot Engineering Admin",
+      "nameAr": "مسؤول هندسة التجريبي",
+      "role": "FACULTY_ADMIN",
+      "facultyCode": "01",
+      "email": "ise.pilot.fa1@hnu.test",
+      "employeeNo": "PILOT-FA1"
+    },
+    {
+      "ref": "FA2",
+      "nameEn": "Pilot Computing Admin",
+      "nameAr": "مسؤول حاسبات التجريبي",
+      "role": "FACULTY_ADMIN",
+      "facultyCode": "02",
+      "email": "ise.pilot.fa2@hnu.test",
+      "employeeNo": "PILOT-FA2"
+    },
+    {
+      "ref": "D1",
+      "nameEn": "Pilot Doctor 1",
+      "nameAr": "دكتور تجريبي 1",
+      "role": "DOCTOR",
+      "facultyCode": "01",
+      "email": "ise.pilot.d1@hnu.test",
+      "employeeNo": "PILOT-D1"
+    },
+    {
+      "ref": "D2",
+      "nameEn": "Pilot Doctor 2",
+      "nameAr": "دكتور تجريبي 2",
+      "role": "DOCTOR",
+      "facultyCode": "01",
+      "email": "ise.pilot.d2@hnu.test",
+      "employeeNo": "PILOT-D2"
+    },
+    {
+      "ref": "D3",
+      "nameEn": "Pilot Doctor 3",
+      "nameAr": "دكتور تجريبي 3",
+      "role": "DOCTOR",
+      "facultyCode": "01",
+      "email": "ise.pilot.d3@hnu.test",
+      "employeeNo": "PILOT-D3"
+    },
+    {
+      "ref": "D4",
+      "nameEn": "Pilot Doctor 4",
+      "nameAr": "دكتور تجريبي 4",
+      "role": "DOCTOR",
+      "facultyCode": "01",
+      "email": "ise.pilot.d4@hnu.test",
+      "employeeNo": "PILOT-D4"
+    },
+    {
+      "ref": "D5",
+      "nameEn": "Pilot Doctor 5",
+      "nameAr": "دكتور تجريبي 5",
+      "role": "DOCTOR",
+      "facultyCode": "01",
+      "email": "ise.pilot.d5@hnu.test",
+      "employeeNo": "PILOT-D5"
+    },
+    {
+      "ref": "D6",
+      "nameEn": "Pilot Doctor 6",
+      "nameAr": "دكتور تجريبي 6",
+      "role": "DOCTOR",
+      "facultyCode": "01",
+      "email": "ise.pilot.d6@hnu.test",
+      "employeeNo": "PILOT-D6"
+    },
+    {
+      "ref": "TAA1",
+      "nameEn": "Pilot TA A1",
+      "nameAr": "معيد تجريبي A1",
+      "role": "TA",
+      "facultyCode": "01",
+      "email": "ise.pilot.taa1@hnu.test",
+      "employeeNo": "PILOT-TAA1"
+    },
+    {
+      "ref": "TAA2",
+      "nameEn": "Pilot TA A2",
+      "nameAr": "معيد تجريبي A2",
+      "role": "TA",
+      "facultyCode": "01",
+      "email": "ise.pilot.taa2@hnu.test",
+      "employeeNo": "PILOT-TAA2"
+    },
+    {
+      "ref": "TAB1",
+      "nameEn": "Pilot TA B1",
+      "nameAr": "معيد تجريبي B1",
+      "role": "TA",
+      "facultyCode": "01",
+      "email": "ise.pilot.tab1@hnu.test",
+      "employeeNo": "PILOT-TAB1"
+    },
+    {
+      "ref": "TAB2",
+      "nameEn": "Pilot TA B2",
+      "nameAr": "معيد تجريبي B2",
+      "role": "TA",
+      "facultyCode": "01",
+      "email": "ise.pilot.tab2@hnu.test",
+      "employeeNo": "PILOT-TAB2"
+    }
+  ],
+  "students": [
+    {
+      "ref": "ST01",
+      "email": "ise.pilot.st01@hnu.test",
+      "nameAr": "طالب تجريبي 01",
+      "nameEn": "Pilot Student 01",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "A",
+        "sectionCode": "1",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D2"
+      }
+    },
+    {
+      "ref": "ST02",
+      "email": "ise.pilot.st02@hnu.test",
+      "nameAr": "طالب تجريبي 02",
+      "nameEn": "Pilot Student 02",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "A",
+        "sectionCode": "1",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D2"
+      }
+    },
+    {
+      "ref": "ST03",
+      "email": "ise.pilot.st03@hnu.test",
+      "nameAr": "طالب تجريبي 03",
+      "nameEn": "Pilot Student 03",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "A",
+        "sectionCode": "1",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D2"
+      }
+    },
+    {
+      "ref": "ST04",
+      "email": "ise.pilot.st04@hnu.test",
+      "nameAr": "طالب تجريبي 04",
+      "nameEn": "Pilot Student 04",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "A",
+        "sectionCode": "1",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D2"
+      }
+    },
+    {
+      "ref": "ST05",
+      "email": "ise.pilot.st05@hnu.test",
+      "nameAr": "طالب تجريبي 05",
+      "nameEn": "Pilot Student 05",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "A",
+        "sectionCode": "1",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D2"
+      }
+    },
+    {
+      "ref": "ST06",
+      "email": "ise.pilot.st06@hnu.test",
+      "nameAr": "طالب تجريبي 06",
+      "nameEn": "Pilot Student 06",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "A",
+        "sectionCode": "1",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D2"
+      }
+    },
+    {
+      "ref": "ST07",
+      "email": "ise.pilot.st07@hnu.test",
+      "nameAr": "طالب تجريبي 07",
+      "nameEn": "Pilot Student 07",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "A",
+        "sectionCode": "1",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D2"
+      }
+    },
+    {
+      "ref": "ST08",
+      "email": "ise.pilot.st08@hnu.test",
+      "nameAr": "طالب تجريبي 08",
+      "nameEn": "Pilot Student 08",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "A",
+        "sectionCode": "1",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D2"
+      }
+    },
+    {
+      "ref": "ST09",
+      "email": "ise.pilot.st09@hnu.test",
+      "nameAr": "طالب تجريبي 09",
+      "nameEn": "Pilot Student 09",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "A",
+        "sectionCode": "1",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D2"
+      }
+    },
+    {
+      "ref": "ST10",
+      "email": "ise.pilot.st10@hnu.test",
+      "nameAr": "طالب تجريبي 10",
+      "nameEn": "Pilot Student 10",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "A",
+        "sectionCode": "1",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D2"
+      }
+    },
+    {
+      "ref": "ST11",
+      "email": "ise.pilot.st11@hnu.test",
+      "nameAr": "طالب تجريبي 11",
+      "nameEn": "Pilot Student 11",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "A",
+        "sectionCode": "2",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D2"
+      }
+    },
+    {
+      "ref": "ST12",
+      "email": "ise.pilot.st12@hnu.test",
+      "nameAr": "طالب تجريبي 12",
+      "nameEn": "Pilot Student 12",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "A",
+        "sectionCode": "2",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D2"
+      }
+    },
+    {
+      "ref": "ST13",
+      "email": "ise.pilot.st13@hnu.test",
+      "nameAr": "طالب تجريبي 13",
+      "nameEn": "Pilot Student 13",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "A",
+        "sectionCode": "2",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D2"
+      }
+    },
+    {
+      "ref": "ST14",
+      "email": "ise.pilot.st14@hnu.test",
+      "nameAr": "طالب تجريبي 14",
+      "nameEn": "Pilot Student 14",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "A",
+        "sectionCode": "2",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D2"
+      }
+    },
+    {
+      "ref": "ST15",
+      "email": "ise.pilot.st15@hnu.test",
+      "nameAr": "طالب تجريبي 15",
+      "nameEn": "Pilot Student 15",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "A",
+        "sectionCode": "2",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D2"
+      }
+    },
+    {
+      "ref": "ST16",
+      "email": "ise.pilot.st16@hnu.test",
+      "nameAr": "طالب تجريبي 16",
+      "nameEn": "Pilot Student 16",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "A",
+        "sectionCode": "2",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D2"
+      }
+    },
+    {
+      "ref": "ST17",
+      "email": "ise.pilot.st17@hnu.test",
+      "nameAr": "طالب تجريبي 17",
+      "nameEn": "Pilot Student 17",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "A",
+        "sectionCode": "2",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D2"
+      }
+    },
+    {
+      "ref": "ST18",
+      "email": "ise.pilot.st18@hnu.test",
+      "nameAr": "طالب تجريبي 18",
+      "nameEn": "Pilot Student 18",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "A",
+        "sectionCode": "2",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D2"
+      }
+    },
+    {
+      "ref": "ST19",
+      "email": "ise.pilot.st19@hnu.test",
+      "nameAr": "طالب تجريبي 19",
+      "nameEn": "Pilot Student 19",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "A",
+        "sectionCode": "2",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D2"
+      }
+    },
+    {
+      "ref": "ST20",
+      "email": "ise.pilot.st20@hnu.test",
+      "nameAr": "طالب تجريبي 20",
+      "nameEn": "Pilot Student 20",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "A",
+        "sectionCode": "2",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D2"
+      }
+    },
+    {
+      "ref": "ST21",
+      "email": "ise.pilot.st21@hnu.test",
+      "nameAr": "طالب تجريبي 21",
+      "nameEn": "Pilot Student 21",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "B",
+        "sectionCode": "1",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D3"
+      }
+    },
+    {
+      "ref": "ST22",
+      "email": "ise.pilot.st22@hnu.test",
+      "nameAr": "طالب تجريبي 22",
+      "nameEn": "Pilot Student 22",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "B",
+        "sectionCode": "1",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D3"
+      }
+    },
+    {
+      "ref": "ST23",
+      "email": "ise.pilot.st23@hnu.test",
+      "nameAr": "طالب تجريبي 23",
+      "nameEn": "Pilot Student 23",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "B",
+        "sectionCode": "1",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D3"
+      }
+    },
+    {
+      "ref": "ST24",
+      "email": "ise.pilot.st24@hnu.test",
+      "nameAr": "طالب تجريبي 24",
+      "nameEn": "Pilot Student 24",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "B",
+        "sectionCode": "1",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D3"
+      }
+    },
+    {
+      "ref": "ST25",
+      "email": "ise.pilot.st25@hnu.test",
+      "nameAr": "طالب تجريبي 25",
+      "nameEn": "Pilot Student 25",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "B",
+        "sectionCode": "1",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D3"
+      }
+    },
+    {
+      "ref": "ST26",
+      "email": "ise.pilot.st26@hnu.test",
+      "nameAr": "طالب تجريبي 26",
+      "nameEn": "Pilot Student 26",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "B",
+        "sectionCode": "1",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D3"
+      }
+    },
+    {
+      "ref": "ST27",
+      "email": "ise.pilot.st27@hnu.test",
+      "nameAr": "طالب تجريبي 27",
+      "nameEn": "Pilot Student 27",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "B",
+        "sectionCode": "1",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D3"
+      }
+    },
+    {
+      "ref": "ST28",
+      "email": "ise.pilot.st28@hnu.test",
+      "nameAr": "طالب تجريبي 28",
+      "nameEn": "Pilot Student 28",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "B",
+        "sectionCode": "1",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D3"
+      }
+    },
+    {
+      "ref": "ST29",
+      "email": "ise.pilot.st29@hnu.test",
+      "nameAr": "طالب تجريبي 29",
+      "nameEn": "Pilot Student 29",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "B",
+        "sectionCode": "1",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D3"
+      }
+    },
+    {
+      "ref": "ST30",
+      "email": "ise.pilot.st30@hnu.test",
+      "nameAr": "طالب تجريبي 30",
+      "nameEn": "Pilot Student 30",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "B",
+        "sectionCode": "1",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D3"
+      }
+    },
+    {
+      "ref": "ST31",
+      "email": "ise.pilot.st31@hnu.test",
+      "nameAr": "طالب تجريبي 31",
+      "nameEn": "Pilot Student 31",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "B",
+        "sectionCode": "2",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D3"
+      }
+    },
+    {
+      "ref": "ST32",
+      "email": "ise.pilot.st32@hnu.test",
+      "nameAr": "طالب تجريبي 32",
+      "nameEn": "Pilot Student 32",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "B",
+        "sectionCode": "2",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D3"
+      }
+    },
+    {
+      "ref": "ST33",
+      "email": "ise.pilot.st33@hnu.test",
+      "nameAr": "طالب تجريبي 33",
+      "nameEn": "Pilot Student 33",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "B",
+        "sectionCode": "2",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D3"
+      }
+    },
+    {
+      "ref": "ST34",
+      "email": "ise.pilot.st34@hnu.test",
+      "nameAr": "طالب تجريبي 34",
+      "nameEn": "Pilot Student 34",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "B",
+        "sectionCode": "2",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D3"
+      }
+    },
+    {
+      "ref": "ST35",
+      "email": "ise.pilot.st35@hnu.test",
+      "nameAr": "طالب تجريبي 35",
+      "nameEn": "Pilot Student 35",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "B",
+        "sectionCode": "2",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D3"
+      }
+    },
+    {
+      "ref": "ST36",
+      "email": "ise.pilot.st36@hnu.test",
+      "nameAr": "طالب تجريبي 36",
+      "nameEn": "Pilot Student 36",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "B",
+        "sectionCode": "2",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D3"
+      }
+    },
+    {
+      "ref": "ST37",
+      "email": "ise.pilot.st37@hnu.test",
+      "nameAr": "طالب تجريبي 37",
+      "nameEn": "Pilot Student 37",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "B",
+        "sectionCode": "2",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D3"
+      }
+    },
+    {
+      "ref": "ST38",
+      "email": "ise.pilot.st38@hnu.test",
+      "nameAr": "طالب تجريبي 38",
+      "nameEn": "Pilot Student 38",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "B",
+        "sectionCode": "2",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D3"
+      }
+    },
+    {
+      "ref": "ST39",
+      "email": "ise.pilot.st39@hnu.test",
+      "nameAr": "طالب تجريبي 39",
+      "nameEn": "Pilot Student 39",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "B",
+        "sectionCode": "2",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D3"
+      }
+    },
+    {
+      "ref": "ST40",
+      "email": "ise.pilot.st40@hnu.test",
+      "nameAr": "طالب تجريبي 40",
+      "nameEn": "Pilot Student 40",
+      "admissionYear": 2026,
+      "placement": {
+        "groupCode": "B",
+        "sectionCode": "2",
+        "level": 0,
+        "standing": "GOOD",
+        "advisorRef": "D3"
+      }
+    }
+  ],
+  "offerings": [
+    {
+      "ref": "MEC0001-A",
+      "courseCode": "MEC0001",
+      "doctorRef": "D1",
+      "code": "A",
+      "capacity": 20,
+      "state": "OPEN",
+      "lecture": {
+        "kind": "LECTURE",
+        "weekday": 7,
+        "startsAt": "09:00",
+        "endsAt": "11:00",
+        "room": "HALL-A"
+      },
+      "sections": [
+        {
+          "sectionCode": "1",
+          "capacity": 10,
+          "taRefs": [
+            "TAA1"
+          ],
+          "meeting": {
+            "kind": "WORKSHOP",
+            "weekday": 3,
+            "startsAt": "09:00",
+            "endsAt": "12:00",
+            "room": "WS-A1"
+          }
+        },
+        {
+          "sectionCode": "2",
+          "capacity": 10,
+          "taRefs": [
+            "TAA2"
+          ],
+          "meeting": {
+            "kind": "WORKSHOP",
+            "weekday": 3,
+            "startsAt": "09:00",
+            "endsAt": "12:00",
+            "room": "WS-A2"
+          }
+        }
+      ]
+    },
+    {
+      "ref": "MEC0001-B",
+      "courseCode": "MEC0001",
+      "doctorRef": "D1",
+      "code": "B",
+      "capacity": 20,
+      "state": "OPEN",
+      "lecture": {
+        "kind": "LECTURE",
+        "weekday": 7,
+        "startsAt": "11:00",
+        "endsAt": "13:00",
+        "room": "HALL-B"
+      },
+      "sections": [
+        {
+          "sectionCode": "1",
+          "capacity": 10,
+          "taRefs": [
+            "TAB1"
+          ],
+          "meeting": {
+            "kind": "WORKSHOP",
+            "weekday": 3,
+            "startsAt": "09:00",
+            "endsAt": "12:00",
+            "room": "WS-B1"
+          }
+        },
+        {
+          "sectionCode": "2",
+          "capacity": 10,
+          "taRefs": [
+            "TAB2"
+          ],
+          "meeting": {
+            "kind": "WORKSHOP",
+            "weekday": 3,
+            "startsAt": "09:00",
+            "endsAt": "12:00",
+            "room": "WS-B2"
+          }
+        }
+      ]
+    },
+    {
+      "ref": "GEN0002-A",
+      "courseCode": "GEN0002",
+      "doctorRef": "D2",
+      "code": "A",
+      "capacity": 20,
+      "state": "OPEN",
+      "lecture": {
+        "kind": "LECTURE",
+        "weekday": 7,
+        "startsAt": "11:00",
+        "endsAt": "13:00",
+        "room": "HALL-A"
+      },
+      "sections": [
+        {
+          "sectionCode": "1",
+          "capacity": 10,
+          "taRefs": [
+            "TAA1"
+          ],
+          "meeting": {
+            "kind": "TUTORIAL",
+            "weekday": 2,
+            "startsAt": "14:00",
+            "endsAt": "16:00",
+            "room": "TUT-A1"
+          }
+        },
+        {
+          "sectionCode": "2",
+          "capacity": 10,
+          "taRefs": [
+            "TAA2"
+          ],
+          "meeting": {
+            "kind": "TUTORIAL",
+            "weekday": 2,
+            "startsAt": "14:00",
+            "endsAt": "16:00",
+            "room": "TUT-A2"
+          }
+        }
+      ]
+    },
+    {
+      "ref": "GEN0002-B",
+      "courseCode": "GEN0002",
+      "doctorRef": "D2",
+      "code": "B",
+      "capacity": 20,
+      "state": "OPEN",
+      "lecture": {
+        "kind": "LECTURE",
+        "weekday": 7,
+        "startsAt": "09:00",
+        "endsAt": "11:00",
+        "room": "HALL-B"
+      },
+      "sections": [
+        {
+          "sectionCode": "1",
+          "capacity": 10,
+          "taRefs": [
+            "TAB1"
+          ],
+          "meeting": {
+            "kind": "TUTORIAL",
+            "weekday": 2,
+            "startsAt": "14:00",
+            "endsAt": "16:00",
+            "room": "TUT-B1"
+          }
+        },
+        {
+          "sectionCode": "2",
+          "capacity": 10,
+          "taRefs": [
+            "TAB2"
+          ],
+          "meeting": {
+            "kind": "TUTORIAL",
+            "weekday": 2,
+            "startsAt": "14:00",
+            "endsAt": "16:00",
+            "room": "TUT-B2"
+          }
+        }
+      ]
+    },
+    {
+      "ref": "GEN0003-A",
+      "courseCode": "GEN0003",
+      "doctorRef": "D3",
+      "code": "A",
+      "capacity": 20,
+      "state": "OPEN",
+      "lecture": {
+        "kind": "LECTURE",
+        "weekday": 1,
+        "startsAt": "09:00",
+        "endsAt": "11:00",
+        "room": "HALL-A"
+      },
+      "sections": [
+        {
+          "sectionCode": "1",
+          "capacity": 10,
+          "taRefs": [
+            "TAA1"
+          ],
+          "meeting": {
+            "kind": "LAB",
+            "weekday": 4,
+            "startsAt": "09:00",
+            "endsAt": "12:00",
+            "room": "PHYS-A1"
+          }
+        },
+        {
+          "sectionCode": "2",
+          "capacity": 10,
+          "taRefs": [
+            "TAA2"
+          ],
+          "meeting": {
+            "kind": "LAB",
+            "weekday": 4,
+            "startsAt": "09:00",
+            "endsAt": "12:00",
+            "room": "PHYS-A2"
+          }
+        }
+      ]
+    },
+    {
+      "ref": "GEN0003-B",
+      "courseCode": "GEN0003",
+      "doctorRef": "D3",
+      "code": "B",
+      "capacity": 20,
+      "state": "OPEN",
+      "lecture": {
+        "kind": "LECTURE",
+        "weekday": 1,
+        "startsAt": "11:00",
+        "endsAt": "13:00",
+        "room": "HALL-B"
+      },
+      "sections": [
+        {
+          "sectionCode": "1",
+          "capacity": 10,
+          "taRefs": [
+            "TAB1"
+          ],
+          "meeting": {
+            "kind": "LAB",
+            "weekday": 4,
+            "startsAt": "09:00",
+            "endsAt": "12:00",
+            "room": "PHYS-B1"
+          }
+        },
+        {
+          "sectionCode": "2",
+          "capacity": 10,
+          "taRefs": [
+            "TAB2"
+          ],
+          "meeting": {
+            "kind": "LAB",
+            "weekday": 4,
+            "startsAt": "09:00",
+            "endsAt": "12:00",
+            "room": "PHYS-B2"
+          }
+        }
+      ]
+    },
+    {
+      "ref": "GEN0004-A",
+      "courseCode": "GEN0004",
+      "doctorRef": "D4",
+      "code": "A",
+      "capacity": 20,
+      "state": "OPEN",
+      "lecture": {
+        "kind": "LECTURE",
+        "weekday": 1,
+        "startsAt": "11:00",
+        "endsAt": "13:00",
+        "room": "HALL-A"
+      },
+      "sections": [
+        {
+          "sectionCode": "1",
+          "capacity": 10,
+          "taRefs": [
+            "TAA1"
+          ],
+          "meeting": {
+            "kind": "TUTORIAL",
+            "weekday": 1,
+            "startsAt": "14:00",
+            "endsAt": "16:00",
+            "room": "TUT-A1"
+          }
+        },
+        {
+          "sectionCode": "2",
+          "capacity": 10,
+          "taRefs": [
+            "TAA2"
+          ],
+          "meeting": {
+            "kind": "TUTORIAL",
+            "weekday": 1,
+            "startsAt": "14:00",
+            "endsAt": "16:00",
+            "room": "TUT-A2"
+          }
+        }
+      ]
+    },
+    {
+      "ref": "GEN0004-B",
+      "courseCode": "GEN0004",
+      "doctorRef": "D4",
+      "code": "B",
+      "capacity": 20,
+      "state": "OPEN",
+      "lecture": {
+        "kind": "LECTURE",
+        "weekday": 1,
+        "startsAt": "09:00",
+        "endsAt": "11:00",
+        "room": "HALL-B"
+      },
+      "sections": [
+        {
+          "sectionCode": "1",
+          "capacity": 10,
+          "taRefs": [
+            "TAB1"
+          ],
+          "meeting": {
+            "kind": "TUTORIAL",
+            "weekday": 1,
+            "startsAt": "14:00",
+            "endsAt": "16:00",
+            "room": "TUT-B1"
+          }
+        },
+        {
+          "sectionCode": "2",
+          "capacity": 10,
+          "taRefs": [
+            "TAB2"
+          ],
+          "meeting": {
+            "kind": "TUTORIAL",
+            "weekday": 1,
+            "startsAt": "14:00",
+            "endsAt": "16:00",
+            "room": "TUT-B2"
+          }
+        }
+      ]
+    },
+    {
+      "ref": "GEN0005-A",
+      "courseCode": "GEN0005",
+      "doctorRef": "D5",
+      "code": "A",
+      "capacity": 20,
+      "state": "OPEN",
+      "lecture": {
+        "kind": "LECTURE",
+        "weekday": 2,
+        "startsAt": "09:00",
+        "endsAt": "11:00",
+        "room": "HALL-A"
+      },
+      "sections": []
+    },
+    {
+      "ref": "GEN0005-B",
+      "courseCode": "GEN0005",
+      "doctorRef": "D5",
+      "code": "B",
+      "capacity": 20,
+      "state": "OPEN",
+      "lecture": {
+        "kind": "LECTURE",
+        "weekday": 2,
+        "startsAt": "11:00",
+        "endsAt": "13:00",
+        "room": "HALL-B"
+      },
+      "sections": []
+    },
+    {
+      "ref": "GEN0006-A",
+      "courseCode": "GEN0006",
+      "doctorRef": "D6",
+      "code": "A",
+      "capacity": 20,
+      "state": "OPEN",
+      "lecture": {
+        "kind": "LECTURE",
+        "weekday": 2,
+        "startsAt": "11:00",
+        "endsAt": "13:00",
+        "room": "HALL-A"
+      },
+      "sections": []
+    },
+    {
+      "ref": "GEN0006-B",
+      "courseCode": "GEN0006",
+      "doctorRef": "D6",
+      "code": "B",
+      "capacity": 20,
+      "state": "OPEN",
+      "lecture": {
+        "kind": "LECTURE",
+        "weekday": 2,
+        "startsAt": "09:00",
+        "endsAt": "11:00",
+        "room": "HALL-B"
+      },
+      "sections": []
+    }
+  ],
+  "examples": [
+    {
+      "name": "request-and-approve",
+      "studentRef": "ST01",
+      "offeringRef": "GEN0002-A",
+      "decisionByRef": "FA1",
+      "decision": "APPROVE",
+      "expected": {
+        "beforeCredits": 0,
+        "afterCredits": 3,
+        "sectionCode": "1",
+        "remainingGroupSeats": 19,
+        "remainingSectionSeats": 9
+      }
+    },
+    {
+      "name": "manual-enrollment",
+      "studentRef": "ST21",
+      "offeringRef": "GEN0002-B",
+      "enrollByRef": "SA",
+      "expected": {
+        "afterCredits": 3,
+        "sectionCode": "1",
+        "remainingGroupSeats": 19
+      }
+    },
+    {
+      "name": "reject-with-reason",
+      "studentRef": "ST02",
+      "offeringRef": "GEN0004-A",
+      "decisionByRef": "FA1",
+      "decision": "REJECT",
+      "reason": "طلب تجريبي لمراجعة سبب الرفض",
+      "expected": {
+        "afterCredits": 0,
+        "remainingGroupSeats": 20
+      }
+    },
+    {
+      "name": "other-faculty-denied",
+      "studentRef": "ST03",
+      "offeringRef": "GEN0002-A",
+      "decisionByRef": "FA2",
+      "decision": "APPROVE",
+      "expected": {
+        "denied": true,
+        "requestRemainsPending": true
+      }
+    },
+    {
+      "name": "private-material-after-first-two-examples",
+      "authorRef": "D2",
+      "offeringRef": "GEN0002-A",
+      "weekNumber": 1,
+      "title": "رياضيات (1) · مقدمة في الدوال",
+      "body": "ملاحظة اختبارية مخصصة للمسجلين في الشعبة A.",
+      "expected": {
+        "canRead": [
+          "ST01"
+        ],
+        "cannotRead": [
+          "ST21",
+          "ST02",
+          "ST03"
+        ]
+      }
+    },
+    {
+      "name": "last-seat-isolated-variant",
+      "offeringRef": "GEN0006-A",
+      "overrideCapacityBeforeOpening": 19,
+      "initialEnrollments": [
+        "ST01",
+        "ST02",
+        "ST03",
+        "ST04",
+        "ST05",
+        "ST06",
+        "ST07",
+        "ST08",
+        "ST09",
+        "ST10",
+        "ST11",
+        "ST12",
+        "ST13",
+        "ST14",
+        "ST15",
+        "ST16",
+        "ST17",
+        "ST18"
+      ],
+      "simultaneousApprovals": [
+        {
+          "studentRef": "ST19",
+          "decisionByRef": "FA1"
+        },
+        {
+          "studentRef": "ST20",
+          "decisionByRef": "SA"
+        }
+      ],
+      "expected": {
+        "newEnrollments": 1,
+        "totalEnrolled": 19,
+        "remainingGroupSeats": 0
+      }
+    }
+  ]
+}

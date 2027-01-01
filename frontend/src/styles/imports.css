@@ -1,0 +1,202 @@
+#hnu-portal .imp {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+#hnu-portal .imp section {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 92px;
+}
+#hnu-portal .imp p,
+#hnu-portal .imp small {
+  color: var(--slate);
+  font-size: 13px;
+  line-height: 1.6;
+}
+#hnu-portal .imp p {
+  margin: 10px 0;
+}
+#hnu-portal .imp small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+}
+#hnu-portal .imp-upload,
+#hnu-portal .imp-head,
+#hnu-portal .imp-confirm {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+#hnu-portal .imp-upload {
+  padding: 20px;
+  border: 1px dashed var(--action);
+  background: var(--hover);
+  border-radius: 14px;
+  margin: 16px 0;
+}
+#hnu-portal .imp-upload > div,
+#hnu-portal .imp-head > span:nth-child(2),
+#hnu-portal .imp-confirm label {
+  flex: 1 1 210px;
+  min-width: 0;
+}
+#hnu-portal .imp-head {
+  width: 100%;
+  text-align: start;
+  padding: 16px 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+#hnu-portal .imp-batch,
+#hnu-portal .imp-report {
+  border-top: 1px solid var(--edge);
+}
+#hnu-portal .imp-report {
+  padding-top: 20px;
+  margin-top: 20px;
+}
+#hnu-portal .imp-confirm {
+  margin-top: 18px;
+  justify-content: space-between;
+}
+#hnu-portal .imp-confirm label {
+  font-size: 13px;
+  line-height: 1.6;
+}
+#hnu-portal .imp-confirm input[type='checkbox'] {
+  display: inline-block;
+  vertical-align: middle;
+  accent-color: var(--action);
+  width: 16px;
+  height: 16px;
+}
+#hnu-portal .imp-detail {
+  padding: 0 0 20px;
+}
+#hnu-portal .imp code {
+  display: block;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 12px 0;
+  color: var(--slate);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#hnu-portal .imp-help summary {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--action);
+}
+#hnu-portal .imp-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+#hnu-portal .imp-metrics > div {
+  padding: 16px 18px;
+  border-radius: 14px;
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  background: var(--lav);
+  color: var(--ink);
+}
+#hnu-portal .imp-metrics > div:nth-child(2) {
+  background: light-dark(#fff9d9, #463e28);
+}
+#hnu-portal .imp-metrics > div:nth-child(3) {
+  background: light-dark(#ffe1ec, #4e2d44);
+}
+#hnu-portal .imp-metrics strong {
+  font-size: 24px;
+}
+#hnu-portal .imp-filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+#hnu-portal .imp-filters button {
+  padding: 8px 11px;
+  border-radius: 9px;
+  font-size: 12px;
+  color: var(--slate);
+  border: 1px solid var(--edge);
+}
+#hnu-portal .imp-filters button[aria-pressed='true'] {
+  background: var(--hover);
+  color: var(--action);
+  border-color: var(--action);
+}
+#hnu-portal .imp-scroll {
+  max-height: 420px;
+  overflow: auto;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--edge);
+}
+#hnu-portal .imp-line,
+#hnu-portal .imp-grade {
+  display: grid;
+  gap: 12px;
+  align-items: center;
+  font-size: 13px;
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--edge);
+  grid-template-columns: minmax(120px, 1fr) minmax(0, 2fr) auto;
+}
+#hnu-portal .imp-grade {
+  grid-template-columns: 1fr 1fr 1fr;
+  font-variant-numeric: tabular-nums;
+}
+#hnu-portal .imp-grade input {
+  min-width: 0;
+  width: 100%;
+}
+#hnu-portal .imp select {
+  max-width: 100%;
+}
+#hnu-portal .imp-line:last-child {
+  border-bottom: 0;
+}
+#hnu-portal .imp-line > span {
+  color: var(--slate);
+  text-align: start;
+  line-height: 1.6;
+}
+#hnu-portal .imp-MATCH {
+  color: light-dark(#177454, #85e1c1);
+}
+#hnu-portal .imp-NEW {
+  color: var(--action);
+}
+#hnu-portal .imp-REJECTED,
+#hnu-portal .imp-CONFLICT,
+#hnu-portal .imp .form-error {
+  color: light-dark(#b42152, #ffabc8);
+}
+@media (max-width: 680px) {
+  #hnu-portal .imp-line {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+  }
+  #hnu-portal .imp-line > span {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  #hnu-portal .imp-upload {
+    padding: 14px;
+  }
+  #hnu-portal .imp-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #hnu-portal .imp-upload .primary {
+    width: 100%;
+  }
+}

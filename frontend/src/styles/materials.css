@@ -1,0 +1,370 @@
+#hnu-portal .materials-grid {
+  display: grid;
+  grid-template-columns: minmax(202px, 26%) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--g);
+}
+#hnu-portal .group-list {
+  padding: 16px;
+  min-width: 0;
+}
+#hnu-portal .group-list h2 {
+  font-size: 15px;
+  margin: 2px 4px 14px;
+}
+#hnu-portal .group-list select {
+  display: none;
+}
+#hnu-portal .group-options {
+  display: grid;
+  gap: 6px;
+}
+#hnu-portal .group-options button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  text-align: start;
+  padding: 14px 12px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  font-size: 12px;
+  color: var(--ink);
+}
+#hnu-portal .group-options button:hover {
+  background: var(--faint);
+}
+#hnu-portal .group-options button[aria-pressed='true'] {
+  background: var(--lav);
+  color: var(--action);
+}
+#hnu-portal .group-options strong {
+  font-weight: 600;
+  font-size: 13px;
+}
+#hnu-portal .group-code {
+  font-size: 11px;
+  font-weight: 600;
+}
+#hnu-portal .group-term,
+#hnu-portal .material-meta,
+#hnu-portal .materials-heading p,
+#hnu-portal .materialEditor small,
+#hnu-portal .week-title span {
+  color: var(--slate);
+  font-size: 11px;
+  line-height: 1.7;
+  font-weight: 400;
+}
+#hnu-portal .materials-area {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#hnu-portal .materials-heading,
+#hnu-portal .material-line,
+#hnu-portal .picked-file {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+#hnu-portal .materials-heading {
+  margin: 4px 0 18px;
+  flex-wrap: wrap;
+}
+#hnu-portal .materials-heading p {
+  margin: 4px 0 0;
+  font-size: 12px;
+}
+#hnu-portal .materials-tools,
+#hnu-portal .week-title,
+#hnu-portal .material-actions,
+#hnu-portal .material-target,
+#hnu-portal .upload-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#hnu-portal .materials-tools {
+  margin-bottom: 16px;
+}
+#hnu-portal .materials-tools .filter select {
+  min-width: 114px;
+  height: 36px;
+  font-size: 12px;
+}
+#hnu-portal .materials-tools .refresh-materials {
+  padding: 6px;
+}
+#hnu-portal .materials-tools .refresh-materials .ico {
+  width: 17px;
+  height: 17px;
+}
+#hnu-portal .materials-tools :is(.primary, .tag) {
+  margin-inline-start: auto;
+}
+#hnu-portal .materials-area .primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+}
+#hnu-portal .materials-area .primary .ico {
+  width: 16px;
+  height: 16px;
+}
+#hnu-portal .material-week {
+  margin: 20px 0;
+}
+#hnu-portal .week-title {
+  margin: 0 0 10px;
+  gap: 8px;
+}
+#hnu-portal .week-title .ico {
+  width: 17px;
+  height: 17px;
+  color: var(--action);
+}
+#hnu-portal .week-title h3,
+#hnu-portal .material-line h3 {
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.6;
+}
+#hnu-portal .week-title span {
+  padding: 2px 9px;
+  background: var(--lav);
+  border-radius: 30px;
+  color: var(--action);
+}
+#hnu-portal .post.material-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+}
+#hnu-portal .material-main {
+  flex: 1;
+  min-width: 0;
+}
+#hnu-portal .material-main .postcopy {
+  margin: 10px 0 0;
+  white-space: pre-wrap;
+}
+#hnu-portal .material-line .edit-material,
+#hnu-portal .picked-file .link {
+  flex: none;
+}
+#hnu-portal .material-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 12px;
+  background: var(--lav);
+  color: var(--action);
+}
+#hnu-portal .material-icon .ico {
+  width: 21px;
+  height: 21px;
+}
+#hnu-portal .material-icon.is-pdf {
+  background: var(--mint);
+  color: var(--teal);
+}
+#hnu-portal .material-icon.is-slides {
+  background: var(--cream);
+  color: var(--gold);
+}
+#hnu-portal .material-icon.is-link {
+  background: var(--faint);
+}
+#hnu-portal .material-actions {
+  margin-top: 12px;
+  gap: 8px 18px;
+}
+#hnu-portal .material-actions :is(a, button),
+#hnu-portal .edit-material {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 500;
+  color: var(--action);
+  font-size: 12px;
+  text-decoration: none;
+}
+#hnu-portal .material-actions :is(a, button):hover {
+  text-decoration: underline;
+}
+#hnu-portal .material-actions .ico {
+  width: 15px;
+  height: 15px;
+}
+#hnu-portal .material-main video {
+  width: 100%;
+  display: block;
+  max-height: 65vh;
+  border-radius: 10px;
+  background: #111;
+  margin-top: 12px;
+}
+#hnu-portal .material-note,
+#hnu-portal .material-target {
+  border-radius: 9px;
+  color: var(--action);
+  background: var(--lav);
+  padding: 10px 12px;
+  font-size: 12px;
+  margin: 12px 0;
+}
+#hnu-portal .materialEditor {
+  padding: clamp(14px, 2vw, 24px);
+}
+#hnu-portal .materialEditor h3 {
+  font-size: 16px;
+  margin: 0;
+}
+#hnu-portal .materialEditor fieldset {
+  display: grid;
+  min-width: 0;
+  gap: 14px;
+  border: 0;
+  padding: 0;
+  margin: 14px 0 18px;
+}
+#hnu-portal .materialEditor label {
+  display: block;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+}
+#hnu-portal .materialEditor label small {
+  margin-inline-start: 4px;
+}
+#hnu-portal .material-fields {
+  display: grid;
+  grid-template-columns: 1fr minmax(120px, 22%);
+  gap: 12px;
+}
+#hnu-portal .materialEditor :is(input:not([type='file']), select, textarea),
+#hnu-portal .group-list select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 9px 11px;
+  margin-top: 5px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  min-height: 40px;
+  resize: vertical;
+}
+#hnu-portal .materialEditor label.upload-picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: start;
+  gap: 12px;
+  background: var(--faint);
+  color: var(--action);
+  border: 1px dashed var(--action);
+  border-radius: 10px;
+  padding: 17px;
+}
+#hnu-portal .upload-picker:focus-within {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+#hnu-portal .materialEditor .upload-picker small {
+  display: block;
+  margin: 3px 0 0;
+}
+#hnu-portal .upload-picker .ico {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+#hnu-portal .upload-picker input[type='file'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+}
+#hnu-portal .picked-file {
+  margin-top: 10px;
+  font-size: 12px;
+}
+#hnu-portal .upload-progress {
+  margin-bottom: 12px;
+  color: var(--action);
+  font-size: 12px;
+}
+#hnu-portal .upload-progress progress {
+  accent-color: var(--purple);
+  flex: 1;
+  min-width: 0;
+}
+@media (max-width: 950px) {
+  #hnu-portal .materials-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #hnu-portal .group-options {
+    display: none;
+  }
+  #hnu-portal .group-list select {
+    display: block;
+  }
+  #hnu-portal .group-list h2 {
+    margin: 0 0 6px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 530px) {
+  #hnu-portal .material-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #hnu-portal .materials-tools {
+    gap: 3px;
+  }
+  #hnu-portal .materials-tools .primary {
+    font-size: 11px;
+    padding: 8px;
+  }
+  #hnu-portal .materials-tools .filter select {
+    min-width: 97px;
+    font-size: 11px;
+  }
+  #hnu-portal .post.material-item {
+    gap: 9px;
+    padding: 14px 12px;
+  }
+  #hnu-portal .material-icon {
+    height: 32px;
+    width: 32px;
+    border-radius: 9px;
+  }
+  #hnu-portal .material-icon .ico {
+    width: 17px;
+    height: 17px;
+  }
+  #hnu-portal .material-actions {
+    column-gap: 12px;
+  }
+  #hnu-portal .material-line {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+}

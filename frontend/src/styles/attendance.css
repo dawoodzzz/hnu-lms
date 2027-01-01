@@ -1,0 +1,168 @@
+#hnu-portal .att-panel {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: 16px;
+  padding: 18px;
+  background: var(--faint);
+  border: 1px solid var(--edge);
+}
+#hnu-portal .att-modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 4px;
+  background: var(--paper);
+  border-radius: 12px;
+  border: 1px solid var(--edge);
+}
+#hnu-portal .att-modes button {
+  text-align: center;
+  padding: 10px 7px;
+  border-radius: 9px;
+  color: var(--slate);
+}
+#hnu-portal .att-modes button[aria-pressed='true'] {
+  color: var(--action);
+  background: var(--lav);
+  font-weight: 600;
+}
+#hnu-portal .att-panel a {
+  color: var(--action);
+  text-decoration: underline;
+}
+#hnu-portal .att-live,
+#hnu-portal .att-status {
+  padding: 5px 10px;
+  border-radius: 12px;
+  color: var(--action);
+  background: var(--lav);
+  font-size: 12px;
+  font-weight: 600;
+}
+#hnu-portal .att-live {
+  background: light-dark(#dff8ea, #12392c);
+  color: light-dark(#0a6842, #92e8bd);
+}
+#hnu-portal .att-alert,
+#hnu-portal .att-issue {
+  background: var(--banana);
+  color: var(--ink);
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+#hnu-portal .att-issue {
+  margin-top: 5px;
+}
+#hnu-portal .tw .tw-list .spread select {
+  width: auto;
+  min-width: 145px;
+  max-width: 100%;
+}
+#hnu-portal .tw-list .tag.green {
+  background: light-dark(#dff8ea, #12392c);
+  color: light-dark(#0a6842, #92e8bd);
+}
+#hnu-portal .att-changed {
+  background: var(--lav);
+  padding-inline: 12px !important;
+}
+#hnu-portal .att-stats {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+#hnu-portal .att-stats > div:first-child {
+  color: var(--action);
+  background: var(--lav);
+}
+#hnu-portal .att-screen {
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+#hnu-portal .att-clock {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+#hnu-portal .att-clock strong {
+  font-size: clamp(22px, 2.2vw, 32px);
+  color: var(--action);
+  font-variant-numeric: tabular-nums;
+}
+#hnu-portal .att-code,
+#hnu-portal .att-check video {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  justify-self: center;
+  border-radius: 14px;
+  background: white;
+}
+#hnu-portal .att-wait {
+  display: grid;
+  place-items: center;
+  color: #49396a;
+}
+#hnu-portal .att-check video {
+  background: #171425;
+}
+#hnu-portal dialog.att-projector {
+  margin: 0;
+  padding: 14px;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  color: var(--ink);
+  background: var(--paper);
+}
+#hnu-portal .att-projector > div {
+  text-align: center;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  align-content: center;
+  min-height: 100%;
+}
+#hnu-portal .att-projector .att-clock {
+  margin: 0;
+  gap: 2px;
+}
+#hnu-portal .att-projector h3 {
+  font-size: clamp(16px, 2.2vw, 26px);
+}
+#hnu-portal .att-projector .att-code {
+  width: min(90vw, 64dvh);
+  max-width: none;
+}
+#hnu-portal .att-projector .row {
+  justify-content: center;
+}
+@media (max-width: 760px) {
+  #hnu-portal .att-panel {
+    padding: 12px;
+  }
+  #hnu-portal .att-modes button {
+    font-size: 12px;
+    padding: 8px 3px;
+  }
+  #hnu-portal .att-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #hnu-portal .att-stats > div:first-child {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  #hnu-portal .att-screen {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  #hnu-portal .att-screen .att-code {
+    max-width: 280px;
+  }
+}

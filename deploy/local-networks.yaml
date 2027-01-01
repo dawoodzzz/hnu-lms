@@ -1,0 +1,17 @@
+# Keep new isolated stacks off Docker Desktop's limited automatic subnet pool.
+networks:
+  private:
+    ipam:
+      config: [{subnet: "${LOCAL_NET:?}.0/27"}]
+  grading:
+    ipam:
+      config: [{subnet: "${LOCAL_NET:?}.32/27"}]
+  scans:
+    ipam:
+      config: [{subnet: "${LOCAL_NET:?}.64/27"}]
+  updates:
+    ipam:
+      config: [{subnet: "${LOCAL_NET:?}.96/27"}]
+  mail_preview:
+    ipam:
+      config: [{subnet: "${LOCAL_NET:?}.128/27"}]

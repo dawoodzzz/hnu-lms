@@ -1,0 +1,800 @@
+#hnu-portal .admin-shell .sidebar {
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+#hnu-portal .admin-shell .navigation {
+  flex-shrink: 0;
+}
+#hnu-portal .admin-view {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  --admin-pad: clamp(15px, 1.6vw, 24px);
+}
+#hnu-portal .admin-view :is(b, strong) {
+  font-weight: 600;
+}
+#hnu-portal .admin-view small {
+  font-size: 11.5px;
+  color: var(--slate);
+  font-weight: 400;
+  line-height: 1.65;
+}
+#hnu-portal .a-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: var(--g);
+}
+#hnu-portal .a-title .subhead {
+  margin: 0;
+}
+#hnu-portal .admin-view :is(.a-square, .a-outline, .primary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 39px;
+  padding: 9px 15px;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  border-radius: 9px;
+}
+#hnu-portal .admin-view :is(.a-square, .a-outline) {
+  color: var(--action);
+  background: var(--paper);
+  border: 1px solid var(--edge);
+}
+#hnu-portal .admin-view .a-square {
+  min-height: 33px;
+  width: 33px;
+  flex: none;
+  padding: 6px;
+}
+#hnu-portal .admin-view :is(.a-square, .a-outline):hover {
+  background: var(--lav);
+}
+#hnu-portal .admin-view button:disabled {
+  opacity: 0.55;
+}
+#hnu-portal .admin-view .a-outline.danger {
+  color: var(--teal);
+  background: var(--mint);
+}
+#hnu-portal .admin-view .primary.danger {
+  background: #af1f4d;
+  color: white;
+}
+#hnu-portal .a-metrics,
+#hnu-portal .a-grid,
+#hnu-portal .a-admit {
+  display: grid;
+  gap: var(--g);
+  margin-bottom: var(--g);
+}
+#hnu-portal .a-metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#hnu-portal .a-grid {
+  grid-template-columns: minmax(0, 1.4fr) minmax(325px, 1fr);
+}
+#hnu-portal .admin-view .a-metric {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow: hidden;
+  padding: 17px var(--admin-pad);
+  background: var(--lav);
+  border-radius: var(--r);
+  isolation: isolate;
+  transition: transform 0.15s;
+}
+#hnu-portal .admin-view .a-metric:hover {
+  transform: translateY(-2px);
+}
+#hnu-portal .a-metric:after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  background: var(--lilac);
+  width: 80%;
+  height: 140%;
+  border-radius: 50%;
+  bottom: -103%;
+  left: -13%;
+}
+#hnu-portal .a-metric:nth-child(2) {
+  background: var(--cream);
+}
+#hnu-portal .a-metric:nth-child(2):after {
+  background: var(--banana);
+}
+#hnu-portal .a-metric:nth-child(3) {
+  background: var(--mint);
+}
+#hnu-portal .a-metric:nth-child(3):after {
+  background: var(--rose);
+}
+#hnu-portal .a-metric .a-symbol,
+#hnu-portal .a-code,
+#hnu-portal .a-count,
+#hnu-portal .a-initials {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  background: var(--lav);
+  color: var(--action);
+  font-weight: 600;
+}
+#hnu-portal .a-metric .a-symbol {
+  background: var(--paper);
+  width: 35px;
+  height: 35px;
+}
+#hnu-portal .a-metric:nth-child(2) .a-symbol {
+  color: var(--gold);
+}
+#hnu-portal .a-metric:nth-child(3) .a-symbol {
+  color: var(--teal);
+}
+#hnu-portal .a-metric .a-symbol .ico {
+  width: 20px;
+  height: 20px;
+}
+#hnu-portal .a-metric b {
+  font-size: 15px;
+}
+#hnu-portal .a-metric strong {
+  font-size: 32px;
+  letter-spacing: -1px;
+  line-height: 1.15;
+}
+#hnu-portal .a-metric .spread:last-child {
+  font-size: 11.5px;
+  margin-top: 6px;
+}
+#hnu-portal .a-panel {
+  padding: var(--admin-pad);
+  min-width: 0;
+}
+#hnu-portal .a-panel h2,
+#hnu-portal .a-dialog h2 {
+  font-size: 17px;
+  line-height: 1.4;
+  margin: 0;
+}
+#hnu-portal .a-panel > .spread:first-child {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#hnu-portal .a-panel .link {
+  flex-shrink: 0;
+}
+#hnu-portal .a-bottom {
+  align-items: start;
+}
+#hnu-portal .a-bars {
+  display: grid;
+  align-content: center;
+  gap: 18px;
+  margin: 20px 0 5px;
+  min-height: 117px;
+}
+#hnu-portal .admin-view .a-bar {
+  display: grid;
+  align-items: stretch;
+  justify-content: stretch;
+  gap: 8px;
+  font-size: 13px;
+}
+#hnu-portal .admin-view .a-bar:hover,
+#hnu-portal .admin-view .a-person:hover b,
+#hnu-portal .admin-view .a-legend:hover {
+  color: var(--action);
+}
+#hnu-portal .a-track {
+  display: block;
+  height: 10px;
+  background: var(--faint);
+  border-radius: 12px;
+}
+#hnu-portal .a-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+#hnu-portal .a-status-chart {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 20px;
+  min-height: 130px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+#hnu-portal .a-ring {
+  width: clamp(110px, 9vw, 138px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+#hnu-portal .a-ring > div {
+  width: 73%;
+  height: 73%;
+  background: var(--paper);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+#hnu-portal .a-ring strong {
+  font-size: 22px;
+  line-height: 1.2;
+}
+#hnu-portal .admin-view .a-legend {
+  display: flex;
+  gap: 8px;
+  min-width: 115px;
+  padding: 8px 0;
+  font-size: 12px;
+}
+#hnu-portal .a-legend b {
+  margin-left: auto;
+}
+#hnu-portal .a-legend i {
+  height: 9px;
+  width: 9px;
+  border-radius: 50%;
+}
+#hnu-portal .a-count {
+  border-radius: 20px;
+  width: auto;
+  min-width: 24px;
+  padding: 2px 8px;
+  height: 23px;
+  font-size: 12px;
+  vertical-align: middle;
+}
+#hnu-portal .a-latest {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 0.9fr) auto;
+  gap: 9px;
+  align-items: center;
+  padding: 14px 0;
+}
+#hnu-portal .a-latest + .a-latest,
+#hnu-portal .a-request + .a-request {
+  border-top: 1px solid var(--edge);
+}
+#hnu-portal .a-latest:last-child {
+  padding-bottom: 0;
+}
+#hnu-portal .admin-view .a-person {
+  display: flex;
+  min-width: 0;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+#hnu-portal .a-person b {
+  font-size: 12.5px;
+}
+#hnu-portal .a-initials {
+  height: 35px;
+  width: 35px;
+  border-radius: 50%;
+  font-size: 12px;
+}
+#hnu-portal .a-initials.DOCTOR,
+#hnu-portal .a-initials.TA {
+  background: var(--banana);
+  color: var(--gold);
+}
+#hnu-portal .a-initials.SUPER_ADMIN,
+#hnu-portal .a-initials.FACULTY_ADMIN {
+  background: var(--mint);
+  color: var(--teal);
+}
+#hnu-portal .a-state {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  gap: 5px;
+  border-radius: 22px;
+  padding: 5px 10px;
+  font-size: 11px;
+  color: var(--gold);
+  background: var(--banana);
+  font-weight: 500;
+}
+#hnu-portal .a-state:before {
+  content: '';
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+}
+#hnu-portal .a-state.ACTIVE {
+  background: light-dark(#dff7ee, #173f37);
+  color: light-dark(#176949, #99edcf);
+}
+#hnu-portal .a-state.DISABLED {
+  background: var(--mint);
+  color: var(--teal);
+}
+#hnu-portal .a-request {
+  border-radius: 10px;
+  background: var(--cream);
+  padding: 15px;
+  margin-top: 14px;
+}
+#hnu-portal .a-request .spread {
+  flex-wrap: wrap;
+}
+#hnu-portal .a-request > div:nth-child(3) {
+  margin-top: 10px;
+  font-weight: 500;
+}
+#hnu-portal .a-request p {
+  margin: 10px 0 0;
+  font-size: 12px;
+  white-space: pre-line;
+}
+#hnu-portal .a-request .link {
+  margin-top: 12px;
+}
+#hnu-portal .admin-view :is(input, select, textarea) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 10px 11px;
+  font: inherit;
+  letter-spacing: inherit;
+  font-weight: 400;
+  font-size: 12.5px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  min-height: 40px;
+  resize: vertical;
+}
+#hnu-portal .admin-view :is(input, select, textarea):focus-visible,
+#hnu-portal .a-file:focus-within {
+  outline: 2px solid var(--action);
+  outline-offset: 1px;
+}
+#hnu-portal .admin-view input:read-only {
+  background: var(--mix);
+}
+#hnu-portal .admin-view label {
+  display: block;
+  font-weight: 500;
+  font-size: 12.5px;
+  min-width: 0;
+}
+#hnu-portal .admin-view label :is(input, select, textarea) {
+  margin-top: 6px;
+}
+#hnu-portal .admin-view label small {
+  display: block;
+  margin-top: 5px;
+}
+#hnu-portal .a-filter {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#hnu-portal .a-filter select {
+  width: auto;
+  flex: 1 1 128px;
+  text-overflow: ellipsis;
+}
+#hnu-portal .a-search {
+  position: relative;
+  flex: 2 1 185px;
+}
+#hnu-portal .a-search .ico {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  color: var(--action);
+}
+#hnu-portal .admin-view .a-search input {
+  padding-left: 36px;
+  margin: 0;
+}
+#hnu-portal .admin-view .a-find {
+  max-width: 360px;
+  margin: 0 0 var(--g);
+}
+#hnu-portal .a-table-wrap {
+  overflow: auto;
+  margin-top: 17px;
+  min-width: 0;
+}
+#hnu-portal .a-table {
+  border-collapse: collapse;
+  text-align: left;
+  width: 100%;
+  font-size: 12.5px;
+  table-layout: fixed;
+}
+#hnu-portal .a-table :is(th, td) {
+  padding: 14px 11px;
+  border-bottom: 1px solid var(--edge);
+  overflow-wrap: anywhere;
+}
+#hnu-portal .a-table th {
+  font-weight: 500;
+  font-size: 11.5px;
+  background: var(--faint);
+  color: var(--slate);
+}
+#hnu-portal .a-table td small,
+#hnu-portal .a-person small {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+}
+#hnu-portal .a-accounts th:first-child {
+  width: 34%;
+}
+#hnu-portal .a-accounts th:nth-child(2) {
+  width: 21%;
+}
+#hnu-portal .a-accounts th:nth-last-child(2) {
+  width: 109px;
+}
+#hnu-portal .a-accounts th:last-child {
+  width: 52px;
+}
+#hnu-portal .a-programs th:first-child {
+  width: 36%;
+}
+#hnu-portal .a-programs th:last-child {
+  width: 115px;
+}
+#hnu-portal .a-table tr:last-child td {
+  border: 0;
+}
+#hnu-portal .a-pager {
+  padding-top: 14px;
+  border-top: 1px solid var(--edge);
+}
+#hnu-portal .a-faculty {
+  margin-bottom: var(--g);
+}
+#hnu-portal .a-dialog {
+  max-height: 88dvh;
+  overflow: auto;
+  border: 1px solid var(--edge);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 17px;
+  width: min(580px, 94vw);
+  margin: auto;
+  box-shadow: 0 16px 80px #1e0f4526;
+  padding: var(--admin-pad);
+  overflow-wrap: anywhere;
+}
+#hnu-portal .a-dialog::backdrop {
+  background: #170d3447;
+  backdrop-filter: blur(2px);
+}
+#hnu-portal .a-dialog-head {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--edge);
+}
+#hnu-portal .a-fields {
+  padding: 0;
+  margin: 20px 0 0;
+  min-width: 0;
+  display: grid;
+  gap: 15px;
+  border: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#hnu-portal .a-fields .wide {
+  grid-column: 1/-1;
+  min-width: 0;
+}
+#hnu-portal .a-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 21px;
+}
+#hnu-portal .a-hint,
+#hnu-portal .a-success {
+  background: var(--lav);
+  color: var(--action);
+  padding: 12px 14px;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 16px 0;
+}
+#hnu-portal .a-fields .a-hint {
+  margin: 0;
+}
+#hnu-portal .a-success {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 16px;
+}
+#hnu-portal .a-success button {
+  margin-left: auto;
+}
+#hnu-portal .a-details {
+  margin: 0;
+}
+#hnu-portal .a-details div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--edge);
+  padding: 13px 0;
+  font-size: 12.5px;
+}
+#hnu-portal .a-details dt {
+  color: var(--slate);
+}
+#hnu-portal .a-details dd {
+  margin: 0;
+  font-weight: 500;
+}
+#hnu-portal .a-ident {
+  margin: 18px 0;
+}
+#hnu-portal .a-ident h3 {
+  margin-bottom: 4px;
+}
+#hnu-portal .a-admit {
+  grid-template-columns: minmax(0, 1.8fr) minmax(260px, 1fr);
+  align-items: start;
+}
+#hnu-portal .a-guide p {
+  margin: 16px 0;
+  line-height: 1.75;
+  color: var(--slate);
+}
+#hnu-portal .a-guide :is(.a-outline, .link) {
+  margin-top: 16px;
+}
+#hnu-portal .a-guide small {
+  display: block;
+}
+#hnu-portal .a-example {
+  margin-top: 16px;
+  background: var(--lav);
+  border-radius: 10px;
+  padding: 16px;
+  font-size: 17px;
+  color: var(--action);
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+#hnu-portal .a-file {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex-direction: column;
+  background: var(--faint);
+  padding: 28px 16px;
+  border: 1px dashed var(--purple);
+  position: relative;
+  border-radius: 10px;
+  color: var(--action);
+}
+#hnu-portal .a-file .ico {
+  width: 26px;
+  height: 26px;
+}
+#hnu-portal .admin-view .a-file input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+#hnu-portal .a-preview {
+  max-height: 345px;
+}
+#hnu-portal .a-preview .a-table th:first-child {
+  width: 47%;
+}
+#hnu-portal .a-preview .a-table th:last-child {
+  width: 63px;
+}
+@media (max-height: 820px) {
+  #hnu-portal .admin-shell .sidebottom {
+    display: none;
+  }
+}
+@media (max-width: 1020px) {
+  #hnu-portal .a-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.9fr);
+  }
+  #hnu-portal .a-latest {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  #hnu-portal .a-latest > small {
+    display: none;
+  }
+  #hnu-portal .a-admit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 890px) {
+  #hnu-portal .a-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #hnu-portal .a-metric b {
+    font-size: 13px;
+  }
+  #hnu-portal .a-accounts thead,
+  #hnu-portal .a-programs thead {
+    display: none;
+  }
+  #hnu-portal .a-table:is(.a-accounts, .a-programs) tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 10px;
+    padding: 14px 0;
+    border-top: 1px solid var(--edge);
+    align-items: center;
+  }
+  #hnu-portal .a-table:is(.a-accounts, .a-programs) td {
+    padding: 0;
+    border: 0;
+  }
+  #hnu-portal .a-accounts td:nth-child(2),
+  #hnu-portal .a-accounts td:nth-child(3) {
+    grid-column: 1/-1;
+  }
+  #hnu-portal .a-accounts td:last-child {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  #hnu-portal .a-accounts td:nth-child(4) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  #hnu-portal .a-accounts td:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  #hnu-portal .a-programs td:first-child {
+    grid-column: 1/-1;
+  }
+  #hnu-portal .a-programs td:nth-child(2):before {
+    content: 'Graduation credits · ';
+  }
+  #hnu-portal .a-programs td:nth-child(3):before {
+    content: 'Electives · ';
+  }
+  #hnu-portal .a-programs td:nth-child(4):before {
+    content: 'Students · ';
+  }
+}
+@media (max-width: 720px) {
+  #hnu-portal .a-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  #hnu-portal .a-metrics .a-metric {
+    padding: 13px;
+  }
+  #hnu-portal .a-metric .a-symbol {
+    width: 27px;
+    height: 27px;
+  }
+  #hnu-portal .a-metric strong {
+    font-size: 27px;
+  }
+  #hnu-portal .a-metric:last-child {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  #hnu-portal .a-metric:last-child .a-symbol {
+    display: none;
+  }
+  #hnu-portal .a-metric:last-child .spread:last-child {
+    grid-column: 1/-1;
+  }
+  #hnu-portal .a-metric .spread:last-child {
+    font-size: 11px;
+  }
+  #hnu-portal .a-title {
+    align-items: flex-start;
+  }
+  #hnu-portal .a-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #hnu-portal .admin-view :is(.primary, .a-outline) {
+    padding: 9px 11px;
+  }
+  #hnu-portal .a-table :is(th, td) {
+    padding: 10px 5px;
+    font-size: 11.5px;
+  }
+  #hnu-portal .a-panel h2,
+  #hnu-portal .a-dialog h2 {
+    font-size: 15px;
+  }
+  #hnu-portal .a-status-chart {
+    gap: 12px;
+  }
+  #hnu-portal .a-person .a-initials {
+    display: none;
+  }
+  #hnu-portal .a-person b {
+    font-size: 12px;
+  }
+  #hnu-portal .a-person small {
+    font-size: 10.5px;
+  }
+  #hnu-portal .a-grid .a-bars {
+    min-height: 0;
+  }
+}
+#hnu-portal .a-course-filter {
+  margin: 0 0 var(--g);
+}
+#hnu-portal .a-roster {
+  padding: 14px;
+}
+#hnu-portal .a-grading {
+  display: grid;
+  gap: 12px;
+  border-left: 4px solid var(--purple);
+}
+#hnu-portal .a-grading p {
+  font-size: 13px;
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+#hnu-portal .a-grading .a-on { color: #137458; }
+#hnu-portal .a-grading .a-grade-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+#hnu-portal .a-grading form {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 540px);
+  padding-top: 10px;
+}
+#hnu-portal .a-grading input {
+  display: block;
+  font: inherit;
+  width: 100%;
+  margin-top: 6px;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  padding: 10px;
+  background: var(--surface);
+  color: inherit;
+}

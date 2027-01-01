@@ -1,0 +1,74 @@
+{
+  "name": "hnu-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "overrides": {
+    "@prisma/config@7.10.1": {
+      "effect": "3.22.6"
+    },
+    "prisma@7.10.1": {
+      "mysql2": "3.27.0"
+    }
+  },
+  "scripts": {
+    "build": "npm run db:generate && tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "dev": "node --watch src/server.ts",
+    "demo": "node scripts/demo.mjs",
+    "demo:registration": "node scripts/registration-demo.mjs",
+    "test:api": "node --test tests/api.test.mjs",
+    "test:browser": "node --test tests/browser.test.mjs",
+    "test": "npm run db:check && npm run build && npm run test:api && node --test tests/security.mjs tests/imports.mjs tests/gemini.mjs tests/production.mjs",
+    "local:setup": "npm run db:setup && docker compose up -d --wait mailpit && npm run build",
+    "db:env": "node scripts/dev-env.mjs",
+    "db:up": "docker compose up -d --wait postgres",
+    "db:stop": "docker compose stop postgres mailpit",
+    "db:deploy": "prisma migrate deploy",
+    "db:status": "prisma migrate status",
+    "db:seed": "prisma db seed",
+    "db:studio": "prisma studio --port 5555",
+    "db:setup": "npm run db:env && npm run db:up && npm run db:generate && npm run db:deploy && npm run db:seed && npm run db:verify",
+    "db:verify": "node prisma/verify.mjs",
+    "db:format": "prisma format",
+    "db:validate": "prisma validate",
+    "db:generate": "prisma generate",
+    "db:check": "npm run db:validate && node --test tests/schema.test.mjs"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "cors": "2.8.6",
+    "dotenv": "^17.2.3",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.6",
+    "fflate": "0.8.4",
+    "helmet": "9.0.0",
+    "jose": "6.3.1",
+    "multer": "^2.5.0",
+    "nodemailer": "11.1.0",
+    "otpauth": "9.6.0",
+    "pg": "8.23.1",
+    "qrcode": "1.5.4",
+    "read-excel-file": "9.3.32",
+    "write-excel-file": "4.1.24",
+    "yauzl": "^3.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.4.3",
+    "@types/cors": "2.8.19",
+    "@types/express": "5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "24.19.5",
+    "@types/nodemailer": "8.0.2",
+    "@types/pg": "8.23.1",
+    "@types/qrcode": "1.5.6",
+    "@types/supertest": "7.2.1",
+    "@types/yauzl": "^3.4.0",
+    "playwright-core": "1.66.1",
+    "prisma": "7.10.1",
+    "supertest": "7.3.2",
+    "typescript": "5.9.3"
+  }
+}

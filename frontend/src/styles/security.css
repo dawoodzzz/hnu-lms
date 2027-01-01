@@ -1,0 +1,140 @@
+#hnu-portal .security-panel {
+  margin-block: 18px;
+  padding: 22px;
+  min-width: 0;
+}
+#hnu-portal .security-tools,
+#hnu-portal .security-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#hnu-portal .security-row {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--edge);
+  overflow-wrap: anywhere;
+}
+#hnu-portal .security-row small,
+#hnu-portal .security-row time {
+  display: block;
+  font-size: 12px;
+  margin-top: 4px;
+  color: var(--slate);
+}
+#hnu-portal .security-row strong {
+  display: block;
+  font-size: 14px;
+}
+#hnu-portal .security-row strong:first-letter {
+  text-transform: uppercase;
+}
+#hnu-portal .security-tools select {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+#hnu-portal .security-tools.pager {
+  margin-top: 20px;
+}
+#hnu-portal .health-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+  margin-top: 16px;
+}
+#hnu-portal .health-grid > div {
+  color: var(--slate);
+  padding: 14px;
+  background: var(--page);
+  font-size: 13px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+}
+#hnu-portal .health-grid strong {
+  display: block;
+  color: var(--ink);
+  margin-top: 7px;
+  font-size: 16px;
+}
+#hnu-portal .health-grid > div:first-child {
+  background: var(--hover);
+}
+#hnu-portal .factor-card {
+  display: grid;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+#hnu-portal .factor-card img {
+  justify-self: center;
+  border-radius: 12px;
+}
+#hnu-portal .factor-card code {
+  display: block;
+  text-align: center;
+  letter-spacing: 0.05em;
+  background: var(--page);
+  color: var(--ink);
+  padding: 5px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+#hnu-portal .factor-card summary {
+  color: var(--action);
+  text-align: center;
+}
+#hnu-portal .recovery-grid {
+  display: grid;
+  gap: 4px;
+}
+#hnu-portal .material-history {
+  grid-column: 1/-1;
+  border: 1px solid var(--edge);
+  padding: 16px;
+  border-radius: 12px;
+  margin-block: 8px;
+  font-size: 13px;
+  background: var(--page);
+}
+#hnu-portal .material-history progress {
+  width: 100%;
+  accent-color: var(--action);
+}
+#hnu-portal .material-history summary {
+  color: var(--action);
+  margin-top: 12px;
+  font-weight: 600;
+}
+#hnu-portal .material-history p {
+  margin: 6px 0;
+  color: var(--slate);
+}
+#hnu-portal .change-password {
+  margin-top: 20px;
+}
+#hnu-portal .change-password summary {
+  color: var(--action);
+  font-weight: 600;
+}
+#hnu-portal .change-password form {
+  max-width: 420px;
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+#hnu-portal .change-password input {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--edge);
+  font: inherit;
+  color: var(--ink);
+  background: var(--page);
+  border-radius: 9px;
+  padding: 10px;
+  margin-top: 6px;
+}

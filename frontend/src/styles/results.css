@@ -1,0 +1,115 @@
+#hnu-portal .ar {
+  min-width: 0;
+  margin-bottom: 22px;
+}
+#hnu-portal .ar .ar-bar {
+  margin: 14px 0 18px;
+  gap: 12px;
+}
+#hnu-portal .ar .ar-filters {
+  margin: 0 0 18px;
+}
+#hnu-portal .ar .ar-columns {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.8fr) minmax(0, 1.75fr);
+  gap: 18px;
+  align-items: start;
+}
+#hnu-portal .ar .ar-list {
+  max-height: 610px;
+  overflow: auto;
+  padding: 2px;
+  display: grid;
+  gap: 5px;
+  scrollbar-width: thin;
+}
+#hnu-portal .ar .ar-list .tw-activity {
+  width: 100%;
+  padding: 10px 12px;
+}
+#hnu-portal .ar .ar-grid {
+  display: grid;
+  gap: 13px;
+  grid-template-columns: repeat(auto-fit, minmax(min(218px, 100%), 1fr));
+}
+#hnu-portal .ar .ar-category {
+  padding: 14px 16px;
+  border: 1px solid var(--edge);
+  border-radius: 13px;
+}
+#hnu-portal .ar .ar-category progress {
+  accent-color: var(--purple);
+  width: 100%;
+  height: 9px;
+  border: 0;
+  display: block;
+  margin: 12px 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--edge);
+}
+#hnu-portal .ar progress::-webkit-progress-bar {
+  background: var(--edge);
+}
+#hnu-portal .ar progress::-webkit-progress-value {
+  background: var(--purple);
+  border-radius: 7px;
+}
+#hnu-portal .ar .ar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--edge);
+  padding: 10px 0;
+}
+#hnu-portal .ar .ar-row strong {
+  flex-shrink: 0;
+}
+#hnu-portal .ar .tw-table {
+  max-width: 100%;
+  overflow: auto;
+}
+#hnu-portal .ar .tw-table table {
+  min-width: 500px;
+  width: 100%;
+  text-align: left;
+}
+#hnu-portal .ar .tw-note ul {
+  padding-left: 18px;
+  margin: 9px 0 0;
+}
+#hnu-portal .ar .tw-switch {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+#hnu-portal .ar .tw-top {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+#hnu-portal .ar .tw-top > label {
+  flex: 1 1 260px;
+}
+#hnu-portal .ar .tw-form {
+  min-width: 0;
+}
+#hnu-portal .ar .tw-form > details {
+  padding: 10px 0;
+}
+#hnu-portal .ar .tw-form summary {
+  cursor: pointer;
+  color: var(--purple);
+  font-weight: 500;
+}
+@media (max-width: 850px) {
+  #hnu-portal .ar .ar-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #hnu-portal .ar .ar-list {
+    max-height: 230px;
+  }
+  #hnu-portal .ar .tw-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

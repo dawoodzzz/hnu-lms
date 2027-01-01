@@ -1,0 +1,105 @@
+#hnu-portal .ai-panel,
+#hnu-portal .ai-review {
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  padding: clamp(12px, 2vw, 20px);
+  min-width: 0;
+  container-type: inline-size;
+}
+#hnu-portal .ai-badge,
+#hnu-portal .ai-suggestion {
+  background: var(--lav);
+  color: var(--action);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+#hnu-portal .ai-badge {
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+}
+#hnu-portal .ai-suggestion strong {
+  display: block;
+  font-size: 22px;
+  letter-spacing: -0.5px;
+}
+#hnu-portal .ai-info {
+  padding: 12px 15px;
+  background: var(--banana);
+  border-radius: 12px;
+  line-height: 1.7;
+}
+#hnu-portal .ai-total,
+#hnu-portal .ai-panel summary {
+  color: var(--action);
+  font-weight: 500;
+}
+#hnu-portal .ai-panel summary {
+  cursor: pointer;
+}
+#hnu-portal .ai-guide-details > * + *,
+#hnu-portal .ai-panel details details {
+  margin-top: 10px;
+}
+#hnu-portal .ai-pair {
+  display: grid;
+  gap: 6px 12px;
+  grid-template-columns: minmax(0, 1fr) minmax(82px, 22%);
+  align-items: end;
+}
+#hnu-portal .ai-pair button {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+#hnu-portal .tw label.ai-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  cursor: pointer;
+  color: var(--ink);
+}
+#hnu-portal .tw .ai-check input[type='checkbox'] {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  margin: 2px 0 0;
+  padding: 0;
+  accent-color: var(--purple);
+}
+#hnu-portal .ai-compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+#hnu-portal .ai-compare > *,
+#hnu-portal .ai-pdf button {
+  min-width: 0;
+  max-width: 100%;
+}
+#hnu-portal .ai-pdf iframe {
+  width: 100%;
+  height: min(66vh, 650px);
+  background: var(--faint);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  margin-top: 12px;
+}
+#hnu-portal .ai-line {
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 8px;
+}
+#hnu-portal .ai-line b {
+  white-space: nowrap;
+}
+@container (min-width: 590px) {
+  #hnu-portal .ai-compare:has(.ai-decision) {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+}
+@container (max-width: 315px) {
+  #hnu-portal .ai-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

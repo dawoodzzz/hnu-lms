@@ -1,0 +1,25 @@
+services:
+  previous:
+    extends: {service: migrations, file: compose.yaml}
+    image: hnu-previous:${RELEASE}
+    build: {context: .., dockerfile: deploy/images/Dockerfile, target: previous}
+  pilot:
+    extends: {service: api, file: compose.yaml}
+    image: hnu-pilot:${RELEASE}
+    environment:
+      PILOT_CREDENTIALS: ${PILOT_CREDENTIALS:-shared}
+    build: {context: .., dockerfile: deploy/images/Dockerfile, target: pilot}
+    profiles: [jobs]
+    restart: "no"
+    healthcheck: {disable: true}
+    secrets: [demo]
+  mail:
+    image: axllent/mailpit:v1.27@sha256:e22dce5b36f93c77082e204a3942fb6b283b7896e057458400a4c88344c3df68
+    restart: unless-stopped
+    networks: [private, mail_preview]
+    ports: ["127.0.0.1:${MAIL_PORT}:8025"]
+secrets:
+  demo: {file: "${DIR}/settings/demo"}
+networks:
+  mail_preview: {}
+

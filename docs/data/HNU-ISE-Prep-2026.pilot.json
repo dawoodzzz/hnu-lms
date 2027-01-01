@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "kind": "CURRICULUM",
+  "status": "PILOT",
+  "coverage": "PARTIAL",
+  "version": "ISE-PREP-2026-v1",
+  "cohort": 2026,
+  "source": "برنامج هندسة النظم الذكية (Final).pdf",
+  "sourceSha256": "db03b7c5731b8628fc94c805c3a1bad7724db50eb4b3966cf2bf592ff494b175",
+  "faculty": {
+    "code": "01",
+    "name": "Engineering",
+    "unitLabel": "PROGRAM",
+    "sourcePage": 13
+  },
+  "program": {
+    "code": "03",
+    "name": "Intelligent Systems Engineering",
+    "graduationCredits": 148,
+    "electiveCredits": 22,
+    "nameAr": "هندسة النظم الذكية",
+    "sourcePage": 10
+  },
+  "levels": [
+    {
+      "number": 0,
+      "label": "Preparatory",
+      "minCredits": 0,
+      "sourcePage": 13
+    }
+  ],
+  "courses": [
+    {
+      "code": "MEC0001",
+      "titleEn": "Production Engineering",
+      "titleAr": "هندسة الإنتاج",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 0,
+      "workshopHours": 3,
+      "prerequisites": [],
+      "plan": {
+        "category": "GENERAL",
+        "mandatory": true,
+        "level": 0,
+        "season": "FALL"
+      },
+      "sourcePage": 13
+    },
+    {
+      "code": "GEN0002",
+      "titleEn": "Mathematics (1)",
+      "titleAr": "رياضيات (1)",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "prerequisites": [],
+      "plan": {
+        "category": "GENERAL",
+        "mandatory": true,
+        "level": 0,
+        "season": "FALL"
+      },
+      "sourcePage": 13
+    },
+    {
+      "code": "GEN0003",
+      "titleEn": "Physics (1)",
+      "titleAr": "فيزياء (1)",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 3,
+      "workshopHours": 0,
+      "prerequisites": [],
+      "plan": {
+        "category": "GENERAL",
+        "mandatory": true,
+        "level": 0,
+        "season": "FALL"
+      },
+      "sourcePage": 13
+    },
+    {
+      "code": "GEN0004",
+      "titleEn": "Mechanics",
+      "titleAr": "ميكانيكا",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "prerequisites": [],
+      "plan": {
+        "category": "GENERAL",
+        "mandatory": true,
+        "level": 0,
+        "season": "FALL"
+      },
+      "sourcePage": 13
+    },
+    {
+      "code": "GEN0005",
+      "titleEn": "Academic Reading & Writing (1)",
+      "titleAr": "القراءة والكتابة الأكاديمية (1)",
+      "credits": 2,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 0,
+      "workshopHours": 0,
+      "prerequisites": [],
+      "plan": {
+        "category": "UNIVERSITY",
+        "mandatory": true,
+        "level": 0,
+        "season": "FALL"
+      },
+      "sourcePage": 13
+    },
+    {
+      "code": "GEN0006",
+      "titleEn": "Computer Skills",
+      "titleAr": "مهارات الحاسب الآلي",
+      "credits": 2,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 0,
+      "workshopHours": 0,
+      "prerequisites": [],
+      "plan": {
+        "category": "UNIVERSITY",
+        "mandatory": true,
+        "level": 0,
+        "season": "FALL"
+      },
+      "sourcePage": 13
+    }
+  ]
+}

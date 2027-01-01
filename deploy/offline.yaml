@@ -1,0 +1,7 @@
+# Keep the grading worker off the internet even if an older image ignores GRADING_OFFLINE.
+networks:
+  grading_out:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${ISOLATED_GRADER_NET:?}

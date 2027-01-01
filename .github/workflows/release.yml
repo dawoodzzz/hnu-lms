@@ -1,0 +1,55 @@
+name: HNU release checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-and-rehearse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      RELEASE: ${{ github.sha }}
+      TEST_MAILPIT: "1"
+      HNU_GEMINI_SMOKE: "0"
+      HNU_BATCH_SMOKE: "0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26.13.1"
+      - name: Check tracked source for secrets
+        run: node deploy/scan.mjs
+      - name: Check local isolation and storage settings
+        run: node --test deploy/prehost.test.mjs
+      - name: Install locked dependencies and audit both packages
+        run: |
+          for app in backend frontend; do
+            (cd "$app" && npm ci && npm audit --audit-level=high)
+          done
+      - name: Build and test with disposable PostgreSQL schemas and local mail
+        run: |
+          (cd backend && npm run db:env && docker compose up -d --wait postgres mailpit && npm test && node --test tests/ise-pilot.mjs && npm run test:browser)
+          (cd frontend && npm run build && npm test && npm run test:browser)
+      - name: Build one version and rehearse a schema upgrade
+        run: |
+          node deploy/init.mjs ci
+          node deploy/release.mjs ci build "$RELEASE"
+          HNU_OFFLINE_GRADER_IMAGE="hnu-grader:$RELEASE" node --test backend/tests/grading-pdf.mjs
+          node deploy/release.mjs ci upgrade-fixture "$RELEASE"
+      - name: Deploy the built images with local TLS and verify roles, registration and media
+        run: |
+          node deploy/release.mjs ci up "$RELEASE"
+          node deploy/release.mjs ci check-upgrade "$RELEASE"
+          node deploy/qa-check.mjs ci
+          node frontend/tests/pilot.https.mjs ci prepare "$RELEASE"
+      - name: Recover an enrollment and the exact original file in a second stack
+        run: |
+          point=$(node -p "require('./deploy/.state/ci/check.json').point")
+          node deploy/release.mjs ci restore "$RELEASE" "$point"
+          node frontend/tests/pilot.https.mjs ci verify "$RELEASE"
+      - name: Record tested image identities
+        run: cat "deploy/.state/ci/$RELEASE.json" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,1846 @@
+{
+  "schemaVersion": 1,
+  "status": "DRAFT_FOR_REVIEW",
+  "productionReady": false,
+  "source": {
+    "file": "برنامج هندسة النظم الذكية (Final).pdf",
+    "sha256": "db03b7c5731b8628fc94c805c3a1bad7724db50eb4b3966cf2bf592ff494b175",
+    "requirementsPages": [
+      10,
+      11
+    ],
+    "schedulePages": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "electiveListPages": [
+      22,
+      23,
+      24
+    ]
+  },
+  "university": "Helwan National University",
+  "faculty": {
+    "name": "Engineering",
+    "code": null
+  },
+  "program": {
+    "name": "Intelligent Systems Engineering",
+    "nameAr": "هندسة النظم الذكية",
+    "code": null,
+    "regulationVersion": null,
+    "graduationCredits": 148,
+    "electiveCredits": 22,
+    "levels": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "requirements": [
+    {
+      "category": "UNIVERSITY",
+      "mandatoryCredits": 12,
+      "electiveCredits": 4,
+      "choose": 2,
+      "options": 4
+    },
+    {
+      "category": "GENERAL",
+      "mandatoryCredits": 48,
+      "electiveCredits": 6,
+      "choose": 2,
+      "options": 6
+    },
+    {
+      "category": "SPECIALIZATION",
+      "mandatoryCredits": 66,
+      "electiveCredits": 12,
+      "choose": 4,
+      "options": 9
+    }
+  ],
+  "milestones": [
+    {
+      "nameAr": "تدريب ميداني صيفي خارج الكلية",
+      "afterLevel": 2,
+      "afterSemester": 2,
+      "weeks": 4,
+      "credits": null,
+      "sourcePage": 18
+    }
+  ],
+  "reviewNotes": [
+    {
+      "id": "CODE_CONFLICT",
+      "ref": "MEC0010",
+      "scheduleCode": "MEC0010",
+      "descriptionCode": "GEN0010",
+      "pages": [
+        14,
+        30
+      ],
+      "noteAr": "اعتماد كود واحد للرسم الهندسي قبل الاستيراد."
+    },
+    {
+      "id": "PREREQUISITE_CONFLICT",
+      "ref": "GEN0011",
+      "schedulePrerequisites": [],
+      "descriptionPrerequisites": [
+        "GEN0005"
+      ],
+      "pages": [
+        14,
+        31
+      ],
+      "noteAr": "تأكيد اشتراط اجتياز القراءة والكتابة الأكاديمية (1)."
+    },
+    {
+      "id": "UNKNOWN_PREREQUISITE",
+      "ref": "CSE2612",
+      "schedulePrerequisites": [
+        "ELC2604"
+      ],
+      "descriptionPrerequisites": [
+        "ELC2604"
+      ],
+      "pages": [
+        18,
+        44
+      ],
+      "noteAr": "الكود غير موجود في القائمة. لا تُسقط الشرط ولا تُبدّل الكود تلقائيًا."
+    },
+    {
+      "id": "MISSING_ELECTIVE_CODES",
+      "pages": [
+        22,
+        23,
+        24
+      ],
+      "noteAr": "معرّفات الخيارات داخل الملف فقط. كل مقرر اختياري يحتاج كودًا معتمدًا."
+    },
+    {
+      "id": "MANDATORY_CATEGORY",
+      "pages": [
+        10,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "noteAr": "يلزم توزيع الإجباري غير الموسوم بمتطلب جامعة على المجال والتخصص، بما فيه المشروع."
+    },
+    {
+      "id": "BLANK_PREREQUISITE",
+      "noteAr": "خانة فارغة في المصدر. تُراجع قبل فتح المقرر ولا تُعامل تلقائيًا على أنها بلا متطلبات."
+    }
+  ],
+  "terms": [
+    {
+      "level": 0,
+      "semester": 1,
+      "sourcePage": 13,
+      "credits": 16,
+      "contactHours": 22
+    },
+    {
+      "level": 0,
+      "semester": 2,
+      "sourcePage": 14,
+      "credits": 16,
+      "contactHours": 22
+    },
+    {
+      "level": 1,
+      "semester": 1,
+      "sourcePage": 15,
+      "credits": 16,
+      "contactHours": 22
+    },
+    {
+      "level": 1,
+      "semester": 2,
+      "sourcePage": 16,
+      "credits": 16,
+      "contactHours": 22
+    },
+    {
+      "level": 2,
+      "semester": 1,
+      "sourcePage": 17,
+      "credits": 18,
+      "contactHours": 22
+    },
+    {
+      "level": 2,
+      "semester": 2,
+      "sourcePage": 18,
+      "credits": 17,
+      "contactHours": 23
+    },
+    {
+      "level": 3,
+      "semester": 1,
+      "sourcePage": 19,
+      "credits": 16,
+      "contactHours": 22
+    },
+    {
+      "level": 3,
+      "semester": 2,
+      "sourcePage": 20,
+      "credits": 15,
+      "contactHours": 23
+    },
+    {
+      "level": 4,
+      "semester": 1,
+      "sourcePage": 21,
+      "credits": 18,
+      "contactHours": 23
+    }
+  ],
+  "courses": [
+    {
+      "ref": "MEC0001",
+      "code": "MEC0001",
+      "titleAr": "هندسة الإنتاج",
+      "titleEn": "Production Engineering",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 0,
+      "workshopHours": 3,
+      "mandatory": true,
+      "category": null,
+      "level": 0,
+      "semester": 1,
+      "sourcePage": 13,
+      "detailPage": 27,
+      "prerequisites": [],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "GEN0002",
+      "code": "GEN0002",
+      "titleAr": "رياضيات (1)",
+      "titleEn": "Mathematics (1)",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 0,
+      "semester": 1,
+      "sourcePage": 13,
+      "detailPage": 27,
+      "prerequisites": [],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "GEN0003",
+      "code": "GEN0003",
+      "titleAr": "فيزياء (1)",
+      "titleEn": "Physics (1)",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 3,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 0,
+      "semester": 1,
+      "sourcePage": 13,
+      "detailPage": 28,
+      "prerequisites": [],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "GEN0004",
+      "code": "GEN0004",
+      "titleAr": "ميكانيكا",
+      "titleEn": "Mechanics",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 0,
+      "semester": 1,
+      "sourcePage": 13,
+      "detailPage": 28,
+      "prerequisites": [],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "GEN0005",
+      "code": "GEN0005",
+      "titleAr": "القراءة والكتابة الأكاديمية (1)",
+      "titleEn": "Academic Reading & Writing (1)",
+      "credits": 2,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": "UNIVERSITY",
+      "level": 0,
+      "semester": 1,
+      "sourcePage": 13,
+      "detailPage": 28,
+      "prerequisites": [],
+      "review": []
+    },
+    {
+      "ref": "GEN0006",
+      "code": "GEN0006",
+      "titleAr": "مهارات الحاسب الآلي",
+      "titleEn": "Computer Skills",
+      "credits": 2,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": "UNIVERSITY",
+      "level": 0,
+      "semester": 1,
+      "sourcePage": 13,
+      "detailPage": 29,
+      "prerequisites": [],
+      "review": []
+    },
+    {
+      "ref": "GEN0007",
+      "code": "GEN0007",
+      "titleAr": "رياضيات (2)",
+      "titleEn": "Mathematics (2)",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 0,
+      "semester": 2,
+      "sourcePage": 14,
+      "detailPage": 29,
+      "prerequisites": [
+        "GEN0002"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "GEN0008",
+      "code": "GEN0008",
+      "titleAr": "فيزياء (2)",
+      "titleEn": "Physics (2)",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 3,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 0,
+      "semester": 2,
+      "sourcePage": 14,
+      "detailPage": 30,
+      "prerequisites": [
+        "GEN0003"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "GEN0009",
+      "code": "GEN0009",
+      "titleAr": "كيمياء صناعية",
+      "titleEn": "Industrial Chemistry",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 2,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 0,
+      "semester": 2,
+      "sourcePage": 14,
+      "detailPage": 30,
+      "prerequisites": [],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "MEC0010",
+      "code": "MEC0010",
+      "titleAr": "رسم هندسي",
+      "titleEn": "Engineering Drawing",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 3,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 0,
+      "semester": 2,
+      "sourcePage": 14,
+      "detailPage": 30,
+      "prerequisites": [],
+      "review": [
+        "CODE_CONFLICT",
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "GEN0011",
+      "code": "GEN0011",
+      "titleAr": "القراءة والكتابة الأكاديمية (2)",
+      "titleEn": "Academic Reading & Writing (2)",
+      "credits": 2,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": "UNIVERSITY",
+      "level": 0,
+      "semester": 2,
+      "sourcePage": 14,
+      "detailPage": 31,
+      "prerequisites": null,
+      "review": [
+        "PREREQUISITE_CONFLICT"
+      ]
+    },
+    {
+      "ref": "GEN0012",
+      "code": "GEN0012",
+      "titleAr": "التفكير النقدي",
+      "titleEn": "Critical Thinking",
+      "credits": 2,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": "UNIVERSITY",
+      "level": 0,
+      "semester": 2,
+      "sourcePage": 14,
+      "detailPage": 31,
+      "prerequisites": [],
+      "review": []
+    },
+    {
+      "ref": "GEN1601",
+      "code": "GEN1601",
+      "titleAr": "رياضيات (3)",
+      "titleEn": "Mathematics (3)",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 1,
+      "semester": 1,
+      "sourcePage": 15,
+      "detailPage": 34,
+      "prerequisites": [
+        "GEN0007"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "POW1602",
+      "code": "POW1602",
+      "titleAr": "هندسة كهربية",
+      "titleEn": "Electrical Engineering",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 1,
+      "semester": 1,
+      "sourcePage": 15,
+      "detailPage": 34,
+      "prerequisites": [
+        "GEN0003"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "ELC1603",
+      "code": "ELC1603",
+      "titleAr": "إلكترونيات تناظرية",
+      "titleEn": "Analog Electronics",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 3,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 1,
+      "semester": 1,
+      "sourcePage": 15,
+      "detailPage": 34,
+      "prerequisites": [
+        "GEN0003"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "CSE1604",
+      "code": "CSE1604",
+      "titleAr": "لغات برمجة بيانات",
+      "titleEn": "Data Oriented Programming Language",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 3,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 1,
+      "semester": 1,
+      "sourcePage": 15,
+      "detailPage": 35,
+      "prerequisites": [
+        "GEN0006"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "GEN1605",
+      "code": "GEN1605",
+      "titleAr": "أسس التكنولوجيا الرقمية",
+      "titleEn": "Foundations of Digital Technology",
+      "credits": 2,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": "UNIVERSITY",
+      "level": 1,
+      "semester": 1,
+      "sourcePage": 15,
+      "detailPage": 35,
+      "prerequisites": [],
+      "review": []
+    },
+    {
+      "ref": "GEN1606",
+      "code": "GEN1606",
+      "titleAr": "أخلاقيات المهنة",
+      "titleEn": "Professional Ethics",
+      "credits": 2,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": "UNIVERSITY",
+      "level": 1,
+      "semester": 1,
+      "sourcePage": 15,
+      "detailPage": 36,
+      "prerequisites": [],
+      "review": []
+    },
+    {
+      "ref": "ELC1607",
+      "code": "ELC1607",
+      "titleAr": "إلكترونيات رقمية",
+      "titleEn": "Digital Electronics",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 3,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 1,
+      "semester": 2,
+      "sourcePage": 16,
+      "detailPage": 36,
+      "prerequisites": [
+        "ELC1603"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "ELC1608",
+      "code": "ELC1608",
+      "titleAr": "اتصالات تناظرية",
+      "titleEn": "Analog Communication",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 2,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 1,
+      "semester": 2,
+      "sourcePage": 16,
+      "detailPage": 36,
+      "prerequisites": [
+        "ELC1603"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "ELC1609",
+      "code": "ELC1609",
+      "titleAr": "المستشعرات والمفعّلات",
+      "titleEn": "Sensors and Actuators",
+      "credits": 2,
+      "lectureHours": 1,
+      "tutorialHours": 0,
+      "labHours": 2,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 1,
+      "semester": 2,
+      "sourcePage": 16,
+      "detailPage": 37,
+      "prerequisites": [
+        "ELC1603"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "ELC1610",
+      "code": "ELC1610",
+      "titleAr": "كهرومغناطيسية",
+      "titleEn": "Electromagnetic",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 1,
+      "semester": 2,
+      "sourcePage": 16,
+      "detailPage": 37,
+      "prerequisites": [
+        "GEN0008"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "ELC2601",
+      "code": "ELC2601",
+      "titleAr": "معالجة إشارات رقمية",
+      "titleEn": "Digital Signal Processing",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 2,
+      "semester": 1,
+      "sourcePage": 17,
+      "detailPage": 39,
+      "prerequisites": [
+        "ELC1608"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "ELC2602",
+      "code": "ELC2602",
+      "titleAr": "أجهزة قياس",
+      "titleEn": "Measuring Instruments",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 2,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 2,
+      "semester": 1,
+      "sourcePage": 17,
+      "detailPage": 39,
+      "prerequisites": [
+        "ELC1607"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "POW2603",
+      "code": "POW2603",
+      "titleAr": "نظرية الآلات الكهربية",
+      "titleEn": "Theory of Electrical Machines",
+      "credits": 2,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 2,
+      "semester": 1,
+      "sourcePage": 17,
+      "detailPage": 40,
+      "prerequisites": [
+        "POW1602"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "CSE2604",
+      "code": "CSE2604",
+      "titleAr": "البرمجة الشيئية",
+      "titleEn": "Object Oriented Programming",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 2,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 2,
+      "semester": 1,
+      "sourcePage": 17,
+      "detailPage": 40,
+      "prerequisites": [
+        "CSE1604"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "CSE2605",
+      "code": "CSE2605",
+      "titleAr": "تصميم المواقع الإلكترونية على الإنترنت",
+      "titleEn": "Web Design",
+      "credits": 2,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 2,
+      "semester": 1,
+      "sourcePage": 17,
+      "detailPage": 41,
+      "prerequisites": [
+        "CSE1604"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "ELC2608",
+      "code": "ELC2608",
+      "titleAr": "الاتصالات الرقمية",
+      "titleEn": "Digital Communications",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 2,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 2,
+      "semester": 2,
+      "sourcePage": 18,
+      "detailPage": 41,
+      "prerequisites": [
+        "ELC1608"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "ELC2609",
+      "code": "ELC2609",
+      "titleAr": "الأنظمة المدمجة",
+      "titleEn": "Embedded Systems",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 2,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 2,
+      "semester": 2,
+      "sourcePage": 18,
+      "detailPage": 42,
+      "prerequisites": [
+        "ELC1607",
+        "ELC1609"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "CSE2610",
+      "code": "CSE2610",
+      "titleAr": "الأنظمة الخطية والتحكم",
+      "titleEn": "Linear Systems and Control",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 2,
+      "semester": 2,
+      "sourcePage": 18,
+      "detailPage": 43,
+      "prerequisites": [
+        "GEN1601"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "CSE2611",
+      "code": "CSE2611",
+      "titleAr": "تقابل الحاسب مع أنظمة الزمن الحقيقي",
+      "titleEn": "Real Time Systems Computer Interfacing",
+      "credits": 2,
+      "lectureHours": 1,
+      "tutorialHours": 0,
+      "labHours": 2,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 2,
+      "semester": 2,
+      "sourcePage": 18,
+      "detailPage": 43,
+      "prerequisites": [
+        "ELC2601"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "CSE2612",
+      "code": "CSE2612",
+      "titleAr": "برمجة الأجهزة المحمولة",
+      "titleEn": "Mobile Devices Programming",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 2,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 2,
+      "semester": 2,
+      "sourcePage": 18,
+      "detailPage": 44,
+      "prerequisites": null,
+      "review": [
+        "UNKNOWN_PREREQUISITE",
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "ELC3601",
+      "code": "ELC3601",
+      "titleAr": "الاتصالات اللاسلكية",
+      "titleEn": "Wireless Communications",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 3,
+      "semester": 1,
+      "sourcePage": 19,
+      "detailPage": 46,
+      "prerequisites": [
+        "ELC2608"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "CSE3602",
+      "code": "CSE3602",
+      "titleAr": "أنظمة التحكم الرقمي",
+      "titleEn": "Digital Control Systems",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 2,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 3,
+      "semester": 1,
+      "sourcePage": 19,
+      "detailPage": 46,
+      "prerequisites": [
+        "CSE2610"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "CSE3603",
+      "code": "CSE3603",
+      "titleAr": "الذكاء الاصطناعي",
+      "titleEn": "Artificial Intelligence",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 3,
+      "semester": 1,
+      "sourcePage": 19,
+      "detailPage": 46,
+      "prerequisites": [
+        "GEN1601"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "POW3604",
+      "code": "POW3604",
+      "titleAr": "أنظمة توزيع الطاقة",
+      "titleEn": "Energy Distribution Systems",
+      "credits": 2,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 3,
+      "semester": 1,
+      "sourcePage": 19,
+      "detailPage": 47,
+      "prerequisites": [
+        "POW2603"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "CSE3606",
+      "code": "CSE3606",
+      "titleAr": "مشروع تخرج (1)",
+      "titleEn": "Graduation Project (1)",
+      "credits": 2,
+      "lectureHours": 0,
+      "tutorialHours": 0,
+      "labHours": 4,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 3,
+      "semester": 1,
+      "sourcePage": 19,
+      "detailPage": 47,
+      "prerequisites": null,
+      "review": [
+        "MANDATORY_CATEGORY",
+        "BLANK_PREREQUISITE"
+      ]
+    },
+    {
+      "ref": "POW3607",
+      "code": "POW3607",
+      "titleAr": "المتحكمات المنطقية القابلة للبرمجة",
+      "titleEn": "Programmable Logic Controllers",
+      "credits": 2,
+      "lectureHours": 1,
+      "tutorialHours": 0,
+      "labHours": 2,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 3,
+      "semester": 2,
+      "sourcePage": 20,
+      "detailPage": 48,
+      "prerequisites": [
+        "CSE3602"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "CSE3608",
+      "code": "CSE3608",
+      "titleAr": "إنترنت الأشياء",
+      "titleEn": "Internet of Things",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 3,
+      "semester": 2,
+      "sourcePage": 20,
+      "detailPage": 48,
+      "prerequisites": [
+        "CSE2604"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "MEC3609",
+      "code": "MEC3609",
+      "titleAr": "تكنولوجيا الروبوتات",
+      "titleEn": "Robotics Technology",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 2,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 3,
+      "semester": 2,
+      "sourcePage": 20,
+      "detailPage": 49,
+      "prerequisites": [
+        "CSE3602"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "ELC3610",
+      "code": "ELC3610",
+      "titleAr": "اتصالات الأنظمة المدمجة",
+      "titleEn": "Embedded Systems Communications",
+      "credits": 2,
+      "lectureHours": 1,
+      "tutorialHours": 0,
+      "labHours": 3,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 3,
+      "semester": 2,
+      "sourcePage": 20,
+      "detailPage": 49,
+      "prerequisites": [
+        "ELC2609"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "ELC3611",
+      "code": "ELC3611",
+      "titleAr": "شبكات الحاسبات",
+      "titleEn": "Computer Networks",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 2,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 3,
+      "semester": 2,
+      "sourcePage": 20,
+      "detailPage": 50,
+      "prerequisites": [
+        "ELC2608"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "CSE3612",
+      "code": "CSE3612",
+      "titleAr": "مشروع تخرج (2)",
+      "titleEn": "Graduation Project (2)",
+      "credits": 2,
+      "lectureHours": 0,
+      "tutorialHours": 0,
+      "labHours": 4,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 3,
+      "semester": 2,
+      "sourcePage": 20,
+      "detailPage": 51,
+      "prerequisites": null,
+      "review": [
+        "MANDATORY_CATEGORY",
+        "BLANK_PREREQUISITE"
+      ]
+    },
+    {
+      "ref": "CSE4601",
+      "code": "CSE4601",
+      "titleAr": "تأمين النظم والشبكات",
+      "titleEn": "Systems and Networks Security",
+      "credits": 2,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 4,
+      "semester": 1,
+      "sourcePage": 21,
+      "detailPage": 52,
+      "prerequisites": [
+        "ELC3611"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "CSE4602",
+      "code": "CSE4602",
+      "titleAr": "برمجيات محاكاة العمليات الصناعية والإسقاط ثلاثي الأبعاد",
+      "titleEn": "Industrial Processes Simulation and 3D Projection SWs",
+      "credits": 2,
+      "lectureHours": 1,
+      "tutorialHours": 0,
+      "labHours": 2,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 4,
+      "semester": 1,
+      "sourcePage": 21,
+      "detailPage": 52,
+      "prerequisites": [
+        "CSE3602"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "POW4603",
+      "code": "POW4603",
+      "titleAr": "شبكات القوى الكهربية الذكية",
+      "titleEn": "Smart Electric Power Networks",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 4,
+      "semester": 1,
+      "sourcePage": 21,
+      "detailPage": 53,
+      "prerequisites": [
+        "ELC2609"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "POW4604",
+      "code": "POW4604",
+      "titleAr": "أنظمة المنازل الذكية",
+      "titleEn": "Smart Home Systems",
+      "credits": 3,
+      "lectureHours": 3,
+      "tutorialHours": 0,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 4,
+      "semester": 1,
+      "sourcePage": 21,
+      "detailPage": 53,
+      "prerequisites": [
+        "ELC2609"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "CSE4605",
+      "code": "CSE4605",
+      "titleAr": "برمجة أنظمة الروبوت",
+      "titleEn": "Robotic Systems Programming",
+      "credits": 2,
+      "lectureHours": 1,
+      "tutorialHours": 0,
+      "labHours": 2,
+      "workshopHours": 0,
+      "mandatory": true,
+      "category": null,
+      "level": 4,
+      "semester": 1,
+      "sourcePage": 21,
+      "detailPage": 53,
+      "prerequisites": [
+        "MEC3609"
+      ],
+      "review": [
+        "MANDATORY_CATEGORY"
+      ]
+    },
+    {
+      "ref": "U01",
+      "code": null,
+      "titleAr": "كتابة التقارير",
+      "titleEn": "Report Writing",
+      "credits": 2,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": false,
+      "category": "UNIVERSITY",
+      "level": null,
+      "semester": null,
+      "sourcePage": 22,
+      "detailPage": 56,
+      "prerequisites": [],
+      "review": [
+        "MISSING_ELECTIVE_CODES"
+      ]
+    },
+    {
+      "ref": "U02",
+      "code": null,
+      "titleAr": "مهارات حل المشكلات واتخاذ القرار",
+      "titleEn": "Problem Solving & Decision-making Skills",
+      "credits": 2,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": false,
+      "category": "UNIVERSITY",
+      "level": null,
+      "semester": null,
+      "sourcePage": 22,
+      "detailPage": 56,
+      "prerequisites": [],
+      "review": [
+        "MISSING_ELECTIVE_CODES"
+      ]
+    },
+    {
+      "ref": "U03",
+      "code": null,
+      "titleAr": "مقدمة في التسويق",
+      "titleEn": "Introduction to Marketing",
+      "credits": 2,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": false,
+      "category": "UNIVERSITY",
+      "level": null,
+      "semester": null,
+      "sourcePage": 22,
+      "detailPage": 56,
+      "prerequisites": [],
+      "review": [
+        "MISSING_ELECTIVE_CODES"
+      ]
+    },
+    {
+      "ref": "U04",
+      "code": null,
+      "titleAr": "مقدمة في الاقتصاد",
+      "titleEn": "Introduction to Economics",
+      "credits": 2,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": false,
+      "category": "UNIVERSITY",
+      "level": null,
+      "semester": null,
+      "sourcePage": 22,
+      "detailPage": 57,
+      "prerequisites": [],
+      "review": [
+        "MISSING_ELECTIVE_CODES"
+      ]
+    },
+    {
+      "ref": "G01",
+      "code": null,
+      "titleAr": "إلكترونيات صناعية",
+      "titleEn": "Industrial Electronics",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": false,
+      "category": "GENERAL",
+      "level": null,
+      "semester": null,
+      "sourcePage": 23,
+      "detailPage": 59,
+      "prerequisites": [
+        "ELC1603"
+      ],
+      "review": [
+        "MISSING_ELECTIVE_CODES"
+      ]
+    },
+    {
+      "ref": "G02",
+      "code": null,
+      "titleAr": "إلكترونيات القوى",
+      "titleEn": "Power Electronics",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": false,
+      "category": "GENERAL",
+      "level": null,
+      "semester": null,
+      "sourcePage": 23,
+      "detailPage": 59,
+      "prerequisites": [
+        "POW1602"
+      ],
+      "review": [
+        "MISSING_ELECTIVE_CODES"
+      ]
+    },
+    {
+      "ref": "G03",
+      "code": null,
+      "titleAr": "الليزر وتطبيقاته",
+      "titleEn": "Laser and its Applications",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": false,
+      "category": "GENERAL",
+      "level": null,
+      "semester": null,
+      "sourcePage": 23,
+      "detailPage": 59,
+      "prerequisites": [
+        "ELC1603"
+      ],
+      "review": [
+        "MISSING_ELECTIVE_CODES"
+      ]
+    },
+    {
+      "ref": "G04",
+      "code": null,
+      "titleAr": "هندسة الموجات الدقيقة",
+      "titleEn": "Microwave Engineering",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": false,
+      "category": "GENERAL",
+      "level": null,
+      "semester": null,
+      "sourcePage": 23,
+      "detailPage": 60,
+      "prerequisites": [
+        "ELC1610"
+      ],
+      "review": [
+        "MISSING_ELECTIVE_CODES"
+      ]
+    },
+    {
+      "ref": "G05",
+      "code": null,
+      "titleAr": "تكنولوجيا الاتصالات بالألياف الضوئية",
+      "titleEn": "Fiber Optics Communications Technology",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": false,
+      "category": "GENERAL",
+      "level": null,
+      "semester": null,
+      "sourcePage": 23,
+      "detailPage": 61,
+      "prerequisites": null,
+      "review": [
+        "MISSING_ELECTIVE_CODES",
+        "BLANK_PREREQUISITE"
+      ]
+    },
+    {
+      "ref": "G06",
+      "code": null,
+      "titleAr": "هوائيات",
+      "titleEn": "Antennas",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": false,
+      "category": "GENERAL",
+      "level": null,
+      "semester": null,
+      "sourcePage": 23,
+      "detailPage": 61,
+      "prerequisites": [
+        "ELC1610"
+      ],
+      "review": [
+        "MISSING_ELECTIVE_CODES"
+      ]
+    },
+    {
+      "ref": "S01",
+      "code": null,
+      "titleAr": "المدن الذكية",
+      "titleEn": "Smart Cities",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": false,
+      "category": "SPECIALIZATION",
+      "level": null,
+      "semester": null,
+      "sourcePage": 24,
+      "detailPage": 63,
+      "prerequisites": [
+        "CSE3608"
+      ],
+      "review": [
+        "MISSING_ELECTIVE_CODES"
+      ]
+    },
+    {
+      "ref": "S02",
+      "code": null,
+      "titleAr": "أنظمة وتطبيقات سكادا",
+      "titleEn": "Systems and Applications of SCADA",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": false,
+      "category": "SPECIALIZATION",
+      "level": null,
+      "semester": null,
+      "sourcePage": 24,
+      "detailPage": 63,
+      "prerequisites": null,
+      "review": [
+        "MISSING_ELECTIVE_CODES",
+        "BLANK_PREREQUISITE"
+      ]
+    },
+    {
+      "ref": "S03",
+      "code": null,
+      "titleAr": "معالجة الصور الرقمية",
+      "titleEn": "Digital Image Processing",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": false,
+      "category": "SPECIALIZATION",
+      "level": null,
+      "semester": null,
+      "sourcePage": 24,
+      "detailPage": 64,
+      "prerequisites": [
+        "ELC2601"
+      ],
+      "review": [
+        "MISSING_ELECTIVE_CODES"
+      ]
+    },
+    {
+      "ref": "S04",
+      "code": null,
+      "titleAr": "معالجة إشارات الصوت",
+      "titleEn": "Audio Signals Processing",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": false,
+      "category": "SPECIALIZATION",
+      "level": null,
+      "semester": null,
+      "sourcePage": 24,
+      "detailPage": 64,
+      "prerequisites": [
+        "ELC2601"
+      ],
+      "review": [
+        "MISSING_ELECTIVE_CODES"
+      ]
+    },
+    {
+      "ref": "S05",
+      "code": null,
+      "titleAr": "شبكة المجسات اللاسلكية",
+      "titleEn": "Wireless Sensors Network",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": false,
+      "category": "SPECIALIZATION",
+      "level": null,
+      "semester": null,
+      "sourcePage": 24,
+      "detailPage": 64,
+      "prerequisites": [
+        "ELC3601"
+      ],
+      "review": [
+        "MISSING_ELECTIVE_CODES"
+      ]
+    },
+    {
+      "ref": "S06",
+      "code": null,
+      "titleAr": "حماية نظم القوى الكهربية",
+      "titleEn": "Protection of Electric Power Systems",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": false,
+      "category": "SPECIALIZATION",
+      "level": null,
+      "semester": null,
+      "sourcePage": 24,
+      "detailPage": 65,
+      "prerequisites": null,
+      "review": [
+        "MISSING_ELECTIVE_CODES",
+        "BLANK_PREREQUISITE"
+      ]
+    },
+    {
+      "ref": "S07",
+      "code": null,
+      "titleAr": "ترشيد وإدارة الطاقة الكهربية",
+      "titleEn": "Rationalization and Management of Electric Energy",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": false,
+      "category": "SPECIALIZATION",
+      "level": null,
+      "semester": null,
+      "sourcePage": 24,
+      "detailPage": 65,
+      "prerequisites": null,
+      "review": [
+        "MISSING_ELECTIVE_CODES",
+        "BLANK_PREREQUISITE"
+      ]
+    },
+    {
+      "ref": "S08",
+      "code": null,
+      "titleAr": "منظومات الطاقة المتجددة",
+      "titleEn": "Renewable Energy Systems",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": false,
+      "category": "SPECIALIZATION",
+      "level": null,
+      "semester": null,
+      "sourcePage": 24,
+      "detailPage": 66,
+      "prerequisites": null,
+      "review": [
+        "MISSING_ELECTIVE_CODES",
+        "BLANK_PREREQUISITE"
+      ]
+    },
+    {
+      "ref": "S09",
+      "code": null,
+      "titleAr": "تحليل نظم القوى الكهربية",
+      "titleEn": "Analysis of Electrical Power Systems",
+      "credits": 3,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0,
+      "mandatory": false,
+      "category": "SPECIALIZATION",
+      "level": null,
+      "semester": null,
+      "sourcePage": 24,
+      "detailPage": 66,
+      "prerequisites": null,
+      "review": [
+        "MISSING_ELECTIVE_CODES",
+        "BLANK_PREREQUISITE"
+      ]
+    }
+  ],
+  "electiveSlots": [
+    {
+      "placeholder": "XXX1611",
+      "category": "GENERAL",
+      "credits": 3,
+      "level": 1,
+      "semester": 2,
+      "sourcePage": 16,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0
+    },
+    {
+      "placeholder": "XXX1612",
+      "category": "UNIVERSITY",
+      "credits": 2,
+      "level": 1,
+      "semester": 2,
+      "sourcePage": 16,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 0,
+      "workshopHours": 0
+    },
+    {
+      "placeholder": "XXX2606",
+      "category": "GENERAL",
+      "credits": 3,
+      "level": 2,
+      "semester": 1,
+      "sourcePage": 17,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0
+    },
+    {
+      "placeholder": "XXX2607",
+      "category": "UNIVERSITY",
+      "credits": 2,
+      "level": 2,
+      "semester": 1,
+      "sourcePage": 17,
+      "lectureHours": 2,
+      "tutorialHours": 0,
+      "labHours": 0,
+      "workshopHours": 0
+    },
+    {
+      "placeholder": "XXX2613",
+      "category": "SPECIALIZATION",
+      "credits": 3,
+      "level": 2,
+      "semester": 2,
+      "sourcePage": 18,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0
+    },
+    {
+      "placeholder": "XXX3605",
+      "category": "SPECIALIZATION",
+      "credits": 3,
+      "level": 3,
+      "semester": 1,
+      "sourcePage": 19,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0
+    },
+    {
+      "placeholder": "XXX4606",
+      "category": "SPECIALIZATION",
+      "credits": 3,
+      "level": 4,
+      "semester": 1,
+      "sourcePage": 21,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0
+    },
+    {
+      "placeholder": "XXX4607",
+      "category": "SPECIALIZATION",
+      "credits": 3,
+      "level": 4,
+      "semester": 1,
+      "sourcePage": 21,
+      "lectureHours": 2,
+      "tutorialHours": 2,
+      "labHours": 0,
+      "workshopHours": 0
+    }
+  ],
+  "exampleSelections": {
+    "purpose": "ILLUSTRATION_ONLY",
+    "choices": [
+      {
+        "slot": "XXX1611",
+        "ref": "G01"
+      },
+      {
+        "slot": "XXX1612",
+        "ref": "U01"
+      },
+      {
+        "slot": "XXX2606",
+        "ref": "G04"
+      },
+      {
+        "slot": "XXX2607",
+        "ref": "U02"
+      },
+      {
+        "slot": "XXX2613",
+        "ref": "S03"
+      },
+      {
+        "slot": "XXX3605",
+        "ref": "S04"
+      },
+      {
+        "slot": "XXX4606",
+        "ref": "S01"
+      },
+      {
+        "slot": "XXX4607",
+        "ref": "S05"
+      }
+    ]
+  }
+}

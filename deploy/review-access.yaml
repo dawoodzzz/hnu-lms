@@ -1,0 +1,38 @@
+# Dedicated userspace client. No Windows routes, host devices, public ports or Docker socket.
+name: hnu-review-access
+services:
+  private:
+    image: tailscale/tailscale@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4
+    entrypoint: ["tailscaled"]
+    command: ["--tun=userspace-networking", "--statedir=/var/lib/tailscale", "--no-logs-no-support"]
+    hostname: hnu-review
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: [/tmp, /run]
+    volumes: [identity:/var/lib/tailscale]
+    networks: [outbound, portal]
+    logging: {driver: json-file, options: {max-size: "2m", max-file: "2"}}
+  gate:
+    image: hnu-web:${RELEASE:?}
+    network_mode: service:private
+    depends_on: [private]
+    restart: unless-stopped
+    profiles: [gate]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: [/tmp]
+    volumes:
+      - ./review-access.conf:/etc/nginx/nginx.conf:ro
+      - ./.state/review/access:/etc/review:ro
+      - ./.state/review/settings/web.crt:/etc/portal.crt:ro
+networks:
+  outbound:
+    ipam: {config: [{subnet: 172.29.164.160/28}]}
+  portal:
+    internal: true
+    ipam: {config: [{subnet: 172.29.164.176/28}]}
+volumes:
+  identity: {}

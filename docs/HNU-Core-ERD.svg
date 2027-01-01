@@ -1,0 +1,850 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1960" height="2188" viewBox="0 0 1960 2188" role="img"><title>HNU • 24-table LMS and SIS</title><desc>All tables with selected fields. Each FK ends in its target table. Direct lines highlight the main student and course paths.</desc>
+<rect x="0" y="0" width="1960" height="2188" rx="0" fill="#f8fafc" stroke="none" stroke-width="1"/>
+<text x="60" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#00685c" text-anchor="start">HELWAN NATIONAL UNIVERSITY     /     LMS + SIS</text>
+<text x="59" y="115" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="700" fill="#142e47" text-anchor="start">Database relationships</text>
+<text x="62" y="159" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="500" fill="#486076" text-anchor="start">24 tables     /     50 foreign keys     /     Design v3</text>
+<rect x="1100" y="53" width="18" height="18" rx="4" fill="#194b84" stroke="none" stroke-width="1"/>
+<text x="1131" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#142e47" text-anchor="start">People &amp; access</text>
+<rect x="1477" y="53" width="18" height="18" rx="4" fill="#00685c" stroke="none" stroke-width="1"/>
+<text x="1508" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#142e47" text-anchor="start">Academic structure</text>
+<rect x="1100" y="106" width="18" height="18" rx="4" fill="#864718" stroke="none" stroke-width="1"/>
+<text x="1131" y="123" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#142e47" text-anchor="start">Teaching &amp; registration</text>
+<rect x="1477" y="106" width="18" height="18" rx="4" fill="#664099" stroke="none" stroke-width="1"/>
+<text x="1508" y="123" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#142e47" text-anchor="start">Learning &amp; grades</text>
+<path d="M60 191H1900" stroke="#cbd8df" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="link-grade_bands-faculty_id"><title>grade_bands.faculty_id → faculties.id</title>
+<path d="M542 319 L454 319" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(542 319) rotate(180)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(454 319) rotate(360)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-users-faculty_id"><title>users.faculty_id → faculties.id</title>
+<path d="M936 319 L1024 319" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(936 319) rotate(0)">
+<path d="M10 -10V10" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+<g transform="translate(1024 319) rotate(180)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-audit_events-actor_id"><title>audit_events.actor_id → users.id</title>
+<path d="M1418 319 L1506 319" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(1418 319) rotate(0)">
+<path d="M10 -10V10" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+<g transform="translate(1506 319) rotate(180)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-programs-faculty_id"><title>programs.faculty_id → faculties.id</title>
+<path d="M739 414 L739 498" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(739 414) rotate(90)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(739 498) rotate(270)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-students-user_id"><title>students.user_id → users.id</title>
+<path d="M1221 414 L1221 498" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(1221 414) rotate(90)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(1221 498) rotate(270)">
+<path d="M10 -10V10" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-program_courses-program_id"><title>program_courses.program_id → programs.id</title>
+<path d="M542 609 L454 609" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(542 609) rotate(180)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(454 609) rotate(360)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-students-admission_program_id"><title>students.admission_program_id → programs.id</title>
+<path d="M936 591 L1024 591" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(936 591) rotate(0)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(1024 591) rotate(180)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-students-current_program_id"><title>students.current_program_id → programs.id</title>
+<path d="M936 658 L1024 658" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(936 658) rotate(0)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(1024 658) rotate(180)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-program_courses-course_id"><title>program_courses.course_id → courses.id</title>
+<path d="M257 804 L257 720" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(257 804) rotate(-90)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(257 720) rotate(90)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-student_terms-student_id"><title>student_terms.student_id → students.id</title>
+<path d="M1164 720 L1164 804" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(1164 720) rotate(90)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(1164 804) rotate(270)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-student_terms-level_id"><title>student_terms.level_id → levels.id</title>
+<path d="M1606 720 V750 Q1606 762 1594 762 H1342 Q1330 762 1330 774 L1330 804" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(1606 720) rotate(90)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(1330 804) rotate(270)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-student_terms-faculty_term_id"><title>student_terms.faculty_term_id → faculty_terms.id</title>
+<path d="M936 915 L1024 915" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(936 915) rotate(0)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(1024 915) rotate(180)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-student_terms-term_id"><title>student_terms.term_id → terms.id</title>
+<path d="M1506 915 L1418 915" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(1506 915) rotate(180)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(1418 915) rotate(360)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-prerequisites-course_id"><title>prerequisites.course_id → courses.id</title>
+<path d="M152 1026 L152 1110" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(152 1026) rotate(90)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(152 1110) rotate(270)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-prerequisites-required_course_id"><title>prerequisites.required_course_id → courses.id</title>
+<path d="M281 1026 L281 1110" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(281 1026) rotate(90)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(281 1110) rotate(270)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-offerings-course_id"><title>offerings.course_id → courses.id</title>
+<path d="M379 1026 V1056 Q379 1068 391 1068 H609 Q621 1068 621 1080 L621 1110" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(379 1026) rotate(90)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(621 1110) rotate(270)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-offerings-faculty_term_id"><title>offerings.faculty_term_id → faculty_terms.id</title>
+<path d="M809 1026 L809 1110" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(809 1026) rotate(90)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(809 1110) rotate(270)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-enrollments-student_term_id"><title>enrollments.student_term_id → student_terms.id</title>
+<path d="M1221 1026 L1221 1110" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(1221 1026) rotate(90)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(1221 1110) rotate(270)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-enrollments-offering_id"><title>enrollments.offering_id → offerings.id</title>
+<path d="M936 1268 L1024 1268" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(936 1268) rotate(0)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(1024 1268) rotate(180)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-attendance-enrollment_id"><title>attendance.enrollment_id → enrollments.id</title>
+<path d="M1418 1268 L1506 1268" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(1418 1268) rotate(0)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(1506 1268) rotate(180)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-course_posts-offering_id"><title>course_posts.offering_id → offerings.id</title>
+<path d="M622 1426 V1456 Q622 1468 610 1468 H364 Q352 1468 352 1480 L352 1510" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(622 1426) rotate(90)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(352 1510) rotate(270)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-assessments-offering_id"><title>assessments.offering_id → offerings.id</title>
+<path d="M742 1426 L742 1510" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(742 1426) rotate(90)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(742 1510) rotate(270)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-sections-offering_id"><title>sections.offering_id → offerings.id</title>
+<path d="M852 1426 V1456 Q852 1468 864 1468 H1091 Q1103 1468 1103 1480 L1103 1510" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(852 1426) rotate(90)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(1103 1510) rotate(270)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-enrollments-section_id"><title>enrollments.section_id → sections.id</title>
+<path d="M1250 1510 L1250 1426" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(1250 1510) rotate(-90)">
+<path d="M10 -10V10" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+<g transform="translate(1250 1426) rotate(90)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-attendance-meeting_id"><title>attendance.meeting_id → meetings.id</title>
+<path d="M1696 1510 L1696 1426" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(1696 1510) rotate(-90)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(1696 1426) rotate(90)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-meetings-section_id"><title>meetings.section_id → sections.id</title>
+<path d="M1418 1621 L1506 1621" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(1418 1621) rotate(0)">
+<path d="M10 -10V10" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+<g transform="translate(1506 1621) rotate(180)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-quiz_questions-assessment_id"><title>quiz_questions.assessment_id → assessments.id</title>
+<path d="M618 1732 V1762 Q618 1774 606 1774 H382 Q370 1774 370 1786 L370 1816" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(618 1732) rotate(90)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(370 1816) rotate(270)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-assessment_results-assessment_id"><title>assessment_results.assessment_id → assessments.id</title>
+<path d="M848 1732 V1762 Q848 1774 860 1774 H1090 Q1102 1774 1102 1786 L1102 1816" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(848 1732) rotate(90)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(1102 1816) rotate(270)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-section_tas-section_id"><title>section_tas.section_id → sections.id</title>
+<path d="M1314 1732 V1762 Q1314 1774 1326 1774 H1579 Q1591 1774 1591 1786 L1591 1816" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(1314 1732) rotate(90)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(1591 1816) rotate(270)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-quiz_answers-question_id"><title>quiz_answers.question_id → quiz_questions.id</title>
+<path d="M454 1927 L542 1927" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(454 1927) rotate(0)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(542 1927) rotate(180)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-quiz_answers-result_id"><title>quiz_answers.result_id → assessment_results.id</title>
+<path d="M1024 1927 L936 1927" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(1024 1927) rotate(180)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(936 1927) rotate(360)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="link-assessment_results-enrollment_id"><title>assessment_results.enrollment_id → enrollments.id</title>
+<path d="M1350 1426 V1456 Q1350 1468 1362 1468 H1454 Q1465 1468 1465 1480 V1744 Q1465 1756 1453 1756 H1374 Q1362 1756 1362 1768 V1816" stroke="#f8fafc" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1350 1426 V1456 Q1350 1468 1362 1468 H1454 Q1465 1468 1465 1480 V1744 Q1465 1756 1453 1756 H1374 Q1362 1756 1362 1768 V1816" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(1350 1426) rotate(90)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(1362 1816) rotate(-90)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+</g>
+<g id="table-grade_bands"><title>Numeric grade bands and special outcomes</title>
+<rect x="60" y="226" width="394" height="191" rx="12" fill="#e2e9ef" stroke="none" stroke-width="1"/>
+<rect x="60" y="223" width="394" height="191" rx="12" fill="#fff" stroke="#bcced9" stroke-width="1.5"/>
+<path d="M61 274v-38q0 -12 12 -12h368q12 0 12 12v38z" fill="#efe7fc"/>
+<text x="76" y="257" font-family="Consolas, monospace" font-size="24.5" font-weight="700" fill="#664099" text-anchor="start">grade_bands</text>
+<text x="438" y="256" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#664099" text-anchor="end">PK  id</text>
+<rect x="74" y="284" width="43" height="22" rx="5" fill="#efe7fc" stroke="none" stroke-width="1"/>
+<text x="95.5" y="300" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#664099" text-anchor="middle">FK</text>
+<text x="126" y="301" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">faculty_id</text>
+<text x="438" y="301" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#664099" text-anchor="end">→ faculties</text>
+<text x="126" y="332" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">code</text>
+<text x="438" y="332" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">text</text>
+<text x="126" y="363" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">min_pct?</text>
+<text x="438" y="363" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">numeric</text>
+<text x="126" y="394" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">points</text>
+<text x="438" y="394" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">numeric</text>
+</g>
+<g id="table-faculties"><title>Faculty and administration boundary</title>
+<rect x="542" y="226" width="394" height="191" rx="12" fill="#e2e9ef" stroke="none" stroke-width="1"/>
+<rect x="542" y="223" width="394" height="191" rx="12" fill="#fff" stroke="#bcced9" stroke-width="1.5"/>
+<path d="M543 274v-38q0 -12 12 -12h368q12 0 12 12v38z" fill="#dcf4ec"/>
+<text x="558" y="257" font-family="Consolas, monospace" font-size="24.5" font-weight="700" fill="#00685c" text-anchor="start">faculties</text>
+<text x="920" y="256" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#00685c" text-anchor="end">PK  id</text>
+<rect x="556" y="284" width="43" height="22" rx="5" fill="#dcf4ec" stroke="none" stroke-width="1"/>
+<text x="577.5" y="300" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#00685c" text-anchor="middle">U</text>
+<text x="608" y="301" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">code</text>
+<text x="920" y="301" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">char(2)</text>
+<rect x="556" y="315" width="43" height="22" rx="5" fill="#dcf4ec" stroke="none" stroke-width="1"/>
+<text x="577.5" y="331" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#00685c" text-anchor="middle">U</text>
+<text x="608" y="332" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">name</text>
+<text x="920" y="332" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">text</text>
+<text x="608" y="363" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">unit_label</text>
+<text x="920" y="363" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">text</text>
+<text x="608" y="394" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">active</text>
+<text x="920" y="394" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">bool</text>
+</g>
+<g id="table-users"><title>Login, role and staff profile</title>
+<rect x="1024" y="226" width="394" height="191" rx="12" fill="#e2e9ef" stroke="none" stroke-width="1"/>
+<rect x="1024" y="223" width="394" height="191" rx="12" fill="#fff" stroke="#bcced9" stroke-width="1.5"/>
+<path d="M1025 274v-38q0 -12 12 -12h368q12 0 12 12v38z" fill="#e5f0fe"/>
+<text x="1040" y="257" font-family="Consolas, monospace" font-size="24.5" font-weight="700" fill="#194b84" text-anchor="start">users</text>
+<text x="1402" y="256" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#194b84" text-anchor="end">PK  id</text>
+<rect x="1038" y="284" width="43" height="22" rx="5" fill="#e5f0fe" stroke="none" stroke-width="1"/>
+<text x="1059.5" y="300" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#194b84" text-anchor="middle">U</text>
+<text x="1090" y="301" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">email</text>
+<text x="1402" y="301" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">text</text>
+<text x="1090" y="332" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">role</text>
+<text x="1402" y="332" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">text</text>
+<rect x="1038" y="346" width="43" height="22" rx="5" fill="#e5f0fe" stroke="none" stroke-width="1"/>
+<text x="1059.5" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#194b84" text-anchor="middle">FK</text>
+<text x="1090" y="363" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">faculty_id?</text>
+<text x="1402" y="363" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#194b84" text-anchor="end">→ faculties</text>
+<rect x="1038" y="377" width="43" height="22" rx="5" fill="#e5f0fe" stroke="none" stroke-width="1"/>
+<text x="1059.5" y="393" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#194b84" text-anchor="middle">FK</text>
+<text x="1090" y="394" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">program_id?</text>
+<text x="1402" y="394" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#194b84" text-anchor="end">→ programs</text>
+</g>
+<g id="table-audit_events"><title>History for important changes</title>
+<rect x="1506" y="226" width="394" height="191" rx="12" fill="#e2e9ef" stroke="none" stroke-width="1"/>
+<rect x="1506" y="223" width="394" height="191" rx="12" fill="#fff" stroke="#bcced9" stroke-width="1.5"/>
+<path d="M1507 274v-38q0 -12 12 -12h368q12 0 12 12v38z" fill="#e5f0fe"/>
+<text x="1522" y="257" font-family="Consolas, monospace" font-size="24.5" font-weight="700" fill="#194b84" text-anchor="start">audit_events</text>
+<text x="1884" y="256" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#194b84" text-anchor="end">PK  id</text>
+<rect x="1520" y="284" width="43" height="22" rx="5" fill="#e5f0fe" stroke="none" stroke-width="1"/>
+<text x="1541.5" y="300" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#194b84" text-anchor="middle">FK</text>
+<text x="1572" y="301" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">actor_id?</text>
+<text x="1884" y="301" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#194b84" text-anchor="end">→ users</text>
+<text x="1572" y="332" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">action</text>
+<text x="1884" y="332" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">text</text>
+<text x="1572" y="363" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">entity_type</text>
+<text x="1884" y="363" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">text</text>
+<text x="1572" y="394" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">entity_id</text>
+<text x="1884" y="394" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">uuid</text>
+</g>
+<g id="table-program_courses"><title>One active plan per program, shared courses and elective categories</title>
+<rect x="60" y="501" width="394" height="222" rx="12" fill="#e2e9ef" stroke="none" stroke-width="1"/>
+<rect x="60" y="498" width="394" height="222" rx="12" fill="#fff" stroke="#bcced9" stroke-width="1.5"/>
+<path d="M61 549v-38q0 -12 12 -12h368q12 0 12 12v38z" fill="#dcf4ec"/>
+<text x="76" y="532" font-family="Consolas, monospace" font-size="24.5" font-weight="700" fill="#00685c" text-anchor="start">program_courses</text>
+<text x="438" y="531" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#00685c" text-anchor="end">PK  id</text>
+<rect x="74" y="559" width="43" height="22" rx="5" fill="#dcf4ec" stroke="none" stroke-width="1"/>
+<text x="95.5" y="575" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#00685c" text-anchor="middle">FK</text>
+<text x="126" y="576" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">program_id</text>
+<text x="438" y="576" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#00685c" text-anchor="end">→ programs</text>
+<rect x="74" y="590" width="43" height="22" rx="5" fill="#dcf4ec" stroke="none" stroke-width="1"/>
+<text x="95.5" y="606" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#00685c" text-anchor="middle">FK</text>
+<text x="126" y="607" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">course_id</text>
+<text x="438" y="607" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#00685c" text-anchor="end">→ courses</text>
+<text x="126" y="638" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">category</text>
+<text x="438" y="638" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">text</text>
+<text x="126" y="669" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">mandatory</text>
+<text x="438" y="669" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">bool</text>
+<rect x="74" y="683" width="43" height="22" rx="5" fill="#dcf4ec" stroke="none" stroke-width="1"/>
+<text x="95.5" y="699" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#00685c" text-anchor="middle">FK</text>
+<text x="126" y="700" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">level_id?</text>
+<text x="438" y="700" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#00685c" text-anchor="end">→ levels</text>
+</g>
+<g id="table-programs"><title>The only level below a faculty</title>
+<rect x="542" y="501" width="394" height="222" rx="12" fill="#e2e9ef" stroke="none" stroke-width="1"/>
+<rect x="542" y="498" width="394" height="222" rx="12" fill="#fff" stroke="#bcced9" stroke-width="1.5"/>
+<path d="M543 549v-38q0 -12 12 -12h368q12 0 12 12v38z" fill="#dcf4ec"/>
+<text x="558" y="532" font-family="Consolas, monospace" font-size="24.5" font-weight="700" fill="#00685c" text-anchor="start">programs</text>
+<text x="920" y="531" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#00685c" text-anchor="end">PK  id</text>
+<rect x="556" y="559" width="43" height="22" rx="5" fill="#dcf4ec" stroke="none" stroke-width="1"/>
+<text x="577.5" y="575" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#00685c" text-anchor="middle">FK</text>
+<text x="608" y="576" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">faculty_id</text>
+<text x="920" y="576" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#00685c" text-anchor="end">→ faculties</text>
+<text x="608" y="607" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">code</text>
+<text x="920" y="607" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">char(2)</text>
+<text x="608" y="638" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">name</text>
+<text x="920" y="638" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">text</text>
+<text x="608" y="669" font-family="Consolas, monospace" font-size="17.5" font-weight="400" fill="#142e47" text-anchor="start">graduation_credits</text>
+<text x="920" y="669" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">numeric</text>
+</g>
+<g id="table-students"><title>Admission, identity and current program</title>
+<rect x="1024" y="501" width="394" height="222" rx="12" fill="#e2e9ef" stroke="none" stroke-width="1"/>
+<rect x="1024" y="498" width="394" height="222" rx="12" fill="#fff" stroke="#bcced9" stroke-width="1.5"/>
+<path d="M1025 549v-38q0 -12 12 -12h368q12 0 12 12v38z" fill="#e5f0fe"/>
+<text x="1040" y="532" font-family="Consolas, monospace" font-size="24.5" font-weight="700" fill="#194b84" text-anchor="start">students</text>
+<text x="1402" y="531" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#194b84" text-anchor="end">PK  id</text>
+<rect x="1038" y="559" width="43" height="22" rx="5" fill="#e5f0fe" stroke="none" stroke-width="1"/>
+<text x="1059.5" y="575" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#194b84" text-anchor="middle">FK U</text>
+<text x="1090" y="576" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">user_id</text>
+<text x="1402" y="576" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#194b84" text-anchor="end">→ users</text>
+<rect x="1038" y="590" width="43" height="22" rx="5" fill="#e5f0fe" stroke="none" stroke-width="1"/>
+<text x="1059.5" y="606" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#194b84" text-anchor="middle">U</text>
+<text x="1090" y="607" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">student_no</text>
+<text x="1402" y="607" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">char(16)</text>
+<rect x="1038" y="621" width="43" height="22" rx="5" fill="#e5f0fe" stroke="none" stroke-width="1"/>
+<text x="1059.5" y="637" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#194b84" text-anchor="middle">FK</text>
+<text x="1090" y="638" font-family="Consolas, monospace" font-size="17.5" font-weight="400" fill="#142e47" text-anchor="start">admission_program_id</text>
+<text x="1402" y="638" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#194b84" text-anchor="end">→ programs</text>
+<rect x="1038" y="652" width="43" height="22" rx="5" fill="#e5f0fe" stroke="none" stroke-width="1"/>
+<text x="1059.5" y="668" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#194b84" text-anchor="middle">FK</text>
+<text x="1090" y="669" font-family="Consolas, monospace" font-size="17.5" font-weight="400" fill="#142e47" text-anchor="start">current_program_id</text>
+<text x="1402" y="669" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#194b84" text-anchor="end">→ programs</text>
+</g>
+<g id="table-levels"><title>Progression by earned credits</title>
+<rect x="1506" y="501" width="394" height="222" rx="12" fill="#e2e9ef" stroke="none" stroke-width="1"/>
+<rect x="1506" y="498" width="394" height="222" rx="12" fill="#fff" stroke="#bcced9" stroke-width="1.5"/>
+<path d="M1507 549v-38q0 -12 12 -12h368q12 0 12 12v38z" fill="#dcf4ec"/>
+<text x="1522" y="532" font-family="Consolas, monospace" font-size="24.5" font-weight="700" fill="#00685c" text-anchor="start">levels</text>
+<text x="1884" y="531" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#00685c" text-anchor="end">PK  id</text>
+<rect x="1520" y="559" width="43" height="22" rx="5" fill="#dcf4ec" stroke="none" stroke-width="1"/>
+<text x="1541.5" y="575" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#00685c" text-anchor="middle">FK</text>
+<text x="1572" y="576" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">program_id</text>
+<text x="1884" y="576" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#00685c" text-anchor="end">→ programs</text>
+<text x="1572" y="607" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">number</text>
+<text x="1884" y="607" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">smallint</text>
+<text x="1572" y="638" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">label</text>
+<text x="1884" y="638" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">text</text>
+<text x="1572" y="669" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">min_credits</text>
+<text x="1884" y="669" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">numeric</text>
+</g>
+<g id="table-courses"><title>University course catalog</title>
+<rect x="60" y="807" width="394" height="222" rx="12" fill="#e2e9ef" stroke="none" stroke-width="1"/>
+<rect x="60" y="804" width="394" height="222" rx="12" fill="#fff" stroke="#bcced9" stroke-width="1.5"/>
+<path d="M61 855v-38q0 -12 12 -12h368q12 0 12 12v38z" fill="#dcf4ec"/>
+<text x="76" y="838" font-family="Consolas, monospace" font-size="24.5" font-weight="700" fill="#00685c" text-anchor="start">courses</text>
+<text x="438" y="837" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#00685c" text-anchor="end">PK  id</text>
+<rect x="74" y="865" width="43" height="22" rx="5" fill="#dcf4ec" stroke="none" stroke-width="1"/>
+<text x="95.5" y="881" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#00685c" text-anchor="middle">U</text>
+<text x="126" y="882" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">code</text>
+<text x="438" y="882" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">text</text>
+<text x="126" y="913" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">title_en</text>
+<text x="438" y="913" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">text</text>
+<text x="126" y="944" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">credits</text>
+<text x="438" y="944" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">numeric</text>
+<text x="126" y="975" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">lab_hours</text>
+<text x="438" y="975" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">numeric</text>
+</g>
+<g id="table-faculty_terms"><title>Registration dates, load limits and grade scale for one faculty in a term</title>
+<rect x="542" y="807" width="394" height="222" rx="12" fill="#e2e9ef" stroke="none" stroke-width="1"/>
+<rect x="542" y="804" width="394" height="222" rx="12" fill="#fff" stroke="#bcced9" stroke-width="1.5"/>
+<path d="M543 855v-38q0 -12 12 -12h368q12 0 12 12v38z" fill="#dcf4ec"/>
+<text x="558" y="838" font-family="Consolas, monospace" font-size="24.5" font-weight="700" fill="#00685c" text-anchor="start">faculty_terms</text>
+<text x="920" y="837" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#00685c" text-anchor="end">PK  id</text>
+<rect x="556" y="865" width="43" height="22" rx="5" fill="#dcf4ec" stroke="none" stroke-width="1"/>
+<text x="577.5" y="881" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#00685c" text-anchor="middle">FK</text>
+<text x="608" y="882" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">faculty_id</text>
+<text x="920" y="882" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#00685c" text-anchor="end">→ faculties</text>
+<rect x="556" y="896" width="43" height="22" rx="5" fill="#dcf4ec" stroke="none" stroke-width="1"/>
+<text x="577.5" y="912" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#00685c" text-anchor="middle">FK</text>
+<text x="608" y="913" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">term_id</text>
+<text x="920" y="913" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#00685c" text-anchor="end">→ terms</text>
+<text x="608" y="944" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">register_from</text>
+<text x="920" y="944" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">timestamptz</text>
+<text x="608" y="975" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">register_until</text>
+<text x="920" y="975" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">timestamptz</text>
+</g>
+<g id="table-student_terms"><title>One term record per student, including the default group and section</title>
+<rect x="1024" y="807" width="394" height="222" rx="12" fill="#e2e9ef" stroke="none" stroke-width="1"/>
+<rect x="1024" y="804" width="394" height="222" rx="12" fill="#fff" stroke="#bcced9" stroke-width="1.5"/>
+<path d="M1025 855v-38q0 -12 12 -12h368q12 0 12 12v38z" fill="#dcf4ec"/>
+<text x="1040" y="838" font-family="Consolas, monospace" font-size="24.5" font-weight="700" fill="#00685c" text-anchor="start">student_terms</text>
+<text x="1402" y="837" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#00685c" text-anchor="end">PK  id</text>
+<rect x="1038" y="865" width="43" height="22" rx="5" fill="#dcf4ec" stroke="none" stroke-width="1"/>
+<text x="1059.5" y="881" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#00685c" text-anchor="middle">FK</text>
+<text x="1090" y="882" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">student_id</text>
+<text x="1402" y="882" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#00685c" text-anchor="end">→ students</text>
+<rect x="1038" y="896" width="43" height="22" rx="5" fill="#dcf4ec" stroke="none" stroke-width="1"/>
+<text x="1059.5" y="912" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#00685c" text-anchor="middle">FK</text>
+<text x="1090" y="913" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">faculty_term_id</text>
+<text x="1402" y="913" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#00685c" text-anchor="end">→ faculty_terms</text>
+<rect x="1038" y="927" width="43" height="22" rx="5" fill="#dcf4ec" stroke="none" stroke-width="1"/>
+<text x="1059.5" y="943" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#00685c" text-anchor="middle">FK</text>
+<text x="1090" y="944" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">term_id</text>
+<text x="1402" y="944" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#00685c" text-anchor="end">→ terms</text>
+<rect x="1038" y="958" width="43" height="22" rx="5" fill="#dcf4ec" stroke="none" stroke-width="1"/>
+<text x="1059.5" y="974" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#00685c" text-anchor="middle">FK</text>
+<text x="1090" y="975" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">level_id</text>
+<text x="1402" y="975" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#00685c" text-anchor="end">→ levels</text>
+<rect x="1038" y="989" width="43" height="22" rx="5" fill="#dcf4ec" stroke="none" stroke-width="1"/>
+<text x="1059.5" y="1005" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#00685c" text-anchor="middle">FK</text>
+<text x="1090" y="1006" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">advisor_id?</text>
+<text x="1402" y="1006" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#00685c" text-anchor="end">→ users</text>
+</g>
+<g id="table-terms"><title>Fall, Spring and Summer calendar</title>
+<rect x="1506" y="807" width="394" height="222" rx="12" fill="#e2e9ef" stroke="none" stroke-width="1"/>
+<rect x="1506" y="804" width="394" height="222" rx="12" fill="#fff" stroke="#bcced9" stroke-width="1.5"/>
+<path d="M1507 855v-38q0 -12 12 -12h368q12 0 12 12v38z" fill="#dcf4ec"/>
+<text x="1522" y="838" font-family="Consolas, monospace" font-size="24.5" font-weight="700" fill="#00685c" text-anchor="start">terms</text>
+<text x="1884" y="837" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#00685c" text-anchor="end">PK  id</text>
+<text x="1572" y="882" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">start_year</text>
+<text x="1884" y="882" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">smallint</text>
+<text x="1572" y="913" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">season</text>
+<text x="1884" y="913" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">text</text>
+<text x="1572" y="944" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">starts_on</text>
+<text x="1884" y="944" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">date</text>
+<text x="1572" y="975" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">ends_on</text>
+<text x="1884" y="975" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">date</text>
+</g>
+<g id="table-prerequisites"><title>Courses that must already be passed</title>
+<rect x="60" y="1113" width="394" height="316" rx="12" fill="#e2e9ef" stroke="none" stroke-width="1"/>
+<rect x="60" y="1110" width="394" height="316" rx="12" fill="#fff" stroke="#bcced9" stroke-width="1.5"/>
+<path d="M61 1161v-38q0 -12 12 -12h368q12 0 12 12v38z" fill="#dcf4ec"/>
+<text x="76" y="1144" font-family="Consolas, monospace" font-size="24.5" font-weight="700" fill="#00685c" text-anchor="start">prerequisites</text>
+<text x="438" y="1143" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#00685c" text-anchor="end">PK  id</text>
+<rect x="74" y="1171" width="43" height="22" rx="5" fill="#dcf4ec" stroke="none" stroke-width="1"/>
+<text x="95.5" y="1187" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#00685c" text-anchor="middle">FK</text>
+<text x="126" y="1188" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">course_id</text>
+<text x="438" y="1188" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#00685c" text-anchor="end">→ courses</text>
+<rect x="74" y="1202" width="43" height="22" rx="5" fill="#dcf4ec" stroke="none" stroke-width="1"/>
+<text x="95.5" y="1218" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#00685c" text-anchor="middle">FK</text>
+<text x="126" y="1219" font-family="Consolas, monospace" font-size="17.5" font-weight="400" fill="#142e47" text-anchor="start">required_course_id</text>
+<text x="438" y="1219" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#00685c" text-anchor="end">→ courses</text>
+<path d="M76 1241h362" stroke="#d5dfe7" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="76" y="1274" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="start">All required courses must be passed.</text>
+<text x="76" y="1301" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="start">No self-links or cycles.</text>
+</g>
+<g id="table-offerings"><title>One doctor teaching one course in one term</title>
+<rect x="542" y="1113" width="394" height="316" rx="12" fill="#e2e9ef" stroke="none" stroke-width="1"/>
+<rect x="542" y="1110" width="394" height="316" rx="12" fill="#fff" stroke="#bcced9" stroke-width="1.5"/>
+<path d="M543 1161v-38q0 -12 12 -12h368q12 0 12 12v38z" fill="#ffeedc"/>
+<text x="558" y="1144" font-family="Consolas, monospace" font-size="24.5" font-weight="700" fill="#864718" text-anchor="start">offerings</text>
+<text x="920" y="1143" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#864718" text-anchor="end">PK  id</text>
+<rect x="556" y="1171" width="43" height="22" rx="5" fill="#ffeedc" stroke="none" stroke-width="1"/>
+<text x="577.5" y="1187" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#864718" text-anchor="middle">FK</text>
+<text x="608" y="1188" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">course_id</text>
+<text x="920" y="1188" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#864718" text-anchor="end">→ courses</text>
+<rect x="556" y="1202" width="43" height="22" rx="5" fill="#ffeedc" stroke="none" stroke-width="1"/>
+<text x="577.5" y="1218" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#864718" text-anchor="middle">FK</text>
+<text x="608" y="1219" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">faculty_term_id</text>
+<text x="920" y="1219" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#864718" text-anchor="end">→ faculty_terms</text>
+<rect x="556" y="1233" width="43" height="22" rx="5" fill="#ffeedc" stroke="none" stroke-width="1"/>
+<text x="577.5" y="1249" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#864718" text-anchor="middle">FK</text>
+<text x="608" y="1250" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">doctor_id</text>
+<text x="920" y="1250" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#864718" text-anchor="end">→ users</text>
+<text x="608" y="1281" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">capacity</text>
+<text x="920" y="1281" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">int</text>
+<path d="M558 1343h362" stroke="#d5dfe7" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="558" y="1378" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="500" fill="#486076" text-anchor="start">One doctor per offering.</text>
+</g>
+<g id="table-enrollments"><title>Request, queue position, seat, repeat and published grade</title>
+<rect x="1024" y="1113" width="394" height="316" rx="12" fill="#e2e9ef" stroke="none" stroke-width="1"/>
+<rect x="1024" y="1110" width="394" height="316" rx="12" fill="#fff" stroke="#864718" stroke-width="3"/>
+<path d="M1025 1161v-38q0 -12 12 -12h368q12 0 12 12v38z" fill="#864718"/>
+<text x="1040" y="1144" font-family="Consolas, monospace" font-size="24.5" font-weight="700" fill="#fff" text-anchor="start">enrollments</text>
+<text x="1402" y="1143" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#fff" text-anchor="end">PK  id</text>
+<rect x="1038" y="1171" width="43" height="22" rx="5" fill="#ffeedc" stroke="none" stroke-width="1"/>
+<text x="1059.5" y="1187" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#864718" text-anchor="middle">FK</text>
+<text x="1090" y="1188" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">student_term_id</text>
+<text x="1402" y="1188" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#864718" text-anchor="end">→ student_terms</text>
+<rect x="1038" y="1202" width="43" height="22" rx="5" fill="#ffeedc" stroke="none" stroke-width="1"/>
+<text x="1059.5" y="1218" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#864718" text-anchor="middle">FK</text>
+<text x="1090" y="1219" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">offering_id</text>
+<text x="1402" y="1219" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#864718" text-anchor="end">→ offerings</text>
+<rect x="1038" y="1233" width="43" height="22" rx="5" fill="#ffeedc" stroke="none" stroke-width="1"/>
+<text x="1059.5" y="1249" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#864718" text-anchor="middle">FK</text>
+<text x="1090" y="1250" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">section_id?</text>
+<text x="1402" y="1250" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#864718" text-anchor="end">→ sections</text>
+<text x="1090" y="1281" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">status</text>
+<text x="1402" y="1281" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">text</text>
+<rect x="1038" y="1295" width="43" height="22" rx="5" fill="#ffeedc" stroke="none" stroke-width="1"/>
+<text x="1059.5" y="1311" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#864718" text-anchor="middle">FK</text>
+<text x="1090" y="1312" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">course_id</text>
+<text x="1402" y="1312" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#864718" text-anchor="end">→ courses</text>
+<rect x="1038" y="1326" width="43" height="22" rx="5" fill="#ffeedc" stroke="none" stroke-width="1"/>
+<text x="1059.5" y="1342" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#864718" text-anchor="middle">FK</text>
+<text x="1090" y="1343" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">reviewed_by?</text>
+<text x="1402" y="1343" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#864718" text-anchor="end">→ users</text>
+<rect x="1038" y="1357" width="43" height="22" rx="5" fill="#ffeedc" stroke="none" stroke-width="1"/>
+<text x="1059.5" y="1373" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#864718" text-anchor="middle">FK</text>
+<text x="1090" y="1374" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">band_id?</text>
+<text x="1402" y="1374" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#864718" text-anchor="end">→ grade_bands</text>
+<rect x="1038" y="1388" width="43" height="22" rx="5" fill="#ffeedc" stroke="none" stroke-width="1"/>
+<text x="1059.5" y="1404" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#864718" text-anchor="middle">FK</text>
+<text x="1090" y="1405" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">published_by?</text>
+<text x="1402" y="1405" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#864718" text-anchor="end">→ users</text>
+</g>
+<g id="table-attendance"><title>Attendance for one dated meeting</title>
+<rect x="1506" y="1113" width="394" height="316" rx="12" fill="#e2e9ef" stroke="none" stroke-width="1"/>
+<rect x="1506" y="1110" width="394" height="316" rx="12" fill="#fff" stroke="#bcced9" stroke-width="1.5"/>
+<path d="M1507 1161v-38q0 -12 12 -12h368q12 0 12 12v38z" fill="#ffeedc"/>
+<text x="1522" y="1144" font-family="Consolas, monospace" font-size="24.5" font-weight="700" fill="#864718" text-anchor="start">attendance</text>
+<text x="1884" y="1143" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#864718" text-anchor="end">PK  id</text>
+<rect x="1520" y="1171" width="43" height="22" rx="5" fill="#ffeedc" stroke="none" stroke-width="1"/>
+<text x="1541.5" y="1187" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#864718" text-anchor="middle">FK</text>
+<text x="1572" y="1188" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">meeting_id</text>
+<text x="1884" y="1188" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#864718" text-anchor="end">→ meetings</text>
+<rect x="1520" y="1202" width="43" height="22" rx="5" fill="#ffeedc" stroke="none" stroke-width="1"/>
+<text x="1541.5" y="1218" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#864718" text-anchor="middle">FK</text>
+<text x="1572" y="1219" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">enrollment_id</text>
+<text x="1884" y="1219" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#864718" text-anchor="end">→ enrollments</text>
+<text x="1572" y="1250" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">held_on</text>
+<text x="1884" y="1250" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">date</text>
+<text x="1572" y="1281" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">mark</text>
+<text x="1884" y="1281" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">text</text>
+<rect x="1520" y="1295" width="43" height="22" rx="5" fill="#ffeedc" stroke="none" stroke-width="1"/>
+<text x="1541.5" y="1311" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#864718" text-anchor="middle">FK</text>
+<text x="1572" y="1312" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">marked_by</text>
+<text x="1884" y="1312" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#864718" text-anchor="end">→ users</text>
+<path d="M1522 1343h362" stroke="#d5dfe7" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1522" y="1378" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="500" fill="#486076" text-anchor="start">One mark per student, meeting and date.</text>
+</g>
+<g id="table-course_posts"><title>Course material, announcement, discussion or reply</title>
+<rect x="60" y="1513" width="394" height="222" rx="12" fill="#e2e9ef" stroke="none" stroke-width="1"/>
+<rect x="60" y="1510" width="394" height="222" rx="12" fill="#fff" stroke="#bcced9" stroke-width="1.5"/>
+<path d="M61 1561v-38q0 -12 12 -12h368q12 0 12 12v38z" fill="#efe7fc"/>
+<text x="76" y="1544" font-family="Consolas, monospace" font-size="24.5" font-weight="700" fill="#664099" text-anchor="start">course_posts</text>
+<text x="438" y="1543" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#664099" text-anchor="end">PK  id</text>
+<rect x="74" y="1571" width="43" height="22" rx="5" fill="#efe7fc" stroke="none" stroke-width="1"/>
+<text x="95.5" y="1587" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#664099" text-anchor="middle">FK</text>
+<text x="126" y="1588" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">offering_id</text>
+<text x="438" y="1588" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#664099" text-anchor="end">→ offerings</text>
+<rect x="74" y="1602" width="43" height="22" rx="5" fill="#efe7fc" stroke="none" stroke-width="1"/>
+<text x="95.5" y="1618" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#664099" text-anchor="middle">FK</text>
+<text x="126" y="1619" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">author_id</text>
+<text x="438" y="1619" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#664099" text-anchor="end">→ users</text>
+<text x="126" y="1650" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">kind</text>
+<text x="438" y="1650" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">text</text>
+<rect x="74" y="1664" width="43" height="22" rx="5" fill="#efe7fc" stroke="none" stroke-width="1"/>
+<text x="95.5" y="1680" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#664099" text-anchor="middle">FK</text>
+<text x="126" y="1681" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">parent_id?</text>
+<text x="438" y="1681" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#664099" text-anchor="end">→ course_posts</text>
+</g>
+<g id="table-assessments"><title>Grading breakdown, assignments, quizzes and exams</title>
+<rect x="542" y="1513" width="394" height="222" rx="12" fill="#e2e9ef" stroke="none" stroke-width="1"/>
+<rect x="542" y="1510" width="394" height="222" rx="12" fill="#fff" stroke="#bcced9" stroke-width="1.5"/>
+<path d="M543 1561v-38q0 -12 12 -12h368q12 0 12 12v38z" fill="#efe7fc"/>
+<text x="558" y="1544" font-family="Consolas, monospace" font-size="24.5" font-weight="700" fill="#664099" text-anchor="start">assessments</text>
+<text x="920" y="1543" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#664099" text-anchor="end">PK  id</text>
+<rect x="556" y="1571" width="43" height="22" rx="5" fill="#efe7fc" stroke="none" stroke-width="1"/>
+<text x="577.5" y="1587" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#664099" text-anchor="middle">FK</text>
+<text x="608" y="1588" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">offering_id</text>
+<text x="920" y="1588" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#664099" text-anchor="end">→ offerings</text>
+<text x="608" y="1619" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">kind</text>
+<text x="920" y="1619" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">text</text>
+<text x="608" y="1650" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">weight</text>
+<text x="920" y="1650" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">numeric</text>
+<text x="608" y="1681" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">max_score</text>
+<text x="920" y="1681" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">numeric</text>
+</g>
+<g id="table-sections"><title>An actual teaching section within an offering</title>
+<rect x="1024" y="1513" width="394" height="222" rx="12" fill="#e2e9ef" stroke="none" stroke-width="1"/>
+<rect x="1024" y="1510" width="394" height="222" rx="12" fill="#fff" stroke="#bcced9" stroke-width="1.5"/>
+<path d="M1025 1561v-38q0 -12 12 -12h368q12 0 12 12v38z" fill="#ffeedc"/>
+<text x="1040" y="1544" font-family="Consolas, monospace" font-size="24.5" font-weight="700" fill="#864718" text-anchor="start">sections</text>
+<text x="1402" y="1543" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#864718" text-anchor="end">PK  id</text>
+<rect x="1038" y="1571" width="43" height="22" rx="5" fill="#ffeedc" stroke="none" stroke-width="1"/>
+<text x="1059.5" y="1587" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#864718" text-anchor="middle">FK</text>
+<text x="1090" y="1588" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">offering_id</text>
+<text x="1402" y="1588" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#864718" text-anchor="end">→ offerings</text>
+<text x="1090" y="1619" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">group_code</text>
+<text x="1402" y="1619" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">text</text>
+<text x="1090" y="1650" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">section_code</text>
+<text x="1402" y="1650" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">text</text>
+<text x="1090" y="1681" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">capacity</text>
+<text x="1402" y="1681" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">int</text>
+<rect x="1038" y="1695" width="43" height="22" rx="5" fill="#ffeedc" stroke="none" stroke-width="1"/>
+<text x="1059.5" y="1711" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#864718" text-anchor="middle">FK</text>
+<text x="1090" y="1712" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">program_id?</text>
+<text x="1402" y="1712" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#864718" text-anchor="end">→ programs</text>
+</g>
+<g id="table-meetings"><title>Weekly timetable for lectures, tutorials and labs</title>
+<rect x="1506" y="1513" width="394" height="222" rx="12" fill="#e2e9ef" stroke="none" stroke-width="1"/>
+<rect x="1506" y="1510" width="394" height="222" rx="12" fill="#fff" stroke="#bcced9" stroke-width="1.5"/>
+<path d="M1507 1561v-38q0 -12 12 -12h368q12 0 12 12v38z" fill="#ffeedc"/>
+<text x="1522" y="1544" font-family="Consolas, monospace" font-size="24.5" font-weight="700" fill="#864718" text-anchor="start">meetings</text>
+<text x="1884" y="1543" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#864718" text-anchor="end">PK  id</text>
+<rect x="1520" y="1571" width="43" height="22" rx="5" fill="#ffeedc" stroke="none" stroke-width="1"/>
+<text x="1541.5" y="1587" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#864718" text-anchor="middle">FK</text>
+<text x="1572" y="1588" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">offering_id</text>
+<text x="1884" y="1588" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#864718" text-anchor="end">→ offerings</text>
+<rect x="1520" y="1602" width="43" height="22" rx="5" fill="#ffeedc" stroke="none" stroke-width="1"/>
+<text x="1541.5" y="1618" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#864718" text-anchor="middle">FK</text>
+<text x="1572" y="1619" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">section_id?</text>
+<text x="1884" y="1619" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#864718" text-anchor="end">→ sections</text>
+<text x="1572" y="1650" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">room</text>
+<text x="1884" y="1650" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">text</text>
+<text x="1572" y="1681" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">weekday</text>
+<text x="1884" y="1681" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">smallint</text>
+</g>
+<g id="table-quiz_questions"><title>Questions for a specific quiz</title>
+<rect x="60" y="1819" width="394" height="222" rx="12" fill="#e2e9ef" stroke="none" stroke-width="1"/>
+<rect x="60" y="1816" width="394" height="222" rx="12" fill="#fff" stroke="#bcced9" stroke-width="1.5"/>
+<path d="M61 1867v-38q0 -12 12 -12h368q12 0 12 12v38z" fill="#efe7fc"/>
+<text x="76" y="1850" font-family="Consolas, monospace" font-size="24.5" font-weight="700" fill="#664099" text-anchor="start">quiz_questions</text>
+<text x="438" y="1849" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#664099" text-anchor="end">PK  id</text>
+<rect x="74" y="1877" width="43" height="22" rx="5" fill="#efe7fc" stroke="none" stroke-width="1"/>
+<text x="95.5" y="1893" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#664099" text-anchor="middle">FK</text>
+<text x="126" y="1894" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">assessment_id</text>
+<text x="438" y="1894" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#664099" text-anchor="end">→ assessments</text>
+<text x="126" y="1925" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">position</text>
+<text x="438" y="1925" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">smallint</text>
+<text x="126" y="1956" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">prompt</text>
+<text x="438" y="1956" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">text</text>
+<text x="126" y="1987" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">points</text>
+<text x="438" y="1987" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">numeric</text>
+</g>
+<g id="table-quiz_answers"><title>One answer per question and quiz submission</title>
+<rect x="542" y="1819" width="394" height="222" rx="12" fill="#e2e9ef" stroke="none" stroke-width="1"/>
+<rect x="542" y="1816" width="394" height="222" rx="12" fill="#fff" stroke="#bcced9" stroke-width="1.5"/>
+<path d="M543 1867v-38q0 -12 12 -12h368q12 0 12 12v38z" fill="#efe7fc"/>
+<text x="558" y="1850" font-family="Consolas, monospace" font-size="24.5" font-weight="700" fill="#664099" text-anchor="start">quiz_answers</text>
+<text x="920" y="1849" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#664099" text-anchor="end">PK  id</text>
+<rect x="556" y="1877" width="43" height="22" rx="5" fill="#efe7fc" stroke="none" stroke-width="1"/>
+<text x="577.5" y="1893" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#664099" text-anchor="middle">FK</text>
+<text x="608" y="1894" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">result_id</text>
+<text x="920" y="1894" font-family="Segoe UI, Arial, sans-serif" font-size="15.6" font-weight="600" fill="#664099" text-anchor="end">→ assessment_results</text>
+<rect x="556" y="1908" width="43" height="22" rx="5" fill="#efe7fc" stroke="none" stroke-width="1"/>
+<text x="577.5" y="1924" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#664099" text-anchor="middle">FK</text>
+<text x="608" y="1925" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">question_id</text>
+<text x="920" y="1925" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#664099" text-anchor="end">→ quiz_questions</text>
+<text x="608" y="1956" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">awarded?</text>
+<text x="920" y="1956" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">numeric</text>
+<text x="608" y="1987" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">response</text>
+<text x="920" y="1987" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">text</text>
+</g>
+<g id="table-assessment_results"><title>A student’s submission and mark for one assessment</title>
+<rect x="1024" y="1819" width="394" height="222" rx="12" fill="#e2e9ef" stroke="none" stroke-width="1"/>
+<rect x="1024" y="1816" width="394" height="222" rx="12" fill="#fff" stroke="#bcced9" stroke-width="1.5"/>
+<path d="M1025 1867v-38q0 -12 12 -12h368q12 0 12 12v38z" fill="#efe7fc"/>
+<text x="1040" y="1850" font-family="Consolas, monospace" font-size="22.6" font-weight="700" fill="#664099" text-anchor="start">assessment_results</text>
+<text x="1402" y="1849" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#664099" text-anchor="end">PK  id</text>
+<rect x="1038" y="1877" width="43" height="22" rx="5" fill="#efe7fc" stroke="none" stroke-width="1"/>
+<text x="1059.5" y="1893" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#664099" text-anchor="middle">FK</text>
+<text x="1090" y="1894" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">enrollment_id</text>
+<text x="1402" y="1894" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#664099" text-anchor="end">→ enrollments</text>
+<rect x="1038" y="1908" width="43" height="22" rx="5" fill="#efe7fc" stroke="none" stroke-width="1"/>
+<text x="1059.5" y="1924" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#664099" text-anchor="middle">FK</text>
+<text x="1090" y="1925" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">assessment_id</text>
+<text x="1402" y="1925" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#664099" text-anchor="end">→ assessments</text>
+<text x="1090" y="1956" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">score?</text>
+<text x="1402" y="1956" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">numeric</text>
+<text x="1090" y="1987" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">submitted_at?</text>
+<text x="1402" y="1987" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="end">timestamptz</text>
+<rect x="1038" y="2001" width="43" height="22" rx="5" fill="#efe7fc" stroke="none" stroke-width="1"/>
+<text x="1059.5" y="2017" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#664099" text-anchor="middle">FK</text>
+<text x="1090" y="2018" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">graded_by?</text>
+<text x="1402" y="2018" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#664099" text-anchor="end">→ users</text>
+</g>
+<g id="table-section_tas"><title>TAs assigned to each section</title>
+<rect x="1506" y="1819" width="394" height="222" rx="12" fill="#e2e9ef" stroke="none" stroke-width="1"/>
+<rect x="1506" y="1816" width="394" height="222" rx="12" fill="#fff" stroke="#bcced9" stroke-width="1.5"/>
+<path d="M1507 1867v-38q0 -12 12 -12h368q12 0 12 12v38z" fill="#ffeedc"/>
+<text x="1522" y="1850" font-family="Consolas, monospace" font-size="24.5" font-weight="700" fill="#864718" text-anchor="start">section_tas</text>
+<text x="1884" y="1849" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#864718" text-anchor="end">PK  id</text>
+<rect x="1520" y="1877" width="43" height="22" rx="5" fill="#ffeedc" stroke="none" stroke-width="1"/>
+<text x="1541.5" y="1893" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#864718" text-anchor="middle">FK</text>
+<text x="1572" y="1894" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">section_id</text>
+<text x="1884" y="1894" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#864718" text-anchor="end">→ sections</text>
+<rect x="1520" y="1908" width="43" height="22" rx="5" fill="#ffeedc" stroke="none" stroke-width="1"/>
+<text x="1541.5" y="1924" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#864718" text-anchor="middle">FK</text>
+<text x="1572" y="1925" font-family="Consolas, monospace" font-size="18.5" font-weight="400" fill="#142e47" text-anchor="start">ta_id</text>
+<text x="1884" y="1925" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#864718" text-anchor="end">→ users</text>
+<path d="M1522 1947h362" stroke="#d5dfe7" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1522" y="1980" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="start">One TA can teach several sections.</text>
+<text x="1522" y="2007" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#486076" text-anchor="start">Each pair is unique.</text>
+</g>
+<path d="M60 2060H1900" stroke="#cbd8df" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60 2098h44" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(60 2098) rotate(0)">
+<path d="M10 -9V9 M18 -9V9" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="117" y="2105" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="500" fill="#142e47" text-anchor="start">Exactly one</text>
+<path d="M330 2098h44" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(330 2098) rotate(0)">
+<path d="M10 -10V10" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+<text x="387" y="2105" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="500" fill="#142e47" text-anchor="start">Zero or one</text>
+<path d="M611 2098h44" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(611 2098) rotate(0)">
+<path d="M0 -11L18 0L0 11" stroke="#526e82" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" stroke="#526e82" fill="#f8fafc" stroke-width="2.4"/>
+</g>
+<text x="668" y="2105" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="500" fill="#142e47" text-anchor="start">Zero or many</text>
+<text x="977" y="2105" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="500" fill="#142e47" text-anchor="start">PK  Primary key    ·    FK  Foreign key    ·    U  Unique    ·    ?  Nullable</text>
+<text x="60" y="2150" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" fill="#486076" text-anchor="start">Every FK names its target table. Lines highlight the main relationships. Selected non-key fields are shown.</text>
+</svg>
