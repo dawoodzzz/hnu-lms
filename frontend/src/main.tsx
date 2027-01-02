@@ -12,6 +12,7 @@ import '@fontsource/poppins/latin-500.css'
 import '@fontsource/poppins/latin-600.css'
 import './styles/portal.css'
 import './styles/site.css'
+import './styles/account.css'
 
 class PortalBoundary extends Component<{ children: ReactNode }> {
   state = { failed: false }

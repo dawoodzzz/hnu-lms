@@ -1,5 +1,7 @@
 # HNU university portal
 
+The sign-in page uses the university seal and a local copy of the [campus image](https://www.hnu.edu.eg/_next/image?q=75&url=https%3A%2F%2Fres.cloudinary.com%2Fdjf2a6euo%2Fimage%2Fupload%2Fv1781468214%2Fprograms%2Fimages%2Fqwmxvgasras3ugnebmzv.jpg&w=2048) published by [Helwan National University](https://www.hnu.edu.eg/). The browser loads both assets from the portal's own origin.
+
 See [Academic setup and imports](../docs/HNU-Phase3-Academics.md) for curriculum templates, academic history and grading scales.
 
 The React and TypeScript client connects to the Express API in the adjacent backend project. The

@@ -31,7 +31,7 @@ async function pageAt(path = '/') {
   return page
 }
 async function login(page, email = student, pass = password()) {
-  await page.getByRole('heading', { name: 'Sign in', exact: true }).waitFor()
+  await page.getByRole('heading', { name: 'Welcome back', exact: true }).waitFor()
   await page.locator('input[name=email]').fill(email)
   await page.locator('input[name=password]').fill(pass)
   await page.locator('form button[type=submit]').click()
@@ -882,6 +882,36 @@ test('Course registration from student submission to rejection, resubmission, ap
   await s.getByText(/^W ·/).first().waitFor()
   await s.context().close()
   await a.context().close()
+})
+
+test('Mobile sign-in preserves the password on reveal, respects appearance and links to account setup', async () => {
+  const page = await pageAt('/login')
+  try {
+    await page.setViewportSize({ width: 320, height: 640 })
+    await page.getByRole('heading', { name: 'Welcome back' }).waitFor()
+    await page.locator('.auth-photo').evaluate((photo) => photo.decode())
+    const input = page.getByLabel('Password', { exact: true })
+    assert.equal(await input.getAttribute('type'), 'password')
+    await input.fill('Sample input')
+    await page.getByRole('button', { name: 'Show password' }).click()
+    assert.equal(await input.getAttribute('type'), 'text')
+    assert.equal(await input.inputValue(), 'Sample input')
+    await page.getByRole('button', { name: 'Hide password' }).click()
+    assert.equal(await input.getAttribute('type'), 'password')
+    assert.equal(await input.inputValue(), 'Sample input')
+    await page.getByRole('button', { name: 'Switch to dark mode' }).click()
+    await page.reload()
+    await page.getByRole('button', { name: 'Switch to light mode' }).waitFor()
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    await page.getByRole('link', { name: 'Activate account' }).click()
+    await page.getByRole('heading', { name: 'Activate account' }).waitFor()
+    await page.getByRole('link', { name: 'Back to sign in' }).click()
+    await page.getByRole('link', { name: 'Forgot password?' }).click()
+    await page.getByRole('heading', { name: 'Reset password' }).waitFor()
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  } finally {
+    await page.context().close()
+  }
 })
 
 test('Activation and password recovery verify the code sent by the test mailer', async () => {

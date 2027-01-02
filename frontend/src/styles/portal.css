@@ -497,34 +497,6 @@
 #hnu-portal .primary:hover {
   filter: brightness(1.08);
 }
-#hnu-portal .signin {
-  max-width: 385px;
-  margin: 16px auto;
-  padding: 26px;
-}
-#hnu-portal .signin label {
-  display: block;
-  margin: 15px 0;
-  font-size: 13px;
-  font-weight: 600;
-}
-#hnu-portal .signin input {
-  width: 100%;
-  margin-top: 6px;
-  background: var(--mix);
-  border: 1px solid var(--edge);
-  padding: 11px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 450;
-}
-#hnu-portal .signin .primary {
-  width: 100%;
-  margin-bottom: 13px;
-}
-#hnu-portal .signin .small {
-  margin-top: 8px;
-}
 #hnu-portal .app {
   display: grid;
   grid-template-columns: var(--side) minmax(0, 1fr);
@@ -1175,9 +1147,6 @@
 #hnu-portal .full .occasion strong {
   font-size: 14px;
 }
-#hnu-portal .signin .brand {
-  margin-bottom: 21px;
-}
 #hnu-portal .quick .mini {
   border-radius: 9px;
 }
@@ -1488,9 +1457,6 @@
   }
   #hnu-portal .full .event > .ico {
     display: none;
-  }
-  #hnu-portal .signin {
-    padding: 17px;
   }
   #hnu-portal .posticon {
     width: 31px;
@@ -2330,12 +2296,6 @@
   width: 17px;
   height: 17px;
   color: var(--purple);
-}
-#hnu-portal .signin .spread {
-  margin-bottom: 18px;
-}
-#hnu-portal .signin .spread .brand {
-  margin-bottom: 0;
 }
 #hnu-portal .tile .coursecode:before,
 #hnu-portal .monthgrid .date.isclass:after {

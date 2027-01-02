@@ -1,0 +1,447 @@
+/* University account pages */
+#hnu-portal .auth-page {
+  --account-ink: light-dark(#211d35, #faf8ff);
+  --account-muted: light-dark(#686679, #c2bcd2);
+  --account-accent: light-dark(#6940d9, #c7b2ff);
+  --account-line: light-dark(#e7e6ef, #453d59);
+  --frame: clamp(14px, 1.45vw, 26px);
+  display: grid;
+  grid-template-columns: 50% minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--frame);
+  background: var(--paper);
+  color: var(--account-ink);
+}
+#hnu-portal .auth-campus {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(32px, 3.65vw, 74px);
+  color: white;
+  background: #171438;
+  border-radius: 24px;
+}
+#hnu-portal .auth-photo,
+#hnu-portal .auth-campus::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#hnu-portal .auth-photo {
+  object-fit: cover;
+  object-position: 51% 48%;
+}
+#hnu-portal .auth-campus::after {
+  content: '';
+  background:
+    linear-gradient(180deg, #1109365c, #34247920 35%, #30165819 48%, #180f39a8 74%, #130e32fa 100%),
+    linear-gradient(58deg, #2416465e, transparent 60%);
+}
+#hnu-portal .auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+#hnu-portal .auth-brand img {
+  display: block;
+  background: #fff;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+#hnu-portal .auth-caption span {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: clamp(11px, 0.91vw, 15px);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 500;
+  color: #eee8ff;
+}
+#hnu-portal .auth-caption span::before {
+  content: '';
+  width: 33px;
+  height: 2px;
+  background: #c2a7ff;
+}
+#hnu-portal .auth-caption p {
+  font-size: clamp(40px, 3.85vw, 76px);
+  line-height: 1.13;
+  letter-spacing: -0.04em;
+  margin-top: 18px;
+  font-weight: 600;
+}
+#hnu-portal .auth-content {
+  display: grid;
+  grid-template-rows: minmax(66px, auto) 1fr minmax(66px, auto);
+  grid-template-columns: minmax(0, 1fr);
+  padding-inline: 28px 0;
+}
+#hnu-portal .auth-content .mode {
+  height: 42px;
+  width: 42px;
+  align-self: start;
+  justify-self: end;
+  margin: 12px 14px 0 0;
+  border-color: var(--account-line);
+}
+#hnu-portal .auth-content .mode .ico {
+  width: 19px;
+  height: 19px;
+  color: var(--account-muted);
+}
+#hnu-portal .signin {
+  width: min(100%, 416px);
+  place-self: center;
+  padding-block: 12px;
+  color: var(--account-ink);
+}
+#hnu-portal .auth-symbol {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 17px;
+  color: var(--account-accent);
+  background: var(--lav);
+  margin-bottom: 22px;
+}
+#hnu-portal .auth-symbol .ico {
+  width: 33px;
+  height: 33px;
+  stroke-width: 1.65;
+}
+#hnu-portal .signin h1 {
+  font-size: clamp(31px, 2.65vw, 40px);
+  line-height: 1.18;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+#hnu-portal .auth-description {
+  font-size: 14.5px;
+  margin-top: 10px;
+  line-height: 1.6;
+  color: var(--account-muted);
+}
+#hnu-portal .signin form,
+#hnu-portal .signin .factor-card {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+}
+#hnu-portal .signin .factor-card {
+  gap: 16px;
+  margin-top: 22px;
+}
+#hnu-portal .signin label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+}
+#hnu-portal .auth-label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+#hnu-portal .signin a,
+#hnu-portal .signin .link {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--account-accent);
+}
+#hnu-portal .signin .link {
+  justify-self: center;
+}
+#hnu-portal .signin a:hover,
+#hnu-portal .signin .link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#hnu-portal .signin a:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+#hnu-portal .auth-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: var(--account-muted);
+}
+#hnu-portal .auth-input,
+#hnu-portal .signin label > input {
+  margin-top: 9px;
+}
+#hnu-portal .signin input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 53px;
+  border: 1px solid light-dark(#d9d8e3, #534866);
+  padding: 13px 15px;
+  border-radius: 11px;
+  font:
+    400 14px/1.5 Poppins,
+    sans-serif;
+  color: var(--account-ink);
+  background: var(--paper);
+  transition:
+    border-color 150ms,
+    box-shadow 150ms;
+}
+#hnu-portal .auth-input input {
+  padding-left: 46px;
+}
+#hnu-portal .auth-input input:is([name='password'], [name='repeat']) {
+  padding-right: 49px;
+}
+#hnu-portal .signin input::placeholder {
+  color: light-dark(#747185, #aaa2be);
+  opacity: 1;
+}
+#hnu-portal .signin input:read-only {
+  background: var(--page);
+}
+#hnu-portal .signin input:focus {
+  outline: 2px solid transparent;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 4px var(--lav);
+}
+#hnu-portal .auth-input .ico {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.75;
+}
+#hnu-portal .auth-input > .ico {
+  position: absolute;
+  left: 16px;
+  pointer-events: none;
+}
+#hnu-portal .auth-input:focus-within > .ico {
+  color: var(--account-accent);
+}
+#hnu-portal .auth-input .auth-reveal {
+  position: absolute;
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+}
+#hnu-portal .auth-input .auth-reveal:hover {
+  color: var(--account-accent);
+  background: var(--faint);
+}
+#hnu-portal .signin .primary {
+  width: 100%;
+  min-height: 53px;
+  font-weight: 600;
+  font-size: 15px;
+  gap: 10px;
+  margin-top: 5px;
+  border-radius: 11px;
+  background: light-dark(#7043e6, #7450d9);
+  color: white;
+  box-shadow: 0 5px 13px #6331d824;
+  transition:
+    filter 0.16s,
+    box-shadow 0.16s;
+}
+#hnu-portal .signin .primary:hover {
+  filter: brightness(0.94);
+  box-shadow: 0 6px 18px #6331d833;
+}
+#hnu-portal .signin .primary .ico {
+  width: 19px;
+  height: 19px;
+  stroke-width: 2;
+}
+#hnu-portal .auth-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid var(--account-line);
+  color: var(--account-muted);
+  font-size: 13.5px;
+}
+#hnu-portal .signin .notice {
+  background: var(--lav);
+  border-radius: 10px;
+  padding: 13px 15px;
+  line-height: 1.5;
+}
+#hnu-portal .signin > .notice {
+  margin-top: 20px;
+}
+#hnu-portal .signin .form-error {
+  margin: 0;
+  line-height: 1.55;
+}
+#hnu-portal .auth-footer {
+  display: block;
+  border: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--account-muted);
+  align-self: end;
+  padding: 20px 0;
+}
+@media (min-width: 801px) and (max-width: 1050px) {
+  #hnu-portal .auth-page {
+    grid-template-columns: 46% 1fr;
+  }
+  #hnu-portal .auth-content {
+    padding: 0 16px 0 36px;
+  }
+  #hnu-portal .auth-caption span {
+    font-size: 10.5px;
+    letter-spacing: 0.09em;
+    gap: 9px;
+  }
+  #hnu-portal .auth-caption span::before {
+    width: 21px;
+  }
+  #hnu-portal .auth-caption p {
+    font-size: 4vw;
+  }
+  #hnu-portal .auth-content .mode {
+    margin-right: 0;
+  }
+}
+@media (max-width: 800px) {
+  #hnu-portal .auth-page {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 12px;
+    position: relative;
+  }
+  #hnu-portal .auth-campus {
+    flex: none;
+    padding: 20px;
+    height: clamp(139px, 23svh, 205px);
+    border-radius: 19px;
+    justify-content: flex-end;
+  }
+  #hnu-portal .auth-photo {
+    object-position: 51% 34%;
+  }
+  #hnu-portal .auth-campus::after {
+    background:
+      linear-gradient(90deg, #120f39b5, #1d133b22), linear-gradient(0deg, #140f37db, transparent 75%);
+  }
+  #hnu-portal .auth-brand {
+    gap: 8px;
+    font-size: 21px;
+    position: absolute;
+    top: 16px;
+    left: 18px;
+  }
+  #hnu-portal .auth-brand img {
+    width: 39px;
+    height: 39px;
+  }
+  #hnu-portal .auth-caption p {
+    font-size: clamp(20px, 5.8vw, 28px);
+    margin: 0;
+    letter-spacing: -0.03em;
+  }
+  #hnu-portal .auth-caption span,
+  #hnu-portal .auth-caption br,
+  #hnu-portal .auth-symbol {
+    display: none;
+  }
+  #hnu-portal .auth-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 0 13px;
+  }
+  #hnu-portal .auth-content .mode {
+    position: absolute;
+    top: 27px;
+    right: 28px;
+    margin: 0;
+    color: white;
+    background: #15123077;
+    border: 1px solid #ffffff63;
+  }
+  #hnu-portal .auth-content .mode:hover {
+    background: #19172ccc;
+  }
+  #hnu-portal .auth-content .mode .ico {
+    color: white;
+  }
+  #hnu-portal .signin {
+    margin: auto;
+    padding: clamp(30px, 5svh, 58px) 0;
+  }
+  #hnu-portal .signin input {
+    font-size: 16px;
+    min-height: 51px;
+  }
+  #hnu-portal .signin form {
+    gap: 20px;
+    margin-top: 26px;
+  }
+  #hnu-portal .auth-description {
+    font-size: 14px;
+  }
+  #hnu-portal .auth-links {
+    margin-top: 24px;
+    padding-top: 22px;
+  }
+  #hnu-portal .auth-footer {
+    align-self: center;
+    padding: 10px 0 12px;
+  }
+}
+@media (max-width: 360px) {
+  #hnu-portal .auth-content {
+    padding-inline: 7px;
+  }
+  #hnu-portal .auth-label a,
+  #hnu-portal .auth-links {
+    font-size: 12.5px;
+  }
+  #hnu-portal .auth-campus {
+    padding: 16px;
+  }
+}
+@media (max-height: 640px) and (max-width: 800px) {
+  #hnu-portal .auth-campus {
+    height: 99px;
+  }
+  #hnu-portal .auth-brand {
+    top: 11px;
+  }
+  #hnu-portal .auth-caption p {
+    font-size: 18px;
+  }
+  #hnu-portal .signin {
+    padding: 24px 0;
+  }
+  #hnu-portal .signin form {
+    gap: 16px;
+    margin-top: 19px;
+  }
+  #hnu-portal .auth-links {
+    margin-top: 20px;
+    padding-top: 16px;
+  }
+}

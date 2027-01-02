@@ -123,47 +123,13 @@ a {
   margin-inline-start: 6px;
 }
 #hnu-portal .empty a,
-#hnu-portal .auth-links a,
 #hnu-portal .resource {
   color: var(--action);
   font-weight: 500;
 }
-#hnu-portal .auth-links a:hover,
 #hnu-portal .resource:hover {
   text-decoration: underline;
 }
-#hnu-portal .auth-page {
-  min-height: 100dvh;
-  display: grid;
-  place-items: center;
-  padding: 22px;
-  background: var(--page);
-}
-#hnu-portal .auth-page .signin {
-  width: 100%;
-  max-width: 425px;
-  border-radius: 17px;
-  box-shadow: 0 8px 32px light-dark(#43207908, #100a211a);
-  padding: 34px;
-}
-#hnu-portal .signin .spread {
-  margin-bottom: 32px;
-}
-#hnu-portal .signin .auth-links {
-  margin: 17px 0 0;
-  font-size: 12.5px;
-}
-#hnu-portal .signin .brand img {
-  width: 46px;
-  height: 46px;
-}
-#hnu-portal .signin .brand small {
-  margin-top: 2px;
-}
-#hnu-portal .signin form {
-  margin-top: 23px;
-}
-#hnu-portal .signin input,
 #hnu-portal .composer :is(input, textarea, select) {
   width: 100%;
   border: 1px solid var(--edge);
@@ -177,14 +143,9 @@ a {
   padding: 12px;
   resize: vertical;
 }
-#hnu-portal .signin input:focus,
 #hnu-portal .composer :focus {
   outline: 2px solid var(--purple);
   outline-offset: 1px;
-}
-#hnu-portal .signin .primary {
-  margin-top: 23px;
-  min-height: 45px;
 }
 #hnu-portal .primary:disabled {
   opacity: 0.65;
@@ -195,12 +156,6 @@ a {
   background: var(--mint);
   border-radius: 9px;
   margin-block: 12px;
-}
-#hnu-portal .signin .notice {
-  padding: 10px 12px;
-  margin-block: 16px;
-  background: var(--lav);
-  border-radius: 8px;
 }
 #hnu-portal .tag {
   max-width: 100%;
@@ -414,15 +369,8 @@ a {
   #hnu-portal .context-row {
     gap: 0;
   }
-  #hnu-portal .signin input,
   #hnu-portal .composer :is(input, select, textarea) {
     font-size: 16px;
-  }
-  #hnu-portal .auth-page .signin {
-    padding: 23px;
-  }
-  #hnu-portal .auth-page {
-    padding-inline: 14px;
   }
   #hnu-portal .grid {
     grid-template-columns: 1fr;
@@ -443,9 +391,6 @@ a {
   }
   #hnu-portal .courses .cover {
     height: 122px;
-  }
-  #hnu-portal .auth-page .signin {
-    padding: 18px;
   }
   #hnu-portal .bar {
     gap: 2px;
