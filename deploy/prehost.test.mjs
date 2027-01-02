@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, symlinkSync, writeFileSync, rmSync } from "node:fs";
 import { resolve } from "node:path";
 import { tmpdir } from "node:os";
-import { checkReviewSettings, localPort, profiles, reviewOrigin } from "./profiles.mjs";
+import { checkReviewSettings, checkShowcaseSettings, localPort, profiles, reviewOrigin } from "./profiles.mjs";
 import { checkLocalVault, liveStorageMode } from "./vault.mjs";
 
 test("local ports stay distinct and do not change existing demo ports", () => {
@@ -12,10 +12,29 @@ test("local ports stay distinct and do not change existing demo ports", () => {
   assert.equal(localPort("team"), 8449);
   assert.equal(localPort("drill"), 8450);
   assert.equal(localPort("review"), 8451);
+  assert.equal(localPort("showcase"), 18454);
   assert.equal(new Set(ports).size, ports.length);
   assert.ok(!ports.includes(8459));
   assert.throws(() => localPort("live"));
   assert.throws(() => localPort("../demo"));
+});
+
+test("temporary site isolates the pilot and accepts only a single Cloudflare HTTPS host", () => {
+  const safe = {
+    ORIGIN: "https://temporary-hnu-demo.trycloudflare.com",
+    MODE: "staging", DATABASE: "hnu_pilot", DIR: "./.state/showcase",
+    VAULT_MODE: "local", VAULT: "./.state/showcase/vault", BIND_HOST: "127.0.0.1",
+    TLS_PORT: "18454", MAIL_PORT: "18037", EDGE_IP: "172.29.81.10", EDGE_NET: "172.29.81.0/24",
+    DOMAINS: "hnu.test", SMTP_HOST: "mail", SMTP_PORT: "1025", SMTP_USER: "", GRADING_OFFLINE: "true",
+  };
+  checkShowcaseSettings(safe);
+  for (const ORIGIN of ["http://example.trycloudflare.com", "https://example.trycloudflare.com/login",
+    "https://example.trycloudflare.com.invalid", "https://a.b.trycloudflare.com", "https://localhost:18454",
+    "https://example.trycloudflare.com:8080", "https://user@example.trycloudflare.com", "https://*.trycloudflare.com"])
+    assert.throws(() => checkShowcaseSettings({ ...safe, ORIGIN }));
+  for (const change of [{ DATABASE:"hnu_live" }, { DIR:"./.state/review" }, { VAULT:"./.state/demo/vault" },
+    { BIND_HOST:"0.0.0.0" }, { GRADING_OFFLINE:"false" }, { TLS_PORT:"8443" }, { SMTP_HOST:"external.invalid" }])
+    assert.throws(() => checkShowcaseSettings({ ...safe, ...change }));
 });
 
 test("private review accepts exactly the private HTTPS origin and loopback services", () => {
@@ -28,6 +47,10 @@ test("private review accepts exactly the private HTTPS origin and loopback servi
     DOMAINS: "hnu.test", SMTP_USER: "", VAULT_MODE: "local"
   };
   checkReviewSettings(safe);
+  const alternate = { ...safe, TLS_PORT: "18451" };
+  checkReviewSettings(alternate);
+  assert.throws(() => checkReviewSettings({ ...alternate, BIND_HOST: "0.0.0.0" }));
+  assert.throws(() => checkReviewSettings({ ...alternate, TLS_PORT: "18452" }));
   for (const change of [
     { ORIGIN: "http://a.b.ts.net" }, { ORIGIN: "https://a.b.ts.net/path" }, { DIR: "./.state/team" },
     { BIND_HOST: "0.0.0.0" }, { TLS_PORT: "8449" }, { GRADING_OFFLINE: "false" },

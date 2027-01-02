@@ -70,7 +70,7 @@ const inspect = name => JSON.parse(run("inspect", name))[0];
 const app = inspect(web);
 assert.equal(app.Config.Labels["com.docker.compose.project"], "hnu-review");
 assert.equal(app.State.Health.Status,"healthy");
-assert.deepEqual(app.HostConfig.PortBindings, {"8443/tcp":[{HostIp:"127.0.0.1", HostPort:"8451"}]});
+assert.deepEqual(app.HostConfig.PortBindings, {"8443/tcp":[{HostIp:"127.0.0.1", HostPort:settings.TLS_PORT}]});
 const client = inspect(gateway);
 assert.equal(client.HostConfig.Privileged,false);
 assert.deepEqual(client.HostConfig.PortBindings, {});

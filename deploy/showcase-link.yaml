@@ -1,0 +1,36 @@
+# A short-lived connector. Only attach the isolated showcase web container after QA.
+name: hnu-showcase-link
+services:
+  tunnel:
+    image: cloudflare/cloudflared@sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4
+    command:
+      - tunnel
+      - --metrics
+      - 127.0.0.1:2000
+      - --protocol
+      - http2
+      - --origin-server-name
+      - localhost
+      - --origin-ca-pool
+      - /etc/portal.crt
+      - --url
+      - https://showcase-web:8443
+    restart: "no"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: [/tmp]
+    volumes:
+      - type: bind
+        source: ./.state/showcase/settings/web.crt
+        target: /etc/portal.crt
+        read_only: true
+        bind: {create_host_path: false}
+    networks: [outbound, portal]
+    logging: {driver: json-file, options: {max-size: "2m", max-file: "2"}}
+networks:
+  outbound:
+    ipam: {config: [{subnet: 172.29.167.160/28}]}
+  portal:
+    internal: true
+    ipam: {config: [{subnet: 172.29.167.176/28}]}

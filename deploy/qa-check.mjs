@@ -4,17 +4,18 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { parseEnv } from "node:util";
-import { localPort, checkReviewSettings } from "./profiles.mjs";
+import { localPort, checkReviewSettings, checkShowcaseSettings } from "./profiles.mjs";
 
 const name = process.argv[2];
 const port = localPort(name);
 const read = (file) =>
   readFileSync(new URL(".state/" + name + "/" + file, import.meta.url), "utf8");
 const settings = parseEnv(read("release.env"));
-const origin = "https://localhost:" + port;
 assert.equal(settings.MODE, "staging");
 if (name === "review") checkReviewSettings(settings);
-else assert.equal(settings.ORIGIN, origin);
+const origin = "https://localhost:" + (name === "review" ? settings.TLS_PORT : port);
+if (name === "showcase") checkShowcaseSettings(settings);
+else if (name !== "review") assert.equal(settings.ORIGIN, origin);
 const ca = read("settings/web.crt");
 function get(path) {
   return new Promise((resolve, reject) => {

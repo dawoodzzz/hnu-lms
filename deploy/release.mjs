@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { parseEnv } from "node:util";
 import { resolve } from "node:path";
 import { request } from "node:https";
-import { profiles, localPort, checkReviewSettings, checkLaunchSettings } from "./profiles.mjs";
+import { profiles, localPort, checkReviewSettings, checkLaunchSettings, checkShowcaseSettings } from "./profiles.mjs";
 import { checkLocalVault, prepareVaultAccess } from "./vault.mjs";
 import { checkLiveDirectory, checkPromotion } from "./live-check.mjs";
 import { renewWebCertificate } from "./renew-tls.mjs";
@@ -29,10 +29,12 @@ const dir = resolve(root, ".state", name),
 const settings = parseEnv(readFileSync(envFile, "utf8"));
 if (launch) checkLaunchSettings(settings);
 const review = name === "review";
-if (review) {
-  checkReviewSettings(settings);
+const showcase = name === "showcase";
+if (review || showcase) {
+  if (review) checkReviewSettings(settings);
+  else checkShowcaseSettings(settings);
   if (existsSync(resolve(dir, "settings/demo-login")))
-    throw Error("Local password overrides are forbidden on a private review.");
+    throw Error("Local password overrides are forbidden on a networked demo.");
 }
 if (
   settings.MODE !== (clean ? "production" : "staging") ||
@@ -40,8 +42,8 @@ if (
   realpathSync(resolve(root, settings.DIR)) !== realpathSync(dir) ||
   !settings.ORIGIN.startsWith("https://") ||
   (!live &&
-    (settings.BIND_HOST !== "127.0.0.1" || (!review && !launch && settings.ORIGIN !== "https://localhost:" + localPort(name)) ||
-      Number(settings.TLS_PORT) !== localPort(name)))
+    (settings.BIND_HOST !== "127.0.0.1" || (!review && !launch && !showcase && settings.ORIGIN !== "https://localhost:" + localPort(name)) ||
+      (!review && Number(settings.TLS_PORT) !== localPort(name))))
 )
   throw Error("Environment boundary mismatch.");
 if (live && (!settings.ALERT_TO || settings.ALERT_TO.endsWith(".test"))) throw Error("Set a live alert mailbox.");
@@ -65,15 +67,15 @@ const env = {
   ...process.env,
   ...settings,
   RELEASE: version,
-  PILOT_CREDENTIALS: name === "team" || review ? "individual" : "shared",
+  PILOT_CREDENTIALS: name === "team" || review || showcase ? "individual" : "shared",
   ARCHIVE_MODE: recovery ? "off" : "on",
   RECOVERY: String(recovery),
   GRADING_OFFLINE: String(recovery || (name !== "demo" && !live) ||
     (live ? settings.GRADING_OFFLINE !== "false" : settings.GRADING_OFFLINE === "true")),
 };
-const recoveryNet = { security: 90, ci: 88, demo: 87, rehearsal: 89, live: 86, validation: 91, team: 92, drill: 93, review: 94, acceptance: 95, launch: 96 }[name];
+const recoveryNet = { security: 90, ci: 88, demo: 87, rehearsal: 89, live: 86, validation: 91, team: 92, drill: 93, review: 94, acceptance: 95, launch: 96, showcase: 97 }[name];
 env.ISOLATED_GRADER_NET = "172.29." + (recoveryNet + (recovery ? 50 : 40)) + ".0/24";
-const isolatedLocal = name === "team" || name === "drill" || review || launch || name === "acceptance";
+const isolatedLocal = name === "team" || name === "drill" || review || launch || name === "acceptance" || showcase;
 if (isolatedLocal) env.LOCAL_NET = "172.29." + (recoveryNet + (recovery ? 80 : 70));
 if (recovery)
   Object.assign(env, {
@@ -127,7 +129,7 @@ const inspect = () =>
 const fetchPage = (path) =>
   new Promise((ok, fail) => {
     const req = request(
-      (review || launch ? "https://127.0.0.1:" + env.TLS_PORT : env.ORIGIN) + path,
+      (review || launch || showcase ? "https://127.0.0.1:" + env.TLS_PORT : env.ORIGIN) + path,
       { ca: live ? undefined : readFileSync(resolve(dir, "settings/web.crt")), timeout: 8000 },
       (res) => {
         res.resume();

@@ -33,6 +33,12 @@ tailscale serve status
 
 The operator keeps `deploy/.state/review/Accounts.txt` private. Give each reviewer only their assigned account through a secure channel. Admins enroll in MFA at first login. Never upload the state directory or share the entire file. Revoke both network access and LMS sessions when a reviewer leaves.
 
+## Windows private review
+
+On a workstation with the dedicated review client already paired, run `node deploy/review-access.mjs start` from the project root to reconnect the current release. This uses the private gateway and its approved identities. Leave public forwarding disabled. Do not run the VM's host-level Serve commands on this workstation.
+
+If Windows reserves the default port `8451`, check that `18451` is available on loopback. For the review profile only, set `TLS_PORT='18451'` in both `deploy/.state/review/release.env` and `deploy/.state/review/settings/environment`. Keep the private HTTPS origin and `BIND_HOST='127.0.0.1'` unchanged. Run the start command above, then `node deploy/qa-check.mjs review` and test the private URL from an approved device.
+
 ## Operation
 
 Recheck with `node deploy/release.mjs review check review1`. Stop web access on the dedicated VM with `tailscale serve --https=443 off` and stop this stack with `node deploy/release.mjs review stop review1`. Restart with the same version and existing state using the up and Serve commands above. Do not reinitialize. Backups are local to the VM. Deleting the VM disk can destroy both data and backups.

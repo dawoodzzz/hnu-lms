@@ -58,7 +58,7 @@ if (live && storage === "local") save(resolve(vault, ".hnu-local-vault"), "HNU l
 for (const key of ["owner", "runtime", "migrator", "auth"])
   save(resolve(settings, key), randomBytes(36).toString("hex"));
 if (live) save(resolve(settings, "grading"), randomBytes(32).toString("hex"));
-if (name === "team" || review) {
+if (name === "team" || review || name === "showcase") {
   const pilot = JSON.parse(readFileSync(resolve(root, "../docs/data/HNU-ISE-Pilot.demo.json"), "utf8"));
   const people = [...pilot.staff, ...pilot.students];
   const passwords = Object.fromEntries(people.map(({ email }) => [email, randomBytes(18).toString("base64url")]));
@@ -67,7 +67,7 @@ if (name === "team" || review) {
     throw Error("Only fictional, unique pilot accounts are allowed.");
   save(resolve(settings, "demo"), JSON.stringify(passwords));
   save(resolve(dir, "Accounts.txt"), "\ufeff" + [
-    "HNU | " + (review ? "Private review" : "Local team rehearsal") + " | " + origin + "/login",
+    "HNU | " + (review ? "Private review" : name === "showcase" ? "Temporary showcase" : "Local team rehearsal") + " | " + origin + "/login",
     "Private initial passwords. Give a tester only their assigned row. Keep this file on this computer.",
     "Administrators must set up MFA on first sign-in. Password changes do not update this file.",
     "", "Role | Email | Initial password",

@@ -45,6 +45,8 @@ Open [the portal](http://localhost:5173) and choose a [development account](fron
 
 ## Testing and private reviews
 
+For a temporary browser link without a VPN, see [the Cloudflare test site guide](docs/HNU-Showcase.md). The public sign-in page leads to a separate copy with fictional data and individual demo passwords.
+
 Run `node --test deploy/prehost.test.mjs deploy/live-check.test.mjs` from the repository root to check environment isolation and release safeguards. The [release workflow](.github/workflows/release.yml) describes the full test suite and Docker rehearsal.
 
 The [Phase 10 launch guide](docs/HNU-Phase10-Launch.md) covers the isolated production rehearsal, the Linux release kit, first administrator activation, certificate renewal and recovery. A successful local rehearsal still requires a separate approved host, domain and email service before university use.
